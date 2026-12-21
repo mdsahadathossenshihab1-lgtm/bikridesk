@@ -207,11 +207,30 @@ footer.site{border-top:1px solid var(--line);background:var(--surface);padding:4
 .app-top h1{font-size:1.55rem}
 .app-top .sub{color:var(--muted);font-size:.95rem}
 .app-top .spacer{flex:1}
-.mobile-bar{display:none}
-@media(max-width:900px){
-  .mobile-bar{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:40}
-  .mobile-bar .logo{color:#fff;font-size:1.25rem}.mobile-bar .logo .desk{color:var(--gold)}
-  .mobile-bar .shop{margin-left:auto;font-size:.88rem;color:#cfe8dd;text-align:right;line-height:1.3}
+.mobile-bar{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;padding:10px 28px;position:sticky;top:0;z-index:40}
+.mobile-bar .logo{color:#fff;font-size:1.25rem}.mobile-bar .logo .desk{color:var(--gold)}
+.app-account{margin-left:auto;min-width:0;text-align:right;line-height:1.35}
+.app-account b{display:block;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-account-sub{display:block;font-size:.83rem;color:#cfe8dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-account-sub .sep{opacity:.6;margin:0 5px}
+#mob-email{unicode-bidi:plaintext}
+.logout-top{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border:0;
+  border-radius:11px;padding:9px 16px;font-weight:700;font-size:.98rem;min-height:42px}
+.logout-top:hover{background:var(--accent-d)}
+.logout-top[disabled]{opacity:.6;cursor:wait}
+.side-foot{position:sticky;bottom:0;background:var(--deep);padding-bottom:2px}
+.side-account{border-top:1px solid rgba(255,255,255,.16);padding:12px 12px 9px;margin-top:10px;min-width:0}
+.side-account b{display:block;color:#fff;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-account span{display:block;font-size:.83rem;color:#a9cfc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+.side-link.side-logout{background:var(--accent);color:#fff;justify-content:center;font-weight:700;padding:12px;margin-bottom:4px}
+.side-link.side-logout:hover{background:var(--accent-d)}
+.side-link.side-logout[disabled]{opacity:.6;cursor:wait}
+@media(min-width:901px){.mobile-bar .logo{display:none}}
+@media(max-width:900px){.mobile-bar{padding:10px 16px}}
+@media(max-width:520px){
+  .mobile-bar{gap:9px;padding:9px 12px}
+  .mobile-bar .logo>span{display:none}
+  .logout-top{padding:8px 13px}
 }
 .bottom-nav{display:none}
 @media(max-width:900px){
@@ -975,7 +994,10 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
     <button class="side-link" data-screen="help"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>সাহায্য ও নির্দেশনা</button>
     <button class="side-link" data-screen="admin" id="admin-nav" style="display:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>অ্যাডমিন প্যানেল<span class="admin-count" id="admin-badge" style="display:none">০</span></button>
     <div style="flex:1"></div>
-    <button class="side-link" id="logout-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>লগআউট</button>
+    <div class="side-foot">
+      <div class="side-account"><b id="side-shop-bottom">আমার দোকান</b><span id="side-email"></span></div>
+      <button type="button" class="side-link side-logout" id="logout-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>লগ আউট</button>
+    </div>
   </aside>
 
   <div>
@@ -984,7 +1006,11 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="rgba(255,255,255,.14)"/><path d="M10 20l2.2-7h23.6L38 20a4.6 4.6 0 0 1-9.2 0 4.6 4.6 0 0 1-9.6 0A4.6 4.6 0 0 1 10 20z" fill="#ffb020"/><path d="M13 27h22v9H13z" fill="#fff"/><rect x="21" y="29.5" width="6" height="6.5" rx="1" fill="#0c7a5c"/></svg>
         <span>Bikri<span class="desk">Desk</span></span>
       </span>
-      <span class="shop"><b id="mob-shop" style="color:#fff">আমার দোকান</b><br><span id="mob-plan">ট্রায়াল চলছে</span></span>
+      <div class="app-account">
+        <b id="mob-shop">আমার দোকান</b>
+        <span class="app-account-sub"><span id="mob-email"></span><span class="sep" aria-hidden="true">·</span><span id="mob-plan">ট্রায়াল চলছে</span></span>
+      </div>
+      <button type="button" class="logout-top" id="logout-btn-top" aria-label="লগ আউট করুন"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>লগ আউট</button>
     </div>
 
     <main class="app-main">
@@ -1971,8 +1997,8 @@ function firebaseReady(errId){
 }
 function setBusy(btn,busy,busyText){
   if(!btn)return;
-  if(busy){btn.dataset.label=btn.textContent;btn.textContent=busyText;btn.disabled=true}
-  else{btn.textContent=btn.dataset.label||btn.textContent;btn.disabled=false}
+  if(busy){if(!btn.disabled)btn.dataset.label=btn.innerHTML;btn.textContent=busyText;btn.disabled=true}
+  else{if(btn.dataset.label)btn.innerHTML=btn.dataset.label;btn.disabled=false}
 }
 function applyProfile(user,data){
   resetState();
@@ -2113,11 +2139,17 @@ document.addEventListener("click",function(e){
   var s=e.target.closest("[data-screen]");
   if(s){ e.preventDefault(); showScreen(s.getAttribute("data-screen")); }
 });
-function enterApp(screen){
-  if(!currentUser){go("login");return}
+function updateAccountUI(){
+  var email=(currentUser&&currentUser.email)||state.email||"";
   $("#side-shop").textContent=state.shop; $("#mob-shop").textContent=state.shop;
+  $("#side-shop-bottom").textContent=state.shop;
+  $("#side-email").textContent=email; $("#mob-email").textContent=email;
   $("#ob-shop").textContent=state.shop;
   $("#side-plan").textContent=planLabel(); $("#mob-plan").textContent=planLabel();
+}
+function enterApp(screen){
+  if(!currentUser){go("login");return}
+  updateAccountUI();
   var adm=isAdminUser();
   $("#admin-nav").style.display=adm?"":"none";
   var am=$("#admin-more");if(am)am.style.display=adm?"":"none";
@@ -2127,16 +2159,25 @@ function enterApp(screen){
   $("#set-phone").value=state.phone; $("#set-email").value=state.email; $("#set-address").value=state.address||"";
   showScreen(screen||"overview");
 }
-$("#logout-btn").addEventListener("click",function(){
+var loggingOut=false;
+function doLogout(){
+  if(loggingOut)return;
+  loggingOut=true;
+  var btns=[$("#logout-btn"),$("#logout-btn-top")];
+  btns.forEach(function(b){if(b)b.disabled=true});
   clearTimeout(persistTimer);
   var done=function(){
-    currentUser=null;loadedUid=null;hydrated=false;resetState();syncUIFromState();
-    go("landing");toast("লগআউট হয়েছে। আবার দেখা হবে!");
+    loggingOut=false;
+    btns.forEach(function(b){if(b)b.disabled=false});
+    currentUser=null;loadedUid=null;hydrated=false;resetState();syncUIFromState();updateAccountUI();
+    go("landing");toast("লগ আউট হয়েছে। আবার দেখা হবে!");
   };
   persistState(false).then(function(){
     if(fbAuth)return fbAuth.signOut().catch(function(){});
   }).then(done,done);
-});
+}
+$("#logout-btn").addEventListener("click",doLogout);
+$("#logout-btn-top").addEventListener("click",doLogout);
 $("#more-btn").addEventListener("click",function(){$("#more-sheet").classList.add("open")});
 $("#more-close").addEventListener("click",function(){$("#more-sheet").classList.remove("open")});
 $("#more-sheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
@@ -2197,13 +2238,17 @@ $("#signup-form").addEventListener("submit",function(e){
       toast("৭ দিনের ফ্রি ট্রায়াল শুরু হয়েছে — Facebook ও Instagram দিয়ে শুরু করুন। AI ও WhatsApp ট্রায়ালে নেই।");
     }).catch(function(err){
       if(err&&err.code==="bikridesk/device-blocked"){
-        return rollbackNewUser(cred.user).then(function(){showErr("#signup-err",DEVICE_BLOCKED_MSG)});
+        /* Reset the button right away — never leave it in the loading
+           state while the blocked account is rolled back. */
+        showErr("#signup-err",DEVICE_BLOCKED_MSG);
+        authOperation=false;setBusy(btn,false);
+        rollbackNewUser(cred.user);
+        return;
       }
-      loadedUid=null;hydrated=false;
-      return fbAuth.signOut().catch(function(){}).then(function(){
-        currentUser=null;
-        showErr("#signup-err","অ্যাকাউন্ট তৈরি হয়েছে, কিন্তু তথ্য সংরক্ষণ হয়নি। একই ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করে আবার চেষ্টা করুন।");
-      });
+      loadedUid=null;hydrated=false;currentUser=null;
+      showErr("#signup-err","অ্যাকাউন্ট তৈরি হয়েছে, কিন্তু তথ্য সংরক্ষণ হয়নি। একই ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করে আবার চেষ্টা করুন।");
+      authOperation=false;setBusy(btn,false);
+      fbAuth.signOut().catch(function(){});
     });
   }).catch(function(err){
     showErr("#signup-err",authErrorMessage(err));
@@ -2271,7 +2316,10 @@ function googleSignIn(fromSignup){
         toast("অ্যাকাউন্ট তৈরি হয়েছে! দোকানের তথ্য সেটিংস থেকে ঠিক করে নিন, তারপর সেটআপের ধাপগুলো দেখুন।");
       }).catch(function(err){
         if(err&&err.code==="bikridesk/device-blocked"){
-          return rollbackNewUser(user).then(function(){showErr(errId,DEVICE_BLOCKED_MSG)});
+          showErr(errId,DEVICE_BLOCKED_MSG);
+          authOperation=false;setBusy(btn,false);
+          rollbackNewUser(user);
+          return null;
         }
         throw err;
       });
@@ -3264,7 +3312,7 @@ $("#shop-form").addEventListener("submit",function(e){
   if(!shop)return toast("দোকানের নাম দিন।");
   state.shop=shop;state.owner=$("#set-owner").value.trim();
   state.phone=$("#set-phone").value.trim();state.email=$("#set-email").value.trim();state.address=$("#set-address").value.trim();schedulePersist();
-  $("#side-shop").textContent=shop;$("#mob-shop").textContent=shop;$("#ob-shop").textContent=shop;
+  updateAccountUI();
   toast("দোকানের তথ্য সংরক্ষণ হয়েছে।");
 });
 $("#export-btn").addEventListener("click",function(){
