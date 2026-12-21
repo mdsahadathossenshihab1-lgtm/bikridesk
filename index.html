@@ -421,7 +421,9 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
 .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:820px){.guide-grid{grid-template-columns:1fr}}
 .access-id-box{background:var(--deep);color:#eaf6f1;border-radius:16px;padding:20px;margin-bottom:16px}
-.access-id-box b.id{font-size:1.25rem;color:var(--gold);word-break:break-all}
+.access-id-box b.id{font-size:1.25rem;color:var(--gold);word-break:break-all;line-height:1.5}
+.access-id-box b.id a{color:var(--gold);font-size:1.02rem;text-decoration:underline;text-underline-offset:3px}
+.access-id-box b.id a:hover{color:#fff}
 .support-chat{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
 .support-msgs{max-height:52dvh;min-height:300px;overflow:auto;padding:16px;display:grid;gap:10px;background:var(--surface2);align-content:start}
 .support-msgs .bubble{white-space:pre-line;word-break:break-word}
@@ -1606,7 +1608,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <div class="spacer"></div><button class="btn accent sm" data-screen="support">সেটআপ টিমের সাথে চ্যাট</button></div>
         <div class="access-id-box">
           <p style="margin-bottom:6px">আপনার Facebook Page-এ অ্যাডমিন অ্যাক্সেস দেবেন এই BikriDesk আইডিতে:</p>
-          <b class="id" id="bd-access-id">শীঘ্রই জানানো হবে — সেটআপ চ্যাটে জিজ্ঞেস করুন</b>
+          <b class="id" id="bd-access-id">শাহাদাত হোসেন শিহাব<br><a href="https://www.facebook.com/ShShihab63" target="_blank" rel="noopener">https://www.facebook.com/ShShihab63</a></b>
           <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
             <button class="btn white sm" id="bd-access-copy">আইডি কপি করুন</button>
             <button class="btn accent sm" id="guide-setup-request">সেটআপের অনুরোধ পাঠান</button>
@@ -1736,7 +1738,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
               <input class="input" id="bd-access-input" placeholder="যেমন: facebook.com/bikridesk.setup বা প্রোফাইল আইডি" autocomplete="off">
               <button class="btn accent" type="submit">সংরক্ষণ করুন</button>
             </div>
-            <p class="hint" style="font-size:.85rem;color:var(--muted);margin-top:6px">খালি রাখলে গাইডে “শীঘ্রই জানানো হবে” দেখাবে।</p>
+            <p class="hint" style="font-size:.85rem;color:var(--muted);margin-top:6px">খালি রাখলে ডিফল্ট আইডি দেখাবে: শাহাদাত হোসেন শিহাব (facebook.com/ShShihab63)। এখানে অন্য আইডি বসালে সেটাই ডিফল্টের বদলে গাইড ও সাপোর্ট উত্তরে দেখাবে।</p>
           </form>
         </div>
         <div class="stat-grid">
@@ -3589,13 +3591,24 @@ $("#support-form").addEventListener("submit",function(e){
    siteSettings/setup, admin-only write. Writes fail soft with a visible
    warning in the chat / admin panel until rules allow them. */
 var bikrideskAccessId="",settingsListening=false,settingsError="";
+var DEFAULT_ACCESS_NAME="শাহাদাত হোসেন শিহাব";
+var DEFAULT_ACCESS_URL="https://www.facebook.com/ShShihab63";
 var supportMsgs=[],supportThread=null,supportListeningFor=null,supportError="";
 var supportUnsubs=[];
 function accessIdText(){
-  return bikrideskAccessId||"শীঘ্রই জানানো হবে — সেটআপ চ্যাটে জিজ্ঞেস করুন";
+  return bikrideskAccessId||(DEFAULT_ACCESS_NAME+" ("+DEFAULT_ACCESS_URL+")");
 }
 function renderSetupGuide(){
-  var el=$("#bd-access-id");if(el)el.textContent=accessIdText();
+  var el=$("#bd-access-id");
+  if(el){
+    if(bikrideskAccessId){
+      el.innerHTML=/^https?:\/\//i.test(bikrideskAccessId)
+        ?'<a href="'+esc(bikrideskAccessId)+'" target="_blank" rel="noopener">'+esc(bikrideskAccessId)+"</a>"
+        :esc(bikrideskAccessId);
+    }else{
+      el.innerHTML=esc(DEFAULT_ACCESS_NAME)+'<br><a href="'+DEFAULT_ACCESS_URL+'" target="_blank" rel="noopener">'+esc(DEFAULT_ACCESS_URL)+"</a>";
+    }
+  }
   var inp=$("#bd-access-input");
   if(inp&&document.activeElement!==inp)inp.value=bikrideskAccessId||"";
 }
@@ -3777,10 +3790,11 @@ $("#guide-access-done").addEventListener("click",function(){
   renderAll();showScreen("support");
 });
 $("#bd-access-copy").addEventListener("click",function(){
-  if(!bikrideskAccessId)return toast("BikriDesk আইডি এখনো জানানো হয়নি — সেটআপ চ্যাটে জিজ্ঞেস করুন।");
+  var toCopy=bikrideskAccessId||DEFAULT_ACCESS_URL;
+  var doneMsg=bikrideskAccessId?"আইডি কপি হয়েছে।":"শাহাদাত হোসেন শিহাব-এর প্রোফাইল লিংক কপি হয়েছে।";
   if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(bikrideskAccessId).then(function(){toast("আইডি কপি হয়েছে।")},function(){toast(bikrideskAccessId)});
-  else toast(bikrideskAccessId);
+    navigator.clipboard.writeText(toCopy).then(function(){toast(doneMsg)},function(){toast(toCopy)});
+  else toast(toCopy);
 });
 $("#bd-access-form").addEventListener("submit",function(e){
   e.preventDefault();
@@ -3792,7 +3806,7 @@ $("#bd-access-form").addEventListener("submit",function(e){
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true}).then(function(){
     bikrideskAccessId=v;renderSetupGuide();
-    toast(v?"BikriDesk আইডি সংরক্ষণ হয়েছে — এখন সেটআপ গাইডে সব ক্লায়েন্ট দেখতে পাবে।":"আইডি খালি করা হয়েছে — গাইডে “শীঘ্রই জানানো হবে” দেখাবে।");
+    toast(v?"BikriDesk আইডি সংরক্ষণ হয়েছে — এখন সেটআপ গাইডে সব ক্লায়েন্ট দেখতে পাবে।":"আইডি খালি করা হয়েছে — গাইডে ডিফল্ট আইডি (শাহাদাত হোসেন শিহাব) দেখাবে।");
   }).catch(function(err){
     toast("সংরক্ষণ হয়নি ("+(err&&err.code||"error")+"). Firestore rules-এ siteSettings/setup-এ অ্যাডমিন write অনুমতি লাগবে।");
   });
