@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="BikriDesk — CRM মাসে মাত্র ৳৫০০, AI এজেন্টের প্রথম প্যাক ৳১,০০০ (১,০০০ ক্রেডিটসহ)। প্রথম প্যাকেজ মোট ৳১,৫০০। এক ইনবক্স, অর্ডার, COD কনফার্মেশন কল ও কুরিয়ার বুকিং।">
+<meta name="description" content="BikriDesk — ৭ দিনের ফ্রি ট্রায়ালে Facebook ও Instagram ইনবক্স আর হাতে অর্ডার নেওয়া (AI এজেন্ট ও WhatsApp ট্রায়ালে নেই)। CRM মাসে ৳৫০০ থেকে, AI ট্রাই করতে ৳৫০০ ক্রেডিট প্যাক।">
 <link rel="icon" href="data:,">
 <title>BikriDesk — অনলাইন দোকানের পুরো ব্যবস্থাপনা এক জায়গায়</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,6 +176,12 @@ footer.site{border-top:1px solid var(--line);background:var(--surface);padding:4
 .plan-opt.sel{border-color:var(--primary);background:var(--ok-bg)}
 .form-err{display:none;background:var(--danger-bg);color:var(--danger);border-radius:11px;padding:11px 14px;margin-bottom:14px;font-size:.95rem}
 .form-err.show{display:block}
+.google-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.google-btn:hover{background:var(--surface2)}
+.google-btn .g-mark{font-family:Arial,sans-serif;font-weight:700;font-size:1.15rem;color:#4285f4}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem;margin:16px 0}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+.device-note{display:flex;gap:9px;background:var(--info-bg);border-radius:11px;padding:11px 14px;font-size:.92rem;margin-bottom:16px}
 /* ---------- app shell ---------- */
 .app{display:none;min-height:100dvh}
 .app.on{display:grid;grid-template-columns:248px 1fr}
@@ -377,6 +383,18 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
 .msg-preview{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-line;font-size:.97rem}
 .cost-strip{margin-top:18px;background:var(--ok-bg);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .cost-strip p{color:var(--ink)}
+.lock-banner{display:flex;gap:14px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid var(--gold);border-radius:16px;padding:18px;margin-bottom:16px;flex-wrap:wrap}
+.lock-banner .grow{flex:1;min-width:220px}
+.locked-wrap{opacity:.55;pointer-events:none;filter:saturate(.6)}
+.admin-count{background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;padding:0 7px;margin-left:auto}
+.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.source-grid{grid-template-columns:1fr}}
+.source-opt{border:2px solid var(--line);border-radius:16px;padding:20px;background:var(--surface)}
+.source-opt.sel{border-color:var(--primary);background:var(--ok-bg)}
+.example-cols{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.example-cols span{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:700;font-size:.92rem}
+.notif-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.notif-item.new{border-color:var(--gold);background:var(--warn-bg)}
 </style>
 </head>
 <body>
@@ -405,16 +423,17 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
 <div class="hero">
   <div class="wrap hero-in">
     <div>
-      <span class="pill">প্রথম প্যাকেজ মাত্র ৳১,৫০০ · CRM ৳৫০০/মাস + AI ৳১,০০০</span>
+      <span class="pill">৭ দিন ফ্রি ট্রায়াল · Facebook + Instagram · AI ট্রাই ৳৫০০ ক্রেডিটে</span>
       <h1>রাত ৩টায়ও কাস্টমারকে উত্তর দেবে <span class="hl">আপনার AI এজেন্ট</span></h1>
-      <p class="sub">Facebook, Instagram, WhatsApp আর আপনার ওয়েবসাইটের সব মেসেজ এক ইনবক্সে। আপনার ব্যবসার তথ্য দিয়ে তৈরি AI এজেন্ট ২৪ ঘণ্টা উত্তর দেবে, অর্ডার নেবে — আর COD কনফার্মেশন কল ও কুরিয়ার বুকিংও হবে একই জায়গা থেকে। CRM মাসে মাত্র ৳৫০০, আর AI এজেন্টের প্রথম প্যাক একবারের জন্য ৳১,০০০ — তাতে ১,০০০টি AI ক্রেডিটও থাকবে।</p>
+      <p class="sub">Facebook, Instagram, WhatsApp আর আপনার ওয়েবসাইটের সব মেসেজ এক ইনবক্সে। আপনার ব্যবসার তথ্য দিয়ে তৈরি AI এজেন্ট ২৪ ঘণ্টা উত্তর দেবে, অর্ডার নেবে — আর COD কনফার্মেশন কল ও কুরিয়ার বুকিংও হবে একই জায়গা থেকে। CRM মাসে মাত্র ৳৫০০ থেকে। <b>৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram-এর মেসেজ আর হাতে অর্ডার নেওয়া যাবে — AI এজেন্ট ও WhatsApp ট্রায়ালে থাকবে না।</b> AI ট্রাই করতে চাইলে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনলেই ট্রায়ালের মধ্যেই AI চালু হবে।</p>
       <div class="hero-cta">
         <button class="btn accent" data-go="signup">৭ দিনের ফ্রি ট্রায়াল শুরু করুন</button>
         <button class="btn white" data-go="login">আমার অ্যাকাউন্টে যান</button>
       </div>
-      <p class="hero-note">CRM-এর ৭ দিনের ফ্রি ট্রায়াল। AI এজেন্ট তৈরি করে বসিয়ে দেওয়া আর সব চ্যানেলের সেটআপ আমরাই করে দেব — আপনাকে শুধু পেজের অ্যাক্সেস আর ব্যবসার তথ্য দিতে হবে, পাসওয়ার্ড কখনোই না।</p>
+      <p class="hero-note">ট্রায়াল শুরু করলেই শুধু ৭ দিনের ফ্রি ট্রায়াল চালু হবে — কোনো পেইড প্যাকেজ চালু হবে না। ট্রায়ালে Facebook ও Instagram-এর মেসেজের উত্তর নিজে দিয়ে অর্ডার অপশনে হাতে অর্ডার যোগ করবেন। AI এজেন্ট ও WhatsApp পেইড প্যাকেজ/ক্রেডিটে পাওয়া যাবে। সেটআপে সাহায্য লাগলে আমরাই করে দেব — পাসওয়ার্ড কখনোই লাগবে না।</p>
       <div class="hero-points">
-        <span><span class="tick">✓</span> AI এজেন্ট ২৪ ঘণ্টা উত্তর দেয়</span>
+        <span><span class="tick">✓</span> ট্রায়ালে Facebook + Instagram ফ্রি</span>
+        <span><span class="tick">✓</span> AI ট্রাই মাত্র ৳৫০০ ক্রেডিটে</span>
         <span><span class="tick">✓</span> এক ইনবক্সে সব চ্যানেল</span>
         <span><span class="tick">✓</span> কনফার্মেশন কল আমরাই করি</span>
         <span><span class="tick">✓</span> অটোমেটিক কুরিয়ার বুকিং</span>
@@ -424,7 +443,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <div class="preview-head">
         <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
         <span style="margin-left:6px">আজকের সারসংক্ষেপ</span>
-        <span class="badge ok" style="margin-left:auto">সব চ্যানেল চালু</span>
+        <span class="badge warn" style="margin-left:auto">ট্রায়ালে Facebook + Instagram</span>
       </div>
       <div class="preview-body">
         <div class="pv-stats">
@@ -434,8 +453,8 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         </div>
         <div class="pv-row"><span class="pv-ico" style="background:var(--fb)">f</span><div class="grow"><b>Facebook Page</b><div class="small muted">মেসেজ সরাসরি ইনবক্সে আসবে</div></div><span class="badge ok">সংযুক্ত</span></div>
         <div class="pv-row"><span class="pv-ico" style="background:var(--ig)">◎</span><div class="grow"><b>Instagram</b><div class="small muted">ডিরেক্ট মেসেজ একই ইনবক্সে</div></div><span class="badge ok">সংযুক্ত</span></div>
-        <div class="pv-row"><span class="pv-ico" style="background:#1faa55">✆</span><div class="grow"><b>WhatsApp Business</b><div class="small muted">একই নম্বর, ফোনেও চলবে</div></div><span class="badge ok">সংযুক্ত</span></div>
-        <div class="pv-row"><span class="pv-ico" style="background:var(--accent)">AI</span><div class="grow"><b>AI এজেন্ট</b><div class="small muted">২৪ ঘণ্টা উত্তর দিচ্ছে, অর্ডার নিচ্ছে</div></div><span class="badge ok">চালু</span></div>
+        <div class="pv-row"><span class="pv-ico" style="background:#1faa55">✆</span><div class="grow"><b>WhatsApp Business</b><div class="small muted">পেইড প্যাকেজে — ফ্রি ট্রায়ালে নেই</div></div><span class="badge warn">পেইড প্যাকে</span></div>
+        <div class="pv-row"><span class="pv-ico" style="background:var(--accent)">AI</span><div class="grow"><b>AI এজেন্ট</b><div class="small muted">ফ্রি ট্রায়ালে নেই — ৳৫০০ ক্রেডিট কিনলেই ট্রাই করা যাবে</div></div><span class="badge warn">ক্রেডিটে</span></div>
         <div class="pv-row"><span class="pv-ico" style="background:var(--deep)">▦</span><div class="grow"><b>কুরিয়ার বুকিং</b><div class="small muted">Steadfast · Pathao · RedX — আপনার নিজের অ্যাকাউন্টে</div></div><span class="badge info">অটোমেটিক</span></div>
       </div>
     </div>
@@ -449,10 +468,10 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <p>আপনাকে কোনো টেকনিক্যাল কাজ করতে হবে না। অ্যাকাউন্ট খুলুন, বাকিটা আমাদের টিম সাজিয়ে দেবে।</p>
     </div>
     <div class="steps">
-      <div class="card step"><div class="num">১</div><h3>অ্যাকাউন্ট খুলুন</h3><p>দোকানের নাম আর মোবাইল নম্বর দিয়ে দুই মিনিটে অ্যাকাউন্ট খুলুন। CRM-এর ৭ দিনের ফ্রি ট্রায়াল দিয়ে শুরু করুন।</p></div>
+      <div class="card step"><div class="num">১</div><h3>অ্যাকাউন্ট খুলুন — শুধু ট্রায়াল</h3><p>দোকানের নাম আর মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুলুন। সাথে সাথে শুধু ৭ দিনের ফ্রি ট্রায়াল শুরু হবে, কোনো পেইড প্যাকেজ চালু হবে না।</p></div>
       <div class="card step"><div class="num">২</div><h3>পেজের অ্যাক্সেস দিন</h3><p>আপনার Facebook Page-এ আমাদের অ্যাডমিন অ্যাক্সেস দিন। পাসওয়ার্ড দেওয়ার দরকার নেই, আর অ্যাক্সেস যেকোনো সময় সরিয়ে নিতে পারবেন।</p></div>
-      <div class="card step"><div class="num">৩</div><h3>আমরা সেটআপ করি</h3><p>সব চ্যানেল কানেক্ট করার পাশাপাশি আপনার প্রোডাক্ট, দাম আর ডেলিভারির তথ্য দিয়ে আপনার দোকানের AI এজেন্ট তৈরি করে বসিয়ে দেব। কুরিয়ার অ্যাকাউন্টও জুড়ে দেওয়া হবে।</p></div>
-      <div class="card step"><div class="num">৪</div><h3>বিক্রিতে মন দিন</h3><p>AI এজেন্ট মেসেজের উত্তর দিয়ে অর্ডার নেবে, আমরা কল করে নিশ্চিত করব, পার্সেল কুরিয়ারে বুক হয়ে যাবে। আপনি শুধু ড্যাশবোর্ড দেখুন।</p></div>
+      <div class="card step"><div class="num">৩</div><h3>ট্রায়ালে নিজে অর্ডার নিন</h3><p>ট্রায়ালে Facebook ও Instagram-এর মেসেজের উত্তর নিজে দিন, তারপর অর্ডার অপশনে গিয়ে প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকার পরিমাণ দিয়ে হাতে অর্ডার যোগ করুন। AI এজেন্ট ও WhatsApp এই ট্রায়ালে থাকবে না।</p></div>
+      <div class="card step"><div class="num">৪</div><h3>চাইলে AI ট্রাই করুন</h3><p>AI এজেন্ট ট্রাই করতে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন — পেমেন্ট অনুমোদন হলেই ট্রায়ালের মধ্যেই AI চালু হবে। WhatsApp পেতে পেইড CRM প্যাকেজ নিতে হবে।</p></div>
     </div>
     <div style="margin-top:34px">
       <p class="muted" style="text-align:center;margin-bottom:14px;font-weight:600">যেসব চ্যানেল এক ইনবক্সে আসবে</p>
@@ -463,7 +482,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <span class="chan-chip"><span class="pv-ico" style="background:var(--tt)">♪</span>TikTok</span>
         <span class="chan-chip"><span class="pv-ico" style="background:var(--deep)">⌂</span>আপনার ওয়েবসাইট</span>
       </div>
-      <p class="small muted" style="text-align:center;margin-top:12px">TikTok-এর মেসেজ সংযোগ শীঘ্রই আসছে। Facebook, Instagram, WhatsApp আর ওয়েবসাইট দিয়ে আজই শুরু করা যাবে।</p>
+      <p class="small muted" style="text-align:center;margin-top:12px"><b>ফ্রি ট্রায়ালে শুধু Facebook ও Instagram।</b> WhatsApp পেইড প্যাকেজে পাওয়া যাবে, TikTok শীঘ্রই আসছে।</p>
     </div>
   </div>
 </section>
@@ -476,9 +495,9 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
     </div>
     <div class="feat-grid">
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>এক ইনবক্সে সব মেসেজ</h3><p>Facebook, Instagram, WhatsApp আর ওয়েবসাইটের মেসেজ এক ইনবক্সে। কোন চ্যানেল থেকে এসেছে তা ব্যাজে দেখা যাবে, উত্তরও এখান থেকেই যাবে।</p></div>
+        <h3>এক ইনবক্সে সব মেসেজ</h3><p>Facebook, Instagram, WhatsApp আর ওয়েবসাইটের মেসেজ এক ইনবক্সে। তবে মনে রাখুন — ৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram চলবে, WhatsApp ট্রায়ালে থাকবে না।</p></div>
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-        <h3>চ্যাট থেকেই অর্ডার তৈরি</h3><p>কাস্টমারের সাথে কথা বলতে বলতেই এক ক্লিকে অর্ডার তৈরি করুন — প্রোডাক্ট, সাইজ, দাম, ঠিকানা সব গুছিয়ে লেখা থাকবে।</p></div>
+        <h3>হাতে অর্ডার যোগ করুন</h3><p>ট্রায়ালে মেসেজের উত্তর নিজে দিয়ে অর্ডার অপশনে প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকার পরিমাণ বসিয়ে অর্ডার যোগ করুন। AI চালু থাকলে অর্ডার ফর্মে অর্ডার নিজে থেকেই আসবে।</p></div>
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
         <h3>COD কনফার্মেশন কল আমরাই করি</h3><p>অর্ডার এলেই আমাদের সার্ভিস কাস্টমারকে কল করে অর্ডার আর ঠিকানা নিশ্চিত করবে। আপনাকে আর কল করতে হবে না, ভুয়া অর্ডারও কমবে।</p></div>
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l4 4v3h-8z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div>
@@ -486,7 +505,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <h3>কাস্টমারের পুরো ইতিহাস</h3><p>কে আগে কয়বার অর্ডার করেছে, কয়বার পার্সেল ফেরত দিয়েছে, কখন কল হয়েছে — সব তথ্য কাস্টমারের প্রোফাইলে থাকবে।</p></div>
       <div class="card feat"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><path d="M12 3v3"/><rect x="4" y="8" width="16" height="11" rx="3"/><circle cx="9" cy="13.5" r="1" fill="#0c7a5c"/><circle cx="15" cy="13.5" r="1" fill="#0c7a5c"/><path d="M9.5 16.5h5"/></svg></div>
-        <h3>আপনার দোকানের AI এজেন্ট</h3><p>আপনার প্রোডাক্ট, দাম, সাইজ আর ডেলিভারির তথ্য দিয়ে তৈরি AI ২৪ ঘণ্টা কাস্টমারকে উত্তর দেয়, অর্ডার নেয়। প্রথম প্যাক মাত্র ৳১,০০০ — AI তৈরি করে দেওয়াসহ ১,০০০ ক্রেডিট থাকবে।</p></div>
+        <h3>আপনার দোকানের AI এজেন্ট</h3><p>AI ফ্রি ট্রায়ালে থাকবে না। ট্রাই করতে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন, অথবা প্রথম প্যাক ৳১,০০০-এ AI তৈরি করে দেওয়াসহ ১,০০০ ক্রেডিট নিন। AI প্রোডাক্ট দেখবে আপনার ওয়েবসাইট বা Google Sheet থেকে — আলাদা প্রোডাক্ট তালিকা BikriDesk-এ রাখতে হবে না।</p></div>
     </div>
   </div>
 </section>
@@ -495,9 +514,9 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
   <div class="wrap">
     <div class="ai-grid">
       <div>
-        <span class="badge ok" style="font-size:.92rem;padding:5px 14px">AI প্রথম প্যাক ৳১,০০০ · তৈরি করে দেওয়া + ১,০০০ ক্রেডিট</span>
+        <span class="badge ok" style="font-size:.92rem;padding:5px 14px">AI ফ্রি ট্রায়ালে নেই · ট্রাই ৳৫০০ ক্রেডিটে · প্রথম প্যাক ৳১,০০০</span>
         <h2 style="font-size:clamp(1.7rem,3.8vw,2.4rem);font-weight:800;margin-top:14px">আপনার ব্যবসা বুঝে উত্তর দেওয়া AI এজেন্ট</h2>
-        <p class="muted" style="margin-top:12px;font-size:1.06rem">এটা সাধারণ চ্যাটবট না, আর সব কথায় AI-ও লাগে না — স্বাগত মেসেজ, বাটন, অর্ডার ফর্ম আর নিশ্চিতকরণ মেসেজ সিস্টেম নিজে পাঠায়, AI শুধু আসল প্রশ্নের উত্তর দেয়। তাই লম্বা চ্যাট হলেও খরচ বাড়ে না। আপনার দোকানের প্রোডাক্ট, দাম, সাইজ, ডেলিভারি চার্জ, ডেলিভারির এলাকা, রিটার্নের নিয়ম আর সাধারণ প্রশ্নের উত্তর — এই তথ্য দিয়ে আমাদের টিম শুধু আপনার দোকানের জন্য আলাদা AI এজেন্ট তৈরি করে BikriDesk-এ বসিয়ে দেবে। চালু করার আগে আমরা নিজেরা প্রশ্ন করে যাচাই করব, আপনাকেও দেখাব।</p>
+        <p class="muted" style="margin-top:12px;font-size:1.06rem">এটা সাধারণ চ্যাটবট না, আর সব কথায় AI-ও লাগে না — স্বাগত মেসেজ, বাটন, অর্ডার ফর্ম আর নিশ্চিতকরণ মেসেজ সিস্টেম নিজে পাঠায়, AI শুধু আসল প্রশ্নের উত্তর দেয়। তাই লম্বা চ্যাট হলেও খরচ বাড়ে না। প্রোডাক্ট ও দাম AI দেখবে আপনার সংযুক্ত ওয়েবসাইট থেকে; ওয়েবসাইট না থাকলে আপনার Google Sheet (প্রোডাক্টের নাম, বিবরণ, দাম, স্টক, সাইজ) থেকে। সাথে ডেলিভারি চার্জ, এলাকা, রিটার্নের নিয়ম আর সাধারণ প্রশ্নের উত্তর দিলেই আমাদের টিম শুধু আপনার দোকানের জন্য আলাদা AI এজেন্ট তৈরি করে BikriDesk-এ বসিয়ে দেবে। চালু করার আগে আমরা নিজেরা প্রশ্ন করে যাচাই করব, আপনাকেও দেখাব।</p>
         <div class="ai-points">
           <div class="ai-point"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
             <div><h3>২৪ ঘণ্টা উত্তর, অর্ডারও নেয়</h3><p>Facebook, Instagram আর WhatsApp-এ কাস্টমারের প্রশ্নের উত্তর দেয় সাথে সাথে — রাত ৩টায়ও। নাম, ঠিকানা, মোবাইল নম্বর আর সাইজ নিয়ে অর্ডার তৈরি করে ফেলে।</p></div></div>
@@ -517,7 +536,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
             <div class="bubble sys"><span class="who">সিস্টেম মেসেজ · AI খরচ নেই</span>আসসালামু আলাইকুম! আমাদের দোকানে স্বাগতম। কীভাবে সাহায্য করতে পারি?</div>
             <div class="quick-btns"><span>দাম জানতে চাই</span><span>অর্ডার করতে চাই</span><span>ডেলিভারি তথ্য</span></div>
             <div class="bubble cust"><span class="who">কাস্টমার</span>এই জামাটার স্ক্রিনশট দিলাম — আছে? দাম কত?</div>
-            <div class="bubble sys"><span class="who">স্টক তালিকা থেকে · সিস্টেম</span>হ্যাঁ, জামাটি স্টকে আছে। দাম ৳১,২৫০। সাইজ: M, L, XL।</div>
+            <div class="bubble sys"><span class="who">ওয়েবসাইট/Sheet থেকে · সিস্টেম</span>হ্যাঁ, জামাটি স্টকে আছে। দাম ৳১,২৫০। সাইজ: M, L, XL।</div>
             <div class="bubble cust"><span class="who">কাস্টমার</span>আমি অর্ডার করব, L সাইজ</div>
             <div class="form-preview"><b>অর্ডার ফর্ম — সিস্টেম পাঠিয়েছে</b><ul><li>নাম:</li><li>মোবাইল নম্বর:</li><li>পুরো ঠিকানা:</li><li>প্রোডাক্ট: জামা · সাইজ: L · পরিমাণ: ১</li></ul></div>
             <div class="bubble sys"><span class="who">সিস্টেম মেসেজ · AI খরচ নেই</span>ধন্যবাদ, ফারহানা আক্তার! আপনার অর্ডারটি সংরক্ষণ করা হয়েছে। প্রোডাক্ট: জামা (L), ডেলিভারি চার্জসহ মোট: ৳১,৩৭০। আমাদের টিম কল করে অর্ডারটি নিশ্চিত করবে।</div>
@@ -527,12 +546,12 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <div class="card" style="margin-top:16px">
           <h3 style="font-size:1.08rem;margin-bottom:8px">AI চালু করতে আপনার যা লাগবে</h3>
           <ul class="tick-list">
-            <li><span class="tick">✓</span>প্রোডাক্টের তালিকা ও দাম</li>
-            <li><span class="tick">✓</span>সাইজ, রঙ ও স্টকের তথ্য</li>
+            <li><span class="tick">✓</span>আপনার ওয়েবসাইটের ঠিকানা (প্রোডাক্ট ও দাম ওখান থেকেই দেখবে)</li>
+            <li><span class="tick">✓</span>ওয়েবসাইট না থাকলে Google Sheet-এর লিংক (নাম, বিবরণ, দাম, স্টক, সাইজ)</li>
             <li><span class="tick">✓</span>ডেলিভারি চার্জ ও কোন এলাকায় ডেলিভারি দেন</li>
             <li><span class="tick">✓</span>রিটার্ন ও বদলির নিয়ম</li>
           </ul>
-          <p class="muted small" style="margin-top:12px">এই তথ্য ড্যাশবোর্ডের AI এজেন্ট পেজে বসালেই হবে — বাকি সেটআপ আমাদের টিম করে দেবে। দাম বদলালে তথ্য আপডেট করলেই AI নতুন দাম বলবে।</p>
+          <p class="muted small" style="margin-top:12px">ড্যাশবোর্ডের “প্রোডাক্টের উৎস” পেজে ওয়েবসাইট বা Google Sheet-এর লিংক বসালেই হবে — BikriDesk-এ আলাদা প্রোডাক্ট তালিকা রাখার দরকার নেই। ওয়েবসাইট/Sheet-এ দাম বদলালে AI নতুন দামই দেখবে।</p>
         </div>
       </div>
     </div>
@@ -544,8 +563,8 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <div class="smart-steps">
         <div class="card smart-step"><div class="s-num">১</div><span class="badge sys">সিস্টেম মেসেজ · AI খরচ নেই</span>
           <h3>“হাই” বললেই স্বাগত মেসেজ</h3><p>কাস্টমার প্রথম মেসেজ দিলেই সিস্টেম সাথে সাথে তৈরি স্বাগত মেসেজ পাঠাবে, সাথে বাটন: <b>দাম জানতে চাই · অর্ডার করতে চাই · ডেলিভারি তথ্য</b>। এখানে AI লাগে না, ক্রেডিটও কাটে না।</p></div>
-        <div class="card smart-step"><div class="s-num">২</div><span class="badge sys">স্টক তালিকা থেকে</span>
-          <h3>স্ক্রিনশট দিলে স্টক দেখে উত্তর</h3><p>কাস্টমার প্রোডাক্টের স্ক্রিনশট পাঠালে বা কোনো প্রোডাক্টের কথা জিজ্ঞেস করলে সিস্টেম আপনার <b>প্রোডাক্ট স্টক তালিকা</b> দেখে জানাবে — আছে কিনা, সঠিক দাম কত, কোন সাইজ আছে। দাম সবসময় আপনার তালিকা থেকেই আসে, AI নিজে থেকে দাম বানায় না।</p></div>
+        <div class="card smart-step"><div class="s-num">২</div><span class="badge sys">ওয়েবসাইট/Sheet থেকে</span>
+          <h3>স্ক্রিনশট দিলে স্টক দেখে উত্তর</h3><p>কাস্টমার প্রোডাক্টের স্ক্রিনশট পাঠালে বা কোনো প্রোডাক্টের কথা জিজ্ঞেস করলে সিস্টেম আপনার <b>ওয়েবসাইট বা Google Sheet</b> দেখে জানাবে — আছে কিনা, সঠিক দাম কত, কোন সাইজ আছে। দাম সবসময় আপনার ওয়েবসাইট/Sheet থেকেই আসে, AI নিজে থেকে দাম বানায় না।</p></div>
         <div class="card smart-step"><div class="s-num">৩</div><span class="badge sys">অর্ডার ফর্ম · AI চ্যাট নয়</span>
           <h3>“অর্ডার করব” বললেই ফর্ম</h3><p>কাস্টমার অর্ডার করতে চাইলেই AI চ্যাট থেমে যাবে, সিস্টেম একটি গোছানো <b>অর্ডার ফর্ম</b> পাঠাবে — নাম, মোবাইল নম্বর, পুরো ঠিকানা, প্রোডাক্ট, সাইজ, পরিমাণ। নাম-ঠিকানা নিয়ে লম্বা AI চ্যাটের দরকার নেই।</p></div>
         <div class="card smart-step"><div class="s-num">৪</div><span class="badge sys">সিস্টেম মেসেজ · AI খরচ নেই</span>
@@ -571,7 +590,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <h2>একটা অর্ডার যেভাবে এগিয়ে যায়</h2>
       <p style="color:#cfe8dd;margin-top:8px">মেসেজ আসা থেকে পার্সেল কুরিয়ারে ওঠা পর্যন্ত — প্রতিটা ধাপ আপনি ড্যাশবোর্ডে দেখতে পাবেন।</p>
       <div class="flow-grid">
-        <div class="flow-item"><b>ধাপ ১ · স্বাগত মেসেজ ও উত্তর</b><p>কাস্টমার “হাই” বললেই সিস্টেম স্বাগত মেসেজ ও বাটন পাঠাবে। প্রোডাক্টের স্ক্রিনশট দিলে স্টক তালিকা থেকে দাম জানাবে, আসল প্রশ্নে AI উত্তর দেবে — দিন হোক বা গভীর রাত।</p></div>
+        <div class="flow-item"><b>ধাপ ১ · স্বাগত মেসেজ ও উত্তর</b><p>কাস্টমার “হাই” বললেই সিস্টেম স্বাগত মেসেজ ও বাটন পাঠাবে। প্রোডাক্টের স্ক্রিনশট দিলে ওয়েবসাইট/Google Sheet থেকে দাম জানাবে, আসল প্রশ্নে AI উত্তর দেবে — দিন হোক বা গভীর রাত।</p></div>
         <div class="flow-item"><b>ধাপ ২ · অর্ডার ফর্ম</b><p>কাস্টমার “অর্ডার করব” বললেই সিস্টেম অর্ডার ফর্ম পাঠাবে। ফর্ম পূরণ হলেই অর্ডার ওয়েবসাইটে সংরক্ষিত হবে আর সিস্টেম নাম ও মোট টাকাসহ নিশ্চিতকরণ মেসেজ পাঠাবে।</p></div>
         <div class="flow-item"><b>ধাপ ৩ · কনফার্মেশন কল</b><p>আমাদের সার্ভিস কাস্টমারকে কল করে অর্ডার ও ঠিকানা নিশ্চিত করবে।</p></div>
         <div class="flow-item"><b>ধাপ ৪ · কুরিয়ার বুকিং</b><p>নিশ্চিত হলেই পার্সেল আপনার কুরিয়ার অ্যাকাউন্টে অটোমেটিক বুক হয়ে যাবে।</p></div>
@@ -585,12 +604,12 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
   <div class="wrap">
     <div class="sec-head">
       <h2>সহজ দাম — CRM মাসে ৳৫০০, AI ক্রেডিটে চলবে</h2>
-      <p>CRM-এর মাসিক ফি আলাদা, AI এজেন্ট চলে আগাম কেনা ক্রেডিটে। কোনো লুকানো খরচ নেই — যতটুকু ব্যবহার করবেন, ততটুকুই খরচ। CRM-এর ৭ দিনের ফ্রি ট্রায়াল আছে, পেমেন্ট bKash-এ, যেকোনো সময় বন্ধ করা যাবে।</p>
+      <p>CRM-এর মাসিক ফি আলাদা, AI এজেন্ট চলে আগাম কেনা ক্রেডিটে। <b>৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram ইনবক্স আর হাতে অর্ডার নেওয়া যাবে — AI এজেন্ট ও WhatsApp ট্রায়ালে থাকবে না।</b> ট্রায়াল শুরু করলে কোনো পেইড প্যাকেজ চালু হবে না; প্যাকেজ চালু হবে শুধু পেমেন্ট অনুমোদনের পর। AI ট্রাই করতে ৳৫০০ ক্রেডিট প্যাক কিনুন।</p>
     </div>
     <div class="first-pack">
       <div>
         <h3>প্রথম প্যাকেজ — শুরু করতে মোট ৳১,৫০০</h3>
-        <p style="color:#cfe8dd;margin-top:8px"><b style="color:#fff">CRM ৳৫০০/মাস</b> (এক ইনবক্স, অর্ডার, কুরিয়ার বুকিং, কাস্টমারের ইতিহাস) <b style="color:var(--gold)">+</b> <b style="color:#fff">AI এজেন্টের প্রথম প্যাক ৳১,০০০ একবার</b> — আপনার ব্যবসার তথ্য দিয়ে AI তৈরি করে BikriDesk-এ বসিয়ে দেব, আর তাতে <b style="color:#fff">১,০০০টি AI ক্রেডিট</b> থাকবে। ১ ক্রেডিট = AI একজন কাস্টমারের কথোপকথন সামলাবে, মানে ১,০০০ ক্রেডিটে প্রায় ১,০০০ জন কাস্টমারের উত্তর ও অর্ডার AI নিজে নেবে।</p>
+        <p style="color:#cfe8dd;margin-top:8px"><b style="color:#fff">CRM ৳৫০০/মাস</b> (এক ইনবক্স, অর্ডার, কুরিয়ার বুকিং, কাস্টমারের ইতিহাস, WhatsApp) <b style="color:var(--gold)">+</b> <b style="color:#fff">AI এজেন্টের প্রথম প্যাক ৳১,০০০ একবার</b> — AI তৈরি করে BikriDesk-এ বসিয়ে দেব, তাতে <b style="color:#fff">১,০০০টি AI ক্রেডিট</b> থাকবে। শুধু AI ট্রাই করতে চাইলে <b style="color:#fff">৳৫০০-এ ৫০০ ক্রেডিট</b> কিনলেই ট্রায়ালের মধ্যেও AI চালু হবে। ফ্রি ট্রায়ালে AI ও WhatsApp থাকবে না।</p>
       </div>
       <div><div class="total">৳১,৫০০</div><p style="color:#cfe8dd;text-align:right" class="small">প্রথমবার মোট · তারপর CRM ৳৫০০/মাস<br>আর দরকারমতো AI ক্রেডিট রিচার্জ</p></div>
     </div>
@@ -602,14 +621,14 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <div class="amount">৳৫০০<span> / মাস</span></div>
         <p class="per-day">দিনে মাত্র ৳১৭ — এক কাপ চায়ের দামে</p>
         <ul>
-          <li><span class="tick">✓</span>Facebook + Instagram + WhatsApp + নিজের ওয়েবসাইট এক ইনবক্সে</li>
+          <li><span class="tick">✓</span>Facebook + Instagram + WhatsApp + নিজের ওয়েবসাইট এক ইনবক্সে (ট্রায়ালে শুধু Facebook + Instagram)</li>
           <li><span class="tick">✓</span>মাসে ৫০০টি অর্ডার ব্যবস্থাপনা</li>
           <li><span class="tick">✓</span>অটোমেটিক কুরিয়ার বুকিং (Steadfast · Pathao · RedX)</li>
           <li><span class="tick">✓</span>কাস্টমার ও ফেরতের ইতিহাস</li>
           <li><span class="tick">✓</span>COD কনফার্মেশন কল: নিশ্চিত অর্ডারপ্রতি ৳১০</li>
           <li><span class="tick">✓</span>AI এজেন্ট ক্রেডিটে চলবে — প্রথম প্যাক ৳১,০০০ (১,০০০ ক্রেডিটসহ)</li>
         </ul>
-        <button class="btn accent block" data-plan="Starter" data-go="signup">Starter দিয়ে ফ্রি ট্রায়াল শুরু করুন</button>
+        <button class="btn accent block" data-plan="Starter" data-go="signup">৭ দিনের ফ্রি ট্রায়াল শুরু করুন</button>
       </div>
       <div class="card price">
         <h3>Growth CRM</h3>
@@ -625,7 +644,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <li><span class="tick">✓</span>COD কনফার্মেশন কল: নিশ্চিত অর্ডারপ্রতি ৳১০</li>
           <li><span class="tick">✓</span>AI এজেন্ট ক্রেডিটে চলবে — রিচার্জে বোনাস ক্রেডিট</li>
         </ul>
-        <button class="btn ghost block" data-plan="Growth" data-go="signup">Growth দিয়ে ফ্রি ট্রায়াল শুরু করুন</button>
+        <button class="btn ghost block" data-plan="Growth" data-go="signup">৭ দিনের ফ্রি ট্রায়াল শুরু করুন</button>
       </div>
       <div class="card price">
         <h3>Pro CRM</h3>
@@ -641,7 +660,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <li><span class="tick">✓</span>COD কনফার্মেশন কল: নিশ্চিত অর্ডারপ্রতি ৳১০</li>
           <li><span class="tick">✓</span>AI এজেন্ট ক্রেডিটে চলবে — রিচার্জে বোনাস ক্রেডিট</li>
         </ul>
-        <button class="btn ghost block" data-plan="Pro" data-go="signup">Pro দিয়ে ফ্রি ট্রায়াল শুরু করুন</button>
+        <button class="btn ghost block" data-plan="Pro" data-go="signup">৭ দিনের ফ্রি ট্রায়াল শুরু করুন</button>
       </div>
     </div>
 
@@ -649,13 +668,13 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <h3 style="font-size:1.3rem">AI ক্রেডিট রিচার্জ — ক্রেডিট শেষ হলে আবার কিনুন</h3>
       <p class="muted" style="margin:8px 0 18px">AI মডেল আর WhatsApp — দুটোই ব্যবহার অনুযায়ী খরচ নেয়, তাই AI উত্তর চলে আগাম কেনা ক্রেডিটে। <b>১ ক্রেডিট = AI একজন কাস্টমারের কথোপকথন সামলাবে।</b> WhatsApp রিপ্লাইয়ের খরচ ক্রেডিটের ভেতরেই ধরা — Meta-কে আলাদা করে আপনার কিছু দিতে হবে না, কার্ডও লাগবে না। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, CRM সক্রিয় থাকলেই থেকে যাবে। আর মনে রাখুন — স্বাগত মেসেজ, বাটন, অর্ডার ফর্ম ও নিশ্চিতকরণ মেসেজ সিস্টেম পাঠায়, এগুলোতে AI ক্রেডিট কাটে না; ক্রেডিট লাগে শুধু আসল প্রশ্নের AI উত্তরে, তাই ক্রেডিট অনেক দিন চলে।</p>
       <div class="credit-grid">
-        <div class="credit-pack"><div class="amt">৳৫০০</div><div class="cr">৫০০ ক্রেডিট</div><p class="muted small" style="margin-top:6px">প্রায় ৫০০ জন কাস্টমারের কথোপকথন AI সামলাবে।</p></div>
-        <div class="credit-pack sel"><div class="amt">৳১,০০০</div><div class="cr">১,১০০ ক্রেডিট</div><div class="bonus">১০০ ক্রেডিট বোনাস</div><p class="muted small" style="margin-top:6px">প্রায় ১,১০০ জন কাস্টমারের কথোপকথন AI সামলাবে।</p></div>
+        <div class="credit-pack sel"><div class="bonus">AI ট্রাই প্যাক</div><div class="amt">৳৫০০</div><div class="cr">৫০০ ক্রেডিট</div><p class="muted small" style="margin-top:6px">ফ্রি ট্রায়ালে AI নেই — এই প্যাক কিনলেই ট্রায়ালের মধ্যেই AI এজেন্ট ট্রাই করা যাবে। প্রায় ৫০০ জন কাস্টমারের কথোপকথন AI সামলাবে।</p></div>
+        <div class="credit-pack"><div class="amt">৳১,০০০</div><div class="cr">১,১০০ ক্রেডিট</div><div class="bonus">১০০ ক্রেডিট বোনাস</div><p class="muted small" style="margin-top:6px">প্রায় ১,১০০ জন কাস্টমারের কথোপকথন AI সামলাবে।</p></div>
         <div class="credit-pack"><div class="amt">৳২,০০০</div><div class="cr">২,৪০০ ক্রেডিট</div><div class="bonus">৪০০ ক্রেডিট বোনাস</div><p class="muted small" style="margin-top:6px">প্রায় ২,৪০০ জন কাস্টমারের কথোপকথন AI সামলাবে।</p></div>
       </div>
       <div class="help-note ok" style="margin:18px 0 0">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <div><b>রিচার্জ মাত্র ৫ মিনিটে:</b> ড্যাশবোর্ডের AI এজেন্ট পেজ থেকে প্যাক বেছে bKash-এ টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন — <b>৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হয়ে যাবে।</b> কোনো কারণে দেরি হলে আমাদের টিম যাচাই করে নিজে যোগ করে দেবে। ক্রেডিট ১০০-তে নামলেই আগেই সতর্ক করা হবে। ক্রেডিট একদম শেষ হলে AI-এর অটো-উত্তর সাময়িকভাবে থেমে যাবে, কিন্তু আপনি ইনবক্স থেকে নিজে উত্তর দিতে পারবেন — রিচার্জ করলেই AI আবার চালু হবে।</div>
+        <div><b>রিচার্জ যেভাবে হবে:</b> ড্যাশবোর্ডের AI এজেন্ট পেজ থেকে প্যাক বেছে bKash-এ টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন — আমাদের কাছে সাথে সাথে নোটিফিকেশন যাবে, <b>পেমেন্ট যাচাই করে অনুমোদন দিলেই ক্রেডিট ব্যালেন্সে যোগ হবে</b> এবং AI চালু হবে। ক্রেডিট ১০০-তে নামলেই আগেই সতর্ক করা হবে। ক্রেডিট শেষ হলে AI-এর অটো-উত্তর থেমে যাবে, কিন্তু ইনবক্স থেকে নিজে উত্তর দিতে পারবেন।</div>
       </div>
     </div>
 
@@ -675,15 +694,17 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
   <div class="wrap">
     <div class="sec-head"><h2>সাধারণ প্রশ্নের উত্তর</h2></div>
     <div class="faq">
+      <details><summary>৭ দিনের ফ্রি ট্রায়ালে কী কী থাকবে, কী থাকবে না?</summary><p>ট্রায়ালে থাকবে শুধু <b>Facebook ও Instagram</b>-এর ইনবক্স/মেসেজ আর হাতে অর্ডার নেওয়া — মেসেজের উত্তর নিজে দিয়ে অর্ডার অপশনে প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকার পরিমাণ বসিয়ে অর্ডার যোগ করবেন। <b>AI এজেন্ট ও WhatsApp ফিচার ফ্রি ট্রায়ালে থাকবে না।</b> ট্রায়াল শুরু করলে শুধু ট্রায়ালই চালু হবে, কোনো পেইড প্যাকেজ চালু হবে না। AI ট্রাই করতে চাইলে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন — পেমেন্ট অনুমোদন হলেই ট্রায়ালের মধ্যেই AI চালু হবে। WhatsApp পেতে পেইড CRM প্যাকেজ নিতে হবে।</p></details>
+      <details><summary>প্রোডাক্টের তালিকা কোথায় রাখব? BikriDesk-এ প্রোডাক্ট যোগ করতে হবে?</summary><p>না, BikriDesk-এ আলাদা প্রোডাক্ট তালিকা রাখার দরকার নেই। আপনার ওয়েবসাইট সংযুক্ত থাকলে AI ওয়েবসাইট থেকেই প্রোডাক্ট ও দাম দেখবে। ওয়েবসাইট না থাকলে একটি Google Sheet রাখুন — তাতে প্রোডাক্টের নাম, বিবরণ, দাম, স্টক ও সাইজ থাকবে — ড্যাশবোর্ডের “প্রোডাক্টের উৎস” পেজে সেই Sheet-এর লিংক বসালেই AI সেখান থেকে দেখবে।</p></details>
       <details><summary>আমার Facebook পাসওয়ার্ড কি দিতে হবে?</summary><p>না, কখনোই না। আপনি শুধু আপনার পেজে আমাদের অ্যাডমিন অ্যাক্সেস দেবেন। পাসওয়ার্ড আপনার কাছেই থাকবে, আর অ্যাক্সেস যেকোনো সময় নিজে সরিয়ে নিতে পারবেন। কেউ পাসওয়ার্ড চাইলে দেবেন না — আমরাও চাইব না।</p></details>
       <details><summary>AI এজেন্ট কী? আমার দোকানের জন্য কীভাবে তৈরি হবে?</summary><p>AI এজেন্ট হলো আপনার দোকানের জন্য আলাদাভাবে তৈরি একজন ডিজিটাল মডারেটর, যে ২৪ ঘণ্টা কাস্টমারকে উত্তর দেয় আর অর্ডার নেয়। আপনি শুধু আপনার প্রোডাক্ট, দাম, সাইজ, ডেলিভারি চার্জ, ডেলিভারির এলাকা আর রিটার্নের নিয়ম দেবেন — সেই তথ্য দিয়ে আমাদের টিম AI তৈরি করে বসিয়ে দেবে। চালুর আগে আমরা নিজেরা প্রশ্ন করে যাচাই করব। AI-এর প্রথম প্যাক একবারের জন্য ৳১,০০০ — AI তৈরি করে বসিয়ে দেওয়াসহ তাতে ১,০০০টি ক্রেডিট থাকবে। CRM মাসে ৳৫০০ থেকে, মানে প্রথম প্যাকেজ মোট ৳১,৫০০।</p></details>
       <details><summary>AI ভুল দাম বা ভুল তথ্য বলে দেবে না তো?</summary><p>না। AI শুধু আপনার দেওয়া তথ্য থেকেই উত্তর দেয়, নিজে থেকে দাম বা তথ্য বানায় না। যে প্রশ্নের উত্তর তার জানা নেই, সেখানে সে থেমে কথোপকথন আপনার হাতে তুলে দেবে আর আপনাকে জানিয়ে দেবে। দাম বদলালে ড্যাশবোর্ডে তথ্য আপডেট করলেই AI নতুন দাম বলবে।</p></details>
       <details><summary>AI বন্ধ করে নিজে উত্তর দিতে পারব?</summary><p>অবশ্যই। ড্যাশবোর্ড থেকে এক বাটনে পুরো AI চালু-বন্ধ করা যায়। চাইলে শুধু নির্দিষ্ট চ্যানেলে (যেমন শুধু WhatsApp-এ) চালু রাখতে পারবেন, শুধু রাতে চলার সময় ঠিক করে দিতে পারবেন, এমনকি কোনো নির্দিষ্ট কাস্টমারের চ্যাটেও AI বন্ধ করে নিজে কথা বলতে পারবেন।</p></details>
       <details><summary>AI ক্রেডিট কী? কেন সীমা আছে?</summary><p>AI মডেল আর WhatsApp — দুটোই ব্যবহার অনুযায়ী খরচ নেয়, তাই AI-এর উত্তরের একটা নির্দিষ্ট সীমা থাকতেই হয়। এই সীমাটাই ক্রেডিট: ১ ক্রেডিটে AI একজন কাস্টমারের কথোপকথন সামলায়। প্রথম প্যাক ৳১,০০০-এ ১,০০০ ক্রেডিট থাকবে, মানে প্রায় ১,০০০ জন কাস্টমারের উত্তর ও অর্ডার AI নিজে নেবে। WhatsApp রিপ্লাইয়ের খরচ ক্রেডিটের ভেতরেই ধরা — Meta-কে আলাদা করে কিছু দিতে হবে না। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, CRM সক্রিয় থাকলেই থেকে যাবে।</p></details>
-      <details><summary>কাস্টমারের সাথে লম্বা চ্যাট হলে কি খরচ বেড়ে যাবে?</summary><p>না — এজন্যই BikriDesk-এ স্মার্ট সিস্টেম রাখা হয়েছে। কাস্টমার “হাই” বললে সিস্টেম তৈরি স্বাগত মেসেজ ও বাটন (দাম জানতে চাই, অর্ডার করতে চাই, ডেলিভারি তথ্য) পাঠায়। প্রোডাক্টের স্ক্রিনশট দিলে আপনার স্টক তালিকা দেখে দাম ও সাইজ জানানো হয়। “অর্ডার করব” বললেই AI চ্যাট থেমে সিস্টেম অর্ডার ফর্ম পাঠায়, ফর্ম পূরণ হলে অর্ডার ওয়েবসাইটে সংরক্ষিত হয় আর নাম ও মোট টাকাসহ নির্দিষ্ট নিশ্চিতকরণ মেসেজ যায়। এই সবগুলোই সিস্টেম মেসেজ — AI টোকেনের খরচ নেই। AI ক্রেডিট খরচ হয় শুধু আসল প্রশ্নের উত্তরে (যেমন কাপড় বা ফিটিং নিয়ে প্রশ্ন), তাই লম্বা চ্যাটেও খরচ বাড়ে না আর ১,০০০ ক্রেডিট অনেক দিন চলে।</p></details>
+      <details><summary>কাস্টমারের সাথে লম্বা চ্যাট হলে কি খরচ বেড়ে যাবে?</summary><p>না — এজন্যই BikriDesk-এ স্মার্ট সিস্টেম রাখা হয়েছে। কাস্টমার “হাই” বললে সিস্টেম তৈরি স্বাগত মেসেজ ও বাটন (দাম জানতে চাই, অর্ডার করতে চাই, ডেলিভারি তথ্য) পাঠায়। প্রোডাক্টের স্ক্রিনশট দিলে আপনার ওয়েবসাইট/Google Sheet দেখে দাম ও সাইজ জানানো হয়। “অর্ডার করব” বললেই AI চ্যাট থেমে সিস্টেম অর্ডার ফর্ম পাঠায়, ফর্ম পূরণ হলে অর্ডার ওয়েবসাইটে সংরক্ষিত হয় আর নাম ও মোট টাকাসহ নির্দিষ্ট নিশ্চিতকরণ মেসেজ যায়। এই সবগুলোই সিস্টেম মেসেজ — AI টোকেনের খরচ নেই। AI ক্রেডিট খরচ হয় শুধু আসল প্রশ্নের উত্তরে (যেমন কাপড় বা ফিটিং নিয়ে প্রশ্ন), তাই লম্বা চ্যাটেও খরচ বাড়ে না আর ১,০০০ ক্রেডিট অনেক দিন চলে।</p></details>
       <details><summary>অর্ডার কি AI চ্যাট করে নেবে, নাকি ফর্মে?</summary><p>ফর্মে। কাস্টমার অর্ডার করতে চাইলেই সিস্টেম একটি গোছানো অর্ডার ফর্ম পাঠায় — নাম, মোবাইল নম্বর, পুরো ঠিকানা, প্রোডাক্ট, সাইজ ও পরিমাণ। কাস্টমার পূরণ করলেই অর্ডার সরাসরি আপনার BikriDesk অর্ডার পেজে সংরক্ষিত হয় এবং সিস্টেম কাস্টমারের নাম, প্রোডাক্ট ও ডেলিভারি চার্জসহ মোট টাকা জানিয়ে ধন্যবাদ মেসেজ পাঠায়। নাম-ঠিকানা নিয়ে AI-এর লম্বা চ্যাট হয় না বলে ভুলও কম হয়, খরচও কম থাকে।</p></details>
-      <details><summary>ক্রেডিট শেষ হয়ে গেলে কী হবে? রিচার্জ কীভাবে করব?</summary><p>ক্রেডিট ১০০-তে নামলেই ড্যাশবোর্ডে আগেই সতর্ক করা হবে। একদম শেষ হলে AI-এর অটো-উত্তর সাময়িকভাবে থেমে যাবে, কিন্তু আপনি ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জ করতে ড্যাশবোর্ডের AI এজেন্ট পেজ থেকে প্যাক বেছে নিন — ৳৫০০-এ ৫০০ ক্রেডিট, ৳১,০০০-এ ১,১০০ ক্রেডিট, ৳২,০০০-এ ২,৪০০ ক্রেডিট — bKash-এ টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন। ৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হয়ে AI আবার চালু হবে; দেরি হলে আমাদের টিম যাচাই করে নিজে যোগ করে দেবে।</p></details>
-      <details><summary>WhatsApp-এ উত্তর দিতে আলাদা খরচ লাগবে?</summary><p>না। WhatsApp রিপ্লাইয়ের খরচ AI ক্রেডিটের ভেতরেই ধরা আছে — আপনার কার্ড বা Meta-কে আলাদা পেমেন্টের ঝামেলা নেই। চাইলে WhatsApp সংযুক্ত না করে শুধু Facebook আর Instagram দিয়েও চলতে পারবেন, AI ক্রেডিট সেখানেও একইভাবে কাজ করবে।</p></details>
+      <details><summary>ক্রেডিট শেষ হয়ে গেলে কী হবে? রিচার্জ কীভাবে করব?</summary><p>ক্রেডিট ১০০-তে নামলেই ড্যাশবোর্ডে আগেই সতর্ক করা হবে। একদম শেষ হলে AI-এর অটো-উত্তর সাময়িকভাবে থেমে যাবে, কিন্তু আপনি ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জ করতে ড্যাশবোর্ডের AI এজেন্ট পেজ থেকে প্যাক বেছে নিন — ৳৫০০-এ ৫০০ ক্রেডিট (AI ট্রাই প্যাক), ৳১,০০০-এ ১,১০০ ক্রেডিট, ৳২,০০০-এ ২,৪০০ ক্রেডিট — bKash-এ টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন। আমাদের কাছে নোটিফিকেশন যাবে; পেমেন্ট যাচাই করে অনুমোদন দিলেই ব্যালেন্স যোগ হয়ে AI চালু হবে।</p></details>
+      <details><summary>WhatsApp কি ফ্রি ট্রায়ালে পাওয়া যাবে?</summary><p>না, WhatsApp ফিচার ফ্রি ট্রায়ালে থাকবে না — এটি পেইড CRM প্যাকেজে পাওয়া যাবে। প্যাকেজ চালু হলে WhatsApp রিপ্লাইয়ের খরচ AI ক্রেডিটের ভেতরেই ধরা থাকবে, Meta-কে আলাদা পেমেন্টের ঝামেলা নেই।</p></details>
       <details><summary>সেটআপ করতে আমার কী করতে হবে?</summary><p>শুধু অ্যাকাউন্ট খুলে পেজের অ্যাক্সেস দিন, আর AI এজেন্টের জন্য ব্যবসার তথ্য (প্রোডাক্ট, দাম, ডেলিভারি) ড্যাশবোর্ডে বসান। Facebook, Instagram, WhatsApp, কুরিয়ার আর AI-এর সেটআপ আমাদের টিম সাজিয়ে দেবে। সাধারণত এক কর্মদিবসের মধ্যে সব চালু হয়ে যায়। AI তৈরি করে দেওয়া প্রথম প্যাক ৳১,০০০-এর ভেতরেই, আলাদা সেটআপ ফি নেই।</p></details>
       <details><summary>WhatsApp-এর নম্বর কি বদলাতে হবে?</summary><p>না। আপনার যে নম্বরে WhatsApp Business চলছে, একই নম্বর BikriDesk-এর সাথেও কানেক্ট হবে। ফোনের অ্যাপেও মেসেজ দেখতে পারবেন, আবার ড্যাশবোর্ডেও সব আসবে।</p></details>
       <details><summary>COD-এর টাকা কার কাছে যাবে?</summary><p>সরাসরি আপনার কাছে। পার্সেল বুক হবে আপনার নিজের কুরিয়ার অ্যাকাউন্টে, তাই ডেলিভারির টাকা কুরিয়ার আপনার অ্যাকাউন্টেই পাঠাবে। BikriDesk আপনার বিক্রির টাকা হাতে নেয় না।</p></details>
@@ -699,7 +720,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
   <div class="wrap">
     <div class="cta-band">
       <h2>প্রথম প্যাকেজ মাত্র ৳১,৫০০-তে শুরু করুন</h2>
-      <p>CRM মাসে ৳৫০০ (৭ দিন ফ্রি ট্রায়াল) + AI এজেন্টের প্রথম প্যাক ৳১,০০০, তাতে ১,০০০ ক্রেডিটসহ। সেটআপ আমাদের টিমই করে দেবে — আপনি শুধু বিক্রিতে মন দিন।</p>
+      <p>আগে ৭ দিনের ফ্রি ট্রায়াল — শুধু Facebook ও Instagram, হাতে অর্ডার নেওয়া; AI ও WhatsApp ট্রায়ালে নেই। AI ট্রাই করতে ৳৫০০ ক্রেডিট প্যাক, CRM মাসে ৳৫০০ থেকে।</p>
       <button class="btn accent" data-go="signup" style="font-size:1.08rem;padding:13px 30px">ফ্রি ট্রায়াল শুরু করুন</button>
       <p class="small" style="margin-top:14px;color:#a9cfc0">ক্রেডিট কার্ড লাগবে না · যেকোনো সময় বন্ধ করা যাবে</p>
     </div>
@@ -741,14 +762,14 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="rgba(255,255,255,.14)"/><path d="M10 20l2.2-7h23.6L38 20a4.6 4.6 0 0 1-9.2 0 4.6 4.6 0 0 1-9.6 0A4.6 4.6 0 0 1 10 20z" fill="#ffb020"/><path d="M13 27h22v9H13z" fill="#fff"/><rect x="21" y="29.5" width="6" height="6.5" rx="1" fill="#0c7a5c"/></svg>
         <span>Bikri<span style="color:var(--gold)">Desk</span></span>
       </a>
-      <h2>৭ দিনের ফ্রি CRM ট্রায়ালে<br>শুরু করুন</h2>
+      <h2>৭ দিনের ফ্রি ট্রায়ালে<br>শুরু করুন</h2>
       <ul class="tick-list" style="color:#eaf6f1">
-        <li><span class="tick">✓</span>CRM মাসে ৳৫০০ থেকে, ৭ দিন ফ্রি ট্রায়াল</li>
-        <li><span class="tick">✓</span>AI প্রথম প্যাক ৳১,০০০ — তৈরি করে দেওয়া + ১,০০০ ক্রেডিট</li>
-        <li><span class="tick">✓</span>প্রথম প্যাকেজ মোট ৳১,৫০০, সেটআপ আমাদের টিম করে দেবে</li>
+        <li><span class="tick">✓</span>ট্রায়ালে শুধু Facebook + Instagram ইনবক্স</li>
+        <li><span class="tick">✓</span>মেসেজের উত্তর নিজে দিয়ে হাতে অর্ডার যোগ করুন</li>
+        <li><span class="tick">✓</span>AI এজেন্ট ও WhatsApp ট্রায়ালে থাকবে না</li>
+        <li><span class="tick">✓</span>AI ট্রাই করতে ৳৫০০ ক্রেডিট প্যাক (৫০০ ক্রেডিট)</li>
+        <li><span class="tick">✓</span>ট্রায়াল শুরু করলে কোনো পেইড প্যাকেজ চালু হবে না</li>
         <li><span class="tick">✓</span>পাসওয়ার্ড কখনো চাওয়া হবে না</li>
-        <li><span class="tick">✓</span>ট্রায়ালে কোনো টাকা লাগবে না</li>
-        <li><span class="tick">✓</span>পছন্দ না হলে যেকোনো সময় বন্ধ করুন</li>
       </ul>
     </div>
     <div class="auth-main">
@@ -757,6 +778,9 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <h1>অ্যাকাউন্ট খুলুন</h1>
         <p class="muted" style="margin-bottom:20px">দোকানের তথ্য দিন। অ্যাকাউন্ট খোলার পর ধাপে ধাপে নির্দেশনা দেখানো হবে — সেটআপ আমরাই করে দেব।</p>
         <div class="form-err" id="signup-err" role="alert"></div>
+        <div class="device-note"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#175cd3" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>একটি ডিভাইস থেকে শুধু <b>একটি অ্যাকাউন্ট</b> খোলা যাবে। আপনার অ্যাকাউন্ট ও দোকানের তথ্য নিরাপদ ডাটাবেসে সংরক্ষিত থাকবে।</span></div>
+        <button class="btn google-btn block" type="button" id="google-signup"><span class="g-mark" aria-hidden="true">G</span> Google দিয়ে অ্যাকাউন্ট খুলুন</button>
+        <div class="auth-divider">অথবা ইমেইল দিয়ে</div>
         <form id="signup-form" novalidate>
           <div class="field"><label for="su-shop">দোকানের নাম *</label>
             <input class="input" id="su-shop" placeholder="যেমন: রঙিন ফ্যাশন" autocomplete="organization">
@@ -773,27 +797,17 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <div class="field"><label for="su-pass">পাসওয়ার্ড *</label>
             <input class="input" id="su-pass" type="password" placeholder="কমপক্ষে ৮ অক্ষর" autocomplete="new-password">
             <p class="hint">এটা শুধু BikriDesk-এ লগইনের জন্য। Facebook-এর পাসওয়ার্ড এখানে দেবেন না।</p></div>
-          <div class="field"><label>কোন CRM প্যাকেজ দিয়ে শুরু করবেন?</label>
-            <div class="plan-pick" id="su-plans">
-              <button type="button" class="plan-opt sel" data-plan="Starter">Starter<b>৳৫০০/মাস</b></button>
-              <button type="button" class="plan-opt" data-plan="Growth">Growth<b>৳৯৯৯/মাস</b></button>
-              <button type="button" class="plan-opt" data-plan="Pro">Pro<b>৳১,৯৯৯/মাস</b></button>
-            </div>
-            <p class="hint">সব CRM প্যাকেজেই এক ইনবক্স, অর্ডার, কুরিয়ার বুকিং ও কাস্টমারের ইতিহাস। প্রথম ৭ দিন সম্পূর্ণ ফ্রি, পরে যেকোনো সময় প্যাকেজ বদলানো বা বন্ধ করা যাবে। AI এজেন্ট CRM ফির ভেতরে নয় — তা ক্রেডিটে চলবে।</p></div>
-          <div class="ai-toggle-row on" id="su-ai-row">
-            <div style="flex:1">
-              <b>AI এজেন্টের প্রথম প্যাক — ৳১,০০০ (একবার)</b>
-              <p class="small muted">আপনার ব্যবসার তথ্য দিয়ে AI তৈরি করে বসিয়ে দেব, সাথে <b>১,০০০টি ক্রেডিট</b> — প্রায় ১,০০০ জন কাস্টমারের কথোপকথন AI সামলাবে। WhatsApp রিপ্লাই খরচ ক্রেডিটের ভেতরেই।</p>
-            </div>
-            <button type="button" class="switch on" id="su-ai-toggle" role="switch" aria-checked="true" aria-label="AI এজেন্টের প্রথম প্যাক নেবেন কিনা"></button>
+          <div class="card" style="padding:18px;margin-bottom:16px;background:var(--ok-bg)">
+            <b style="font-size:1.08rem">৭ দিনের ফ্রি ট্রায়াল — যা যা পাবেন</b>
+            <ul class="tick-list" style="margin-top:10px">
+              <li><span class="tick">✓</span>Facebook ও Instagram-এর মেসেজ এক ইনবক্সে</li>
+              <li><span class="tick">✓</span>নিজে উত্তর দিয়ে অর্ডার অপশনে হাতে অর্ডার যোগ করা</li>
+              <li><span class="tick">✓</span>COD অর্ডারে অটোমেটিক কনফার্মেশন কল</li>
+            </ul>
+            <p class="small" style="margin-top:12px"><b>ট্রায়ালে থাকবে না:</b> AI এজেন্ট ও WhatsApp ফিচার। AI ট্রাই করতে চাইলে ড্যাশবোর্ড থেকে <b>৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট)</b> কিনুন — পেমেন্ট অনুমোদন হলেই AI চালু হবে। WhatsApp পেতে পেইড CRM প্যাকেজ (মাসে ৳৫০০ থেকে) নিতে হবে।</p>
+            <p class="small muted" style="margin-top:8px">“ফ্রি ট্রায়াল শুরু করুন” চাপলে শুধু ৭ দিনের ট্রায়ালই শুরু হবে — কোনো পেইড প্যাকেজ চালু হবে না, এখন কোনো টাকাও লাগবে না।</p>
           </div>
-          <div class="card" style="padding:16px;margin-bottom:16px;background:var(--surface2)">
-            <div class="kbd-row"><span>CRM প্যাকেজ (প্রথম মাস)</span><b id="su-sum-crm">৳৫০০</b></div>
-            <div class="kbd-row"><span>AI এজেন্টের প্রথম প্যাক (একবার)</span><b id="su-sum-ai">৳১,০০০</b></div>
-            <div class="kbd-row"><span><b>প্রথম প্যাকেজ মোট</b></span><b id="su-sum-total" style="color:var(--primary);font-size:1.15rem">৳১,৫০০</b></div>
-            <p class="small muted" style="margin-top:8px">CRM-এর প্রথম ৭ দিন ফ্রি ট্রায়াল — ট্রায়ালে কোনো টাকা লাগবে না। পেমেন্টের নির্দেশনা ড্যাশবোর্ডের বিলিং পেজে পাবেন।</p>
-          </div>
-          <button class="btn accent block" type="submit" style="padding:13px">ফ্রি ট্রায়াল শুরু করুন</button>
+          <button class="btn accent block" type="submit" id="signup-submit" style="padding:13px">ফ্রি ট্রায়াল শুরু করুন</button>
           <p class="small muted" style="text-align:center;margin-top:14px">অ্যাকাউন্ট খুললেই আপনি আমাদের <a href="#" data-go="terms">সেবার শর্তাবলি</a> ও <a href="#" data-go="privacy">প্রাইভেসি পলিসিতে</a> সম্মতি দিচ্ছেন।</p>
           <p style="text-align:center;margin-top:10px">আগে থেকে অ্যাকাউন্ট আছে? <a href="#" data-go="login"><b>লগইন করুন</b></a></p>
         </form>
@@ -823,15 +837,17 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <div class="auth-card">
         <button class="btn ghost sm" data-go="landing" style="margin-bottom:18px">← হোমে ফিরুন</button>
         <h1>লগইন করুন</h1>
-        <p class="muted" style="margin-bottom:20px">অ্যাকাউন্ট খোলার সময় দেওয়া ইমেইল বা মোবাইল নম্বর আর পাসওয়ার্ড দিন।</p>
+        <p class="muted" style="margin-bottom:20px">অ্যাকাউন্ট খোলার সময় দেওয়া ইমেইল আর পাসওয়ার্ড দিন, অথবা Google দিয়ে ঢুকুন।</p>
         <div class="form-err" id="login-err" role="alert"></div>
+        <button class="btn google-btn block" type="button" id="google-login"><span class="g-mark" aria-hidden="true">G</span> Google দিয়ে লগইন করুন</button>
+        <div class="auth-divider">অথবা ইমেইল দিয়ে</div>
         <form id="login-form" novalidate>
-          <div class="field"><label for="li-id">ইমেইল বা মোবাইল নম্বর *</label>
-            <input class="input" id="li-id" placeholder="you@example.com অথবা 01XXXXXXXXX" autocomplete="username"></div>
+          <div class="field"><label for="li-id">ইমেইল *</label>
+            <input class="input" id="li-id" type="email" placeholder="you@example.com" autocomplete="username"></div>
           <div class="field"><label for="li-pass">পাসওয়ার্ড *</label>
             <input class="input" id="li-pass" type="password" placeholder="আপনার BikriDesk পাসওয়ার্ড" autocomplete="current-password"></div>
           <div style="text-align:right;margin-bottom:16px"><a href="#" id="forgot-link"><b>পাসওয়ার্ড ভুলে গেছেন?</b></a></div>
-          <button class="btn block" type="submit" style="padding:13px">ড্যাশবোর্ডে যান</button>
+          <button class="btn block" type="submit" id="login-submit" style="padding:13px">ড্যাশবোর্ডে যান</button>
           <p style="text-align:center;margin-top:16px">অ্যাকাউন্ট নেই? <a href="#" data-go="signup"><b>ফ্রি ট্রায়াল শুরু করুন</b></a></p>
         </form>
       </div>
@@ -851,6 +867,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <li><b>অ্যাকাউন্টের তথ্য:</b> দোকানের নাম, আপনার নাম, মোবাইল নম্বর ও ইমেইল ঠিকানা।</li>
       <li><b>চ্যানেলের তথ্য:</b> আপনি সংযুক্ত করা Facebook Page, Instagram, WhatsApp Business ও ওয়েবসাইট থেকে আসা কাস্টমারের মেসেজ, যাতে সেগুলো আপনার ইনবক্সে দেখানো যায়।</li>
       <li><b>অর্ডারের তথ্য:</b> কাস্টমারের নাম, মোবাইল নম্বর, ঠিকানা, প্রোডাক্ট, দাম ও ডেলিভারির অবস্থা।</li>
+      <li><b>ডিভাইসের পরিচয়:</b> এক ডিভাইসে একটিমাত্র অ্যাকাউন্ট নিশ্চিত করতে ডিভাইসের একটি সাংকেতিক পরিচয় (ফিঙ্গারপ্রিন্ট) সংরক্ষণ করা হয়। এতে আপনার ফোনের IMEI বা ব্যক্তিগত ফাইল পড়া হয় না।</li>
       <li><b>পেমেন্টের তথ্য:</b> প্যাকেজের পেমেন্টের ট্রান্সাকশন আইডি। আমরা আপনার bKash পিন বা ব্যাংকের তথ্য সংরক্ষণ করি না।</li>
     </ul>
     <h2>তথ্য কীভাবে ব্যবহার হয়</h2>
@@ -885,16 +902,16 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
     <p>BikriDesk অনলাইন বিক্রেতাদের জন্য একটি সফটওয়্যার সেবা, যার মাধ্যমে Facebook Page, Instagram, WhatsApp Business ও ওয়েবসাইটের মেসেজ এক ইনবক্সে দেখা, বিক্রেতার ব্যবসার তথ্য দিয়ে তৈরি AI এজেন্টের মাধ্যমে স্মার্ট সিস্টেমের মাধ্যমে স্বাগত মেসেজ, স্টকভিত্তিক দাম, অর্ডার ফর্ম ও নিশ্চিতকরণ মেসেজ, AI এজেন্টের স্বয়ংক্রিয় উত্তর ও অর্ডার গ্রহণ, অর্ডার ব্যবস্থাপনা, COD কনফার্মেশন কল এবং বিক্রেতার নিজের কুরিয়ার অ্যাকাউন্টে অটোমেটিক বুকিং করা যায়। AI এজেন্ট বিক্রেতার দেওয়া তথ্যের ভিত্তিতে উত্তর দেয়; তথ্যের সঠিকতা ও হালনাগাদ রাখার দায়িত্ব বিক্রেতার।</p>
     <h2>অ্যাকাউন্ট ও দায়িত্ব</h2>
     <ul>
-      <li>অ্যাকাউন্ট খোলার সময় সঠিক তথ্য দেওয়া আপনার দায়িত্ব।</li>
+      <li>অ্যাকাউন্ট খোলার সময় সঠিক তথ্য দেওয়া আপনার দায়িত্ব। একই ডিভাইস থেকে একাধিক অ্যাকাউন্ট খোলা যাবে না।</li>
       <li>আপনার পেজ, চ্যানেল ও কুরিয়ার অ্যাকাউন্টের মালিকানা আপনারই থাকে; BikriDesk শুধু আপনার দেওয়া অ্যাক্সেসের ভিত্তিতে কাজ করে।</li>
       <li>আপনার বিক্রিত প্রোডাক্ট, দাম ও কাস্টমারের সাথে লেনদেনের দায় সম্পূর্ণ আপনার।</li>
       <li>COD-এর টাকা কুরিয়ার কোম্পানি সরাসরি আপনার অ্যাকাউন্টে পাঠায়; BikriDesk এই টাকা গ্রহণ করে না।</li>
     </ul>
     <h2>প্যাকেজ ও পেমেন্ট</h2>
     <ul>
-      <li>CRM প্যাকেজ: Starter মাসে ৳৫০০, Growth মাসে ৳৯৯৯, Pro মাসে ৳১,৯৯৯ — bKash-এ পরিশোধযোগ্য। প্রথম ৭ দিন ফ্রি ট্রায়াল। AI এজেন্ট কোনো CRM প্যাকেজের মাসিক ফির ভেতরে অন্তর্ভুক্ত নয়; AI চলে আগাম কেনা ক্রেডিটে।</li>
+      <li>CRM প্যাকেজ: Starter মাসে ৳৫০০, Growth মাসে ৳৯৯৯, Pro মাসে ৳১,৯৯৯ — bKash-এ পরিশোধযোগ্য, পেমেন্ট অনুমোদনের পরই প্যাকেজ চালু হবে। প্রথম ৭ দিন ফ্রি ট্রায়াল: ট্রায়ালে শুধু Facebook ও Instagram ইনবক্স এবং হাতে অর্ডার নেওয়া যাবে; AI এজেন্ট ও WhatsApp ট্রায়ালে অন্তর্ভুক্ত নয়। ট্রায়াল শুরু করলে কোনো পেইড প্যাকেজ চালু হয় না। AI এজেন্ট কোনো CRM প্যাকেজের মাসিক ফির ভেতরে অন্তর্ভুক্ত নয়; AI চলে আগাম কেনা ক্রেডিটে — ৳৫০০ ক্রেডিট প্যাক কিনলে ট্রায়ালের মধ্যেও AI ব্যবহার করা যাবে।</li>
       <li>AI এজেন্টের প্রথম প্যাক একবারের জন্য ৳১,০০০ — এতে বিক্রেতার ব্যবসার তথ্য দিয়ে AI তৈরি করে বসিয়ে দেওয়া এবং ১,০০০টি ক্রেডিট অন্তর্ভুক্ত। ১ ক্রেডিটে AI একজন কাস্টমারের কথোপকথন সামলায়; WhatsApp রিপ্লাইয়ের খরচ ক্রেডিটের ভেতরেই ধরা। Starter দিয়ে শুরু করলে প্রথম প্যাকেজের মোট ৳১,৫০০।</li>
-      <li>AI ক্রেডিট রিচার্জ প্যাক: ৳৫০০-এ ৫০০ ক্রেডিট, ৳১,০০০-এ ১,১০০ ক্রেডিট, ৳২,০০০-এ ২,৪০০ ক্রেডিট — bKash-এ আগাম পরিশোধযোগ্য। পেমেন্টের ট্রান্সাকশন আইডি জমা দিলে সাধারণত ৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হবে; দেরি হলে যাচাই করে ম্যানুয়ালি যোগ করা হবে। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, তবে CRM সাবস্ক্রিপশন সক্রিয় থাকতে হবে। ক্রেডিট শেষ হলে AI-এর স্বয়ংক্রিয় উত্তর সাময়িকভাবে বন্ধ থাকবে; বিক্রেতা নিজে ইনবক্স থেকে উত্তর দিতে পারবেন এবং রিচার্জ হলেই AI আবার চালু হবে।</li>
+      <li>AI ক্রেডিট রিচার্জ প্যাক: ৳৫০০-এ ৫০০ ক্রেডিট, ৳১,০০০-এ ১,১০০ ক্রেডিট, ৳২,০০০-এ ২,৪০০ ক্রেডিট — bKash-এ আগাম পরিশোধযোগ্য। পেমেন্টের ট্রান্সাকশন আইডি জমা দিলে আমাদের কাছে নোটিফিকেশন যাবে; পেমেন্ট যাচাই করে অনুমোদন দেওয়ার পর ব্যালেন্স যোগ হবে। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, তবে CRM সাবস্ক্রিপশন সক্রিয় থাকতে হবে। ক্রেডিট শেষ হলে AI-এর স্বয়ংক্রিয় উত্তর সাময়িকভাবে বন্ধ থাকবে; বিক্রেতা নিজে ইনবক্স থেকে উত্তর দিতে পারবেন এবং রিচার্জ হলেই AI আবার চালু হবে।</li>
       <li>COD কনফার্মেশন কলের চার্জ সব প্যাকেজেই প্রতি নিশ্চিত অর্ডারে ৳১০। অর্ডার নিশ্চিত না হলে চার্জ নেই।</li>
       <li>পেমেন্ট না হলে ট্রায়াল বা মেয়াদ শেষে সেবা সাময়িকভাবে বন্ধ হতে পারে; তথ্য মুছে ফেলা হবে না।</li>
       <li>যেকোনো সময় প্যাকেজ বদলানো বা সেবা বন্ধ করা যাবে। চলতি মাসের পেমেন্ট ফেরতযোগ্য নয়, তবে মেয়াদ শেষ পর্যন্ত সেবা চলবে।</li>
@@ -941,13 +958,13 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="rgba(255,255,255,.14)"/><path d="M10 20l2.2-7h23.6L38 20a4.6 4.6 0 0 1-9.2 0 4.6 4.6 0 0 1-9.6 0A4.6 4.6 0 0 1 10 20z" fill="#ffb020"/><path d="M13 27h22v9H13z" fill="#fff"/><rect x="21" y="29.5" width="6" height="6.5" rx="1" fill="#0c7a5c"/></svg>
       <span>Bikri<span class="desk">Desk</span></span>
     </a>
-    <div class="shop-chip"><b id="side-shop">আমার দোকান</b><span id="side-plan">Starter প্যাকেজ · ট্রায়াল চলছে</span></div>
+    <div class="shop-chip"><b id="side-shop">আমার দোকান</b><span id="side-plan">৭ দিনের ফ্রি ট্রায়াল</span></div>
     <button class="side-link" data-screen="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>সারসংক্ষেপ</button>
     <button class="side-link" data-screen="inbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>ইনবক্স</button>
     <button class="side-link" data-screen="ai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3"/><rect x="4" y="8" width="16" height="11" rx="3"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>AI এজেন্ট</button>
     <button class="side-link" data-screen="orders"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>অর্ডার</button>
     <button class="side-link" data-screen="customers"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>কাস্টমার</button>
-    <button class="side-link" data-screen="products"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 1.74l.5 13.5A2 2 0 0 0 4.78 20.6h14.44a2 2 0 0 0 2-1.9l.5-13.5a2 2 0 0 0-1.34-1.74z"/></svg>প্রোডাক্ট</button>
+    <button class="side-link" data-screen="product-source"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 1.74l.5 13.5A2 2 0 0 0 4.78 20.6h14.44a2 2 0 0 0 2-1.9l.5-13.5a2 2 0 0 0-1.34-1.74z"/></svg>প্রোডাক্টের উৎস</button>
     <div class="side-sec">সংযোগ ও সেটিংস</div>
     <button class="side-link" data-screen="channels"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>চ্যানেল সংযোগ</button>
     <button class="side-link" data-screen="courier"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l4 4v3h-8z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>কুরিয়ার সেটিংস</button>
@@ -956,6 +973,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
     <button class="side-link" data-screen="billing"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>বিলিং ও প্যাকেজ</button>
     <button class="side-link" data-screen="settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>সেটিংস</button>
     <button class="side-link" data-screen="help"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>সাহায্য ও নির্দেশনা</button>
+    <button class="side-link" data-screen="admin" id="admin-nav" style="display:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>অ্যাডমিন প্যানেল<span class="admin-count" id="admin-badge" style="display:none">০</span></button>
     <div style="flex:1"></div>
     <button class="side-link" id="logout-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>লগআউট</button>
   </aside>
@@ -996,6 +1014,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <button class="btn ghost sm" data-screen="onboarding">সেটআপের ধাপ</button>
           <button class="btn accent sm" id="ov-new-order">+ নতুন অর্ডার</button>
         </div>
+        <div id="ov-trial-banner"></div>
         <div id="ov-setup-banner"></div>
         <div id="ov-credit-banner"></div>
         <div class="stat-grid">
@@ -1024,7 +1043,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
                 <button class="btn ghost" data-screen="ai" style="justify-content:flex-start">AI এজেন্টের সেটিংস দেখুন</button>
                 <button class="btn ghost" data-screen="inbox" style="justify-content:flex-start">ইনবক্সে মেসেজ দেখুন</button>
                 <button class="btn ghost" data-screen="orders" style="justify-content:flex-start">অর্ডারের অবস্থা আপডেট করুন</button>
-                <button class="btn ghost" data-screen="products" style="justify-content:flex-start">নতুন প্রোডাক্ট যোগ করুন</button>
+                <button class="btn ghost" data-screen="product-source" style="justify-content:flex-start">প্রোডাক্টের উৎস ঠিক করুন (ওয়েবসাইট / Google Sheet)</button>
                 <button class="btn ghost" data-screen="help" style="justify-content:flex-start">সাহায্য ও নির্দেশনা পড়ুন</button>
               </div>
             </div>
@@ -1034,7 +1053,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
 
       <!-- INBOX -->
       <section class="screen" id="screen-inbox">
-        <div class="app-top"><div><h1>ইনবক্স</h1><p class="sub">সব চ্যানেলের মেসেজ এক জায়গায়। AI এজেন্ট উত্তর দিলেও সব কথোপকথন এখানে দেখা যাবে — চাইলে কোনো নির্দিষ্ট চ্যাটে AI বন্ধ করে নিজে উত্তর দিন, চ্যাট থেকেই অর্ডার তৈরি করুন।</p></div>
+        <div class="app-top"><div><h1>ইনবক্স</h1><p class="sub" id="inbox-sub">সব চ্যানেলের মেসেজ এক জায়গায়। ফ্রি ট্রায়ালে শুধু Facebook ও Instagram চলবে — উত্তর নিজে দিয়ে অর্ডার অপশনে হাতে অর্ডার যোগ করুন। AI ও WhatsApp ট্রায়ালে নেই।</p></div>
           <div class="spacer"></div><button class="btn accent sm" id="inbox-new-order">+ চ্যাট থেকে অর্ডার</button></div>
         <div class="tabs" id="inbox-tabs">
           <button class="tab active" data-ch="all">সব চ্যানেল</button>
@@ -1054,7 +1073,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
 
       <!-- ORDERS -->
       <section class="screen" id="screen-orders">
-        <div class="app-top"><div><h1>অর্ডার</h1><p class="sub">সব অর্ডার এখানে। অবস্থা বদলালেই কনফার্মেশন কল ও কুরিয়ার বুকিং সেই অনুযায়ী এগিয়ে যাবে।</p></div>
+        <div class="app-top"><div><h1>অর্ডার</h1><p class="sub">সব অর্ডার এখানে। ট্রায়ালে মেসেজ দেখে নিজে অর্ডার যোগ করুন — প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকার পরিমাণ বসালেই হবে। COD অর্ডার যোগ হলেই আমাদের কাছে নোটিফিকেশন যাবে এবং AI অটোমেটিক কনফার্মেশন কল করবে।</p></div>
           <div class="spacer"></div><button class="btn accent sm" id="orders-new">+ নতুন অর্ডার</button></div>
         <div class="help-note">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#175cd3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -1076,38 +1095,69 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         </div>
       </section>
 
-      <!-- PRODUCTS -->
-      <section class="screen" id="screen-products">
-        <div class="app-top"><div><h1>প্রোডাক্ট</h1><p class="sub">আপনার দোকানের প্রোডাক্টের তালিকা। এখানে যোগ করলে অর্ডার তৈরির সময় এক ক্লিকে বেছে নেওয়া যাবে।</p></div>
-          <div class="spacer"></div><button class="btn accent sm" id="products-new">+ প্রোডাক্ট যোগ করুন</button></div>
-        <div class="toolbar"><input class="input" id="product-search" placeholder="প্রোডাক্টের নাম দিয়ে খুঁজুন"></div>
-        <div class="card" style="padding:8px 14px"><div id="products-body"></div></div>
+      <!-- PRODUCT SOURCE -->
+      <section class="screen" id="screen-product-source">
+        <div class="app-top"><div><h1>প্রোডাক্টের উৎস</h1><p class="sub">BikriDesk-এ আলাদা প্রোডাক্ট তালিকা রাখার দরকার নেই। AI প্রোডাক্ট ও দাম দেখবে আপনার ওয়েবসাইট থেকে, অথবা ওয়েবসাইট না থাকলে আপনার Google Sheet থেকে। যেকোনো একটি বেছে লিংক বসিয়ে সংরক্ষণ করুন।</p></div></div>
+        <div id="source-status"></div>
+        <div class="source-grid">
+          <div class="source-opt" id="source-opt-website">
+            <h2 style="font-size:1.2rem">বিকল্প ১ · আপনার ওয়েবসাইট</h2>
+            <p class="muted" style="margin:8px 0 14px">ওয়েবসাইট সংযুক্ত থাকলে AI ওয়েবসাইটের মাধ্যমেই প্রোডাক্ট, দাম ও স্টক দেখবে। ওয়েবসাইটে দাম বদলালে AI নতুন দামই বলবে।</p>
+            <div class="field"><label for="source-website-url">ওয়েবসাইটের ঠিকানা</label>
+              <input class="input" id="source-website-url" placeholder="https://yourshop.com" inputmode="url">
+              <p class="hint">https:// সহ পুরো ঠিকানা লিখুন।</p></div>
+            <button class="btn block" id="source-save-website">ওয়েবসাইটকে প্রোডাক্টের উৎস করুন</button>
+          </div>
+          <div class="source-opt" id="source-opt-sheet">
+            <h2 style="font-size:1.2rem">বিকল্প ২ · Google Sheet</h2>
+            <p class="muted" style="margin:8px 0 14px">ওয়েবসাইট না থাকলে Google Sheet-এ প্রোডাক্টের বিস্তারিত তথ্য রাখুন। AI সেই Sheet দেখেই বলবে কোন প্রোডাক্ট আছে, কোনটা নেই, দাম কত।</p>
+            <div class="field"><label for="source-sheet-url">Google Sheet-এর লিংক</label>
+              <input class="input" id="source-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..." inputmode="url">
+              <p class="hint">Sheet-এর শেয়ারিং “লিংক থাকলে দেখা যাবে” করে লিংকটি বসান।</p></div>
+            <button class="btn block" id="source-save-sheet">Google Sheet-কে প্রোডাক্টের উৎস করুন</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>Google Sheet যেভাবে সাজাবেন</h2>
+          <p class="card-sub">প্রথম সারিতে নিচের কলামগুলো রাখুন, তারপর প্রতি সারিতে একটি প্রোডাক্ট লিখুন।</p>
+          <div class="example-cols"><span>প্রোডাক্টের নাম</span><span>বিবরণ</span><span>দাম</span><span>স্টক</span><span>সাইজ</span></div>
+          <div class="table-wrap"><table><thead><tr><th>প্রোডাক্টের নাম</th><th>বিবরণ</th><th>দাম</th><th>স্টক</th><th>সাইজ</th></tr></thead>
+          <tbody><tr><td data-l="প্রোডাক্টের নাম">জামদানি শাড়ি</td><td data-l="বিবরণ">সুতি-সিল্ক মিক্স, হালকা হাতে ধুতে হবে</td><td data-l="দাম">৳১,২০০</td><td data-l="স্টক">আছে</td><td data-l="সাইজ">ফ্রি সাইজ</td></tr>
+          <tr><td data-l="প্রোডাক্টের নাম">কটন থ্রি-পিস</td><td data-l="বিবরণ">গরমে পরার মতো হালকা কাপড়</td><td data-l="দাম">৳১,২৫০</td><td data-l="স্টক">আছে</td><td data-l="সাইজ">M, L, XL</td></tr></tbody></table></div>
+          <p class="small muted" style="margin-top:12px">স্টক শেষ হলে স্টকের ঘরে “নেই” লিখে রাখুন — AI তখন কাস্টমারকে সেটাই জানাবে, ভুল করে আছে বলবে না।</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn accent" id="source-setup-help">সেটআপে সাহায্য চাই — আমাদের টিম করে দিক</button>
+            <button class="btn ghost" data-screen="ai">AI এজেন্ট পেজে যান</button>
+          </div>
+          <p class="small muted" style="margin-top:10px">সাহায্য চাইলে আমাদের কাছে সাথে সাথে নোটিফিকেশন যাবে, টিম যোগাযোগ করে ওয়েবসাইট/Sheet সংযোগ সাজিয়ে দেবে।</p>
+        </div>
       </section>
 
       <!-- AI AGENT -->
       <section class="screen" id="screen-ai">
         <div class="app-top"><div><h1>AI এজেন্ট</h1><p class="sub">আপনার ব্যবসার তথ্য দিয়ে তৈরি AI কাস্টমারকে ২৪ ঘণ্টা উত্তর দেবে, অর্ডার নেবে। এখান থেকে চালু-বন্ধ, সময় আর তথ্য নিয়ন্ত্রণ করুন।</p></div>
           <div class="spacer"></div><span class="badge ok" id="ai-status-badge">AI চালু আছে</span></div>
+        <div id="ai-lock-banner"></div>
 
         <div class="card" style="margin-bottom:16px" id="ai-credit-card">
           <h2>AI ক্রেডিট ব্যালেন্স</h2>
-          <p class="card-sub">AI উত্তর চলে আগাম কেনা ক্রেডিটে — <b>১ ক্রেডিট = AI একজন কাস্টমারের কথোপকথন সামলাবে।</b> WhatsApp রিপ্লাইয়ের খরচ ক্রেডিটের ভেতরেই ধরা, Meta-কে আলাদা কিছু দিতে হবে না। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, CRM সক্রিয় থাকলেই থেকে যাবে।</p>
+          <p class="card-sub">AI উত্তর চলে আগাম কেনা ক্রেডিটে — <b>১ ক্রেডিট = AI একজন কাস্টমারের কথোপকথন সামলাবে।</b> ফ্রি ট্রায়ালে AI থাকবে না; <b>৳৫০০-এর AI ট্রাই প্যাক (৫০০ ক্রেডিট)</b> কিনলেই ট্রায়ালের মধ্যেই AI চালু হবে। পেমেন্ট জমা দিলে আমাদের কাছে নোটিফিকেশন যাবে, অনুমোদন হলেই ক্রেডিট যোগ হবে।</p>
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;align-items:baseline">
-            <b style="font-size:1.5rem;font-family:'Baloo Da 2',sans-serif" id="ai-credit-text">১,০০০ ক্রেডিট বাকি আছে</b>
+            <b style="font-size:1.5rem;font-family:'Baloo Da 2',sans-serif" id="ai-credit-text">০ ক্রেডিট বাকি আছে</b>
             <span class="muted" id="ai-usage-text">এই মাসে ০টি ব্যবহার হয়েছে</span>
           </div>
           <div class="progress" id="ai-usage-progress"><i id="ai-usage-bar" style="width:100%"></i></div>
           <div id="ai-credit-alert"></div>
           <h3 style="font-size:1.08rem;margin:20px 0 6px">ক্রেডিট রিচার্জ করুন</h3>
-          <p class="small muted" style="margin-bottom:12px">প্যাক বেছে নিন, bKash-এ টাকা পাঠান, তারপর নিচের ফর্মে পাঠানো নম্বর আর ট্রান্সাকশন আইডি জমা দিন। <b>পেমেন্ট পাঠানোর ৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হয়ে যাবে।</b> কোনো কারণে দেরি হলে আমাদের টিম যাচাই করে নিজে যোগ করে দেবে।</p>
+          <p class="small muted" style="margin-bottom:12px">প্যাক বেছে নিন, bKash-এ টাকা পাঠান, তারপর নিচের ফর্মে পাঠানো নম্বর আর ট্রান্সাকশন আইডি জমা দিন। জমা দিলেই আমাদের কাছে নোটিফিকেশন যাবে — <b>পেমেন্ট যাচাই করে অনুমোদন দিলেই ক্রেডিট যোগ হবে এবং AI চালু হবে।</b></p>
           <div class="credit-grid" id="recharge-packs" role="radiogroup" aria-label="রিচার্জ প্যাক বেছে নিন">
-            <button type="button" class="credit-pack" data-recharge="500" role="radio" aria-checked="false"><span class="amt">৳৫০০</span><br><span class="cr">৫০০ ক্রেডিট</span><br><span class="muted small">প্রায় ৫০০ জন কাস্টমারের কথোপকথন</span></button>
-            <button type="button" class="credit-pack sel" data-recharge="1000" role="radio" aria-checked="true"><span class="amt">৳১,০০০</span><br><span class="cr">১,১০০ ক্রেডিট</span><br><span class="bonus">১০০ ক্রেডিট বোনাস</span><br><span class="muted small">প্রায় ১,১০০ জন কাস্টমারের কথোপকথন</span></button>
+            <button type="button" class="credit-pack sel" data-recharge="500" role="radio" aria-checked="true"><span class="bonus">AI ট্রাই প্যাক</span><br><span class="amt">৳৫০০</span><br><span class="cr">৫০০ ক্রেডিট</span><br><span class="muted small">ট্রায়ালের মধ্যেই AI চালু হবে · প্রায় ৫০০ জন কাস্টমারের কথোপকথন</span></button>
+            <button type="button" class="credit-pack" data-recharge="1000" role="radio" aria-checked="false"><span class="amt">৳১,০০০</span><br><span class="cr">১,১০০ ক্রেডিট</span><br><span class="bonus">১০০ ক্রেডিট বোনাস</span><br><span class="muted small">প্রায় ১,১০০ জন কাস্টমারের কথোপকথন</span></button>
             <button type="button" class="credit-pack" data-recharge="2000" role="radio" aria-checked="false"><span class="amt">৳২,০০০</span><br><span class="cr">২,৪০০ ক্রেডিট</span><br><span class="bonus">৪০০ ক্রেডিট বোনাস</span><br><span class="muted small">প্রায় ২,৪০০ জন কাস্টমারের কথোপকথন</span></button>
           </div>
           <div class="help-note" style="margin:16px 0">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#175cd3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <div><b>bKash-এ যেভাবে পাঠাবেন:</b> bKash অ্যাপে <b>পেমেন্ট</b> অপশনে গিয়ে BikriDesk-এর মার্চেন্ট নম্বরে <b id="recharge-amount-note">৳১,০০০</b> পাঠান (নম্বরটি পেমেন্টের আগে আমাদের টিম থেকে নিশ্চিত করে নিন), রেফারেন্সে দোকানের নাম লিখুন। তারপর নিশ্চিতকরণ মেসেজের ট্রান্সাকশন আইডি নিচে জমা দিন।</div>
+            <div><b>bKash-এ যেভাবে পাঠাবেন:</b> bKash অ্যাপে <b>পেমেন্ট</b> অপশনে গিয়ে BikriDesk-এর মার্চেন্ট নম্বরে <b id="recharge-amount-note">৳৫০০</b> পাঠান (নম্বরটি পেমেন্টের আগে আমাদের টিম থেকে নিশ্চিত করে নিন), রেফারেন্সে দোকানের নাম লিখুন। তারপর নিশ্চিতকরণ মেসেজের ট্রান্সাকশন আইডি নিচে জমা দিন।</div>
           </div>
           <form id="ai-recharge-form" novalidate>
             <div class="grid2">
@@ -1117,13 +1167,14 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
                 <input class="input" id="ai-recharge-trx" placeholder="যেমন: 9HX7K2LMNP">
                 <p class="hint">bKash-এর নিশ্চিতকরণ মেসেজে এই আইডি পাওয়া যাবে।</p></div>
             </div>
-            <button class="btn accent" type="submit" id="ai-recharge-submit">৳১,০০০ রিচার্জ নিশ্চিত করুন — ১,১০০ ক্রেডিট</button>
+            <button class="btn accent" type="submit" id="ai-recharge-submit">৳৫০০ রিচার্জ জমা দিন — ৫০০ ক্রেডিট</button>
           </form>
           <div id="ai-recharge-note"></div>
           <h3 style="font-size:1.08rem;margin:22px 0 4px">রিচার্জের হিসাব</h3>
           <div id="ai-recharge-history"></div>
         </div>
 
+        <div id="ai-locked-wrap">
         <div class="card" style="margin-bottom:16px" id="smart-card">
           <h2>স্মার্ট রিপ্লাই সিস্টেম — AI শুধু যেখানে দরকার</h2>
           <p class="card-sub">স্বাগত মেসেজ, বাটন, স্টকের দাম, অর্ডার ফর্ম আর নিশ্চিতকরণ মেসেজ সিস্টেম নিজে পাঠায় — এগুলোতে <b>AI ক্রেডিট কাটে না</b>। AI উত্তর দেয় শুধু আসল প্রশ্নে, তাই লম্বা চ্যাট হলেও খরচ বাড়ে না আর ক্রেডিট অনেক দিন চলে। প্রতিটি ধাপ আলাদাভাবে চালু-বন্ধ করতে পারবেন।</p>
@@ -1143,10 +1194,10 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <div class="msg-preview" id="smart-welcome-preview"></div>
 
           <div class="set-row" style="margin-top:8px">
-            <div class="grow"><h3>২. স্টক দেখে দাম জানানো <span class="badge sys">স্টক তালিকা থেকে</span></h3><p>কাস্টমার প্রোডাক্টের স্ক্রিনশট পাঠালে বা প্রোডাক্টের কথা জিজ্ঞেস করলে আপনার প্রোডাক্ট স্টক তালিকা দেখে আছে কিনা, সঠিক দাম ও সাইজ জানানো হবে। দাম সবসময় আপনার তালিকা থেকেই আসবে, AI নিজে থেকে বানাবে না।</p></div>
+            <div class="grow"><h3>২. স্টক দেখে দাম জানানো <span class="badge sys">ওয়েবসাইট/Sheet থেকে</span></h3><p>কাস্টমার প্রোডাক্টের স্ক্রিনশট পাঠালে বা প্রোডাক্টের কথা জিজ্ঞেস করলে AI আপনার ওয়েবসাইট বা Google Sheet দেখে আছে কিনা, সঠিক দাম ও সাইজ জানাবে। দাম সবসময় আপনার উৎস থেকেই আসবে, AI নিজে থেকে বানাবে না।</p></div>
             <button class="switch on smart-toggle" data-smart="lookup" role="switch" aria-checked="true" aria-label="স্টক দেখে দাম জানানো চালু বা বন্ধ"></button>
           </div>
-          <button class="btn ghost" data-screen="products" style="margin:6px 0 4px">প্রোডাক্ট স্টক তালিকা দেখুন ও আপডেট করুন</button>
+          <button class="btn ghost" data-screen="product-source" style="margin:6px 0 4px">প্রোডাক্টের উৎস দেখুন (ওয়েবসাইট / Google Sheet)</button>
 
           <div class="set-row">
             <div class="grow"><h3>৩. অর্ডার ফর্ম <span class="badge sys">সিস্টেম · AI চ্যাট নয়</span></h3><p>কাস্টমার “অর্ডার করব” বললেই AI চ্যাট থেমে সিস্টেম এই ফর্ম পাঠাবে। ফর্ম পূরণ হলেই অর্ডার সরাসরি অর্ডার পেজে সংরক্ষিত হবে।</p></div>
@@ -1226,13 +1277,10 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
         <div class="two-col">
           <div class="card">
             <h2>আপনার ব্যবসার তথ্য</h2>
-            <p class="card-sub">AI শুধু এই তথ্য থেকেই উত্তর দেবে — নিজে থেকে দাম বানাবে না। তথ্য বসিয়ে সংরক্ষণ করলেই আমাদের টিম AI সাজিয়ে চালু করে দেবে। দাম বদলালে এখানে আপডেট করুন।</p>
+            <p class="card-sub">প্রোডাক্ট ও দাম AI দেখবে আপনার ওয়েবসাইট বা Google Sheet থেকে (প্রোডাক্টের উৎস পেজে ঠিক করুন)। এখানে শুধু ডেলিভারি, রিটার্ন আর সাধারণ প্রশ্নের তথ্য দিন — AI নিজে থেকে দাম বানাবে না।</p>
+            <div class="help-note" id="ai-source-summary" style="margin-bottom:16px"></div>
             <form id="ai-knowledge-form" novalidate>
-              <div class="field"><label for="ai-products">প্রোডাক্ট ও দাম *</label>
-                <textarea class="input" id="ai-products" placeholder="প্রতি লাইনে একটি প্রোডাক্ট লিখুন। যেমন:&#10;কটন থ্রি-পিস — ৳১,২৫০&#10;লিনেন শার্ট — ৳৮৫০"></textarea></div>
-              <div class="field"><label for="ai-sizes">সাইজ, রঙ ও স্টক</label>
-                <textarea class="input" id="ai-sizes" placeholder="যেমন: থ্রি-পিস M, L, XL আছে। শার্টের সাইজ ৩৮–৪৪। লাল রঙ শেষ হয়ে গেছে।" style="min-height:72px"></textarea></div>
-              <div class="grid2">
+<div class="grid2">
                 <div class="field"><label for="ai-delivery">ডেলিভারি চার্জ ও এলাকা *</label>
                   <textarea class="input" id="ai-delivery" placeholder="যেমন: ঢাকার ভিতরে ৳৬০, বাইরে ৳১২০। সারাদেশে ক্যাশ অন ডেলিভারি।" style="min-height:72px"></textarea></div>
                 <div class="field"><label for="ai-returns">রিটার্ন ও বদলির নিয়ম</label>
@@ -1281,11 +1329,12 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
             </div>
           </div>
         </div>
+        </div><!-- /ai-locked-wrap -->
       </section>
 
       <!-- CHANNELS -->
       <section class="screen" id="screen-channels">
-        <div class="app-top"><div><h1>চ্যানেল সংযোগ</h1><p class="sub">আপনার Facebook Page, Instagram, WhatsApp Business ও ওয়েবসাইট এখান থেকে সংযুক্ত করুন। প্রতিটি সংযোগের ধাপে ধাপে নির্দেশনা দেওয়া আছে।</p></div></div>
+        <div class="app-top"><div><h1>চ্যানেল সংযোগ</h1><p class="sub">আপনার Facebook Page, Instagram, WhatsApp Business ও ওয়েবসাইট এখান থেকে সংযুক্ত করুন। <b>ফ্রি ট্রায়ালে শুধু Facebook ও Instagram চলবে — WhatsApp ট্রায়ালে লক থাকবে, পেইড প্যাকেজে চালু হবে।</b></p></div><div class="spacer"></div><button class="btn accent sm" id="channels-setup-help">সেটআপে সাহায্য চাই</button></div>
         <div class="help-note ok">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           <div><b>সেটআপ আমরাই করে দিই।</b> নিচের তথ্যগুলো নিজে বসাতে না পারলে চিন্তা নেই — আমাদের টিম আপনার হয়ে সব সাজিয়ে দেবে। আপনাকে শুধু পেজের অ্যাডমিন অ্যাক্সেস দিতে হবে। পাসওয়ার্ড কখনোই দেবেন না।</div>
@@ -1358,7 +1407,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <div class="spacer"></div><button class="btn accent sm" id="team-invite">+ সদস্য যোগ করুন</button></div>
         <div class="help-note">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#175cd3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <div><b>ভূমিকা বুঝে নিন:</b> <b>মালিক</b> সবকিছু করতে পারেন। <b>ম্যানেজার</b> অর্ডার, ইনবক্স ও প্রোডাক্ট সামলাতে পারেন, বিলিং দেখতে পারেন না। <b>সহকারী</b> শুধু ইনবক্সে উত্তর ও অর্ডার তৈরি করতে পারেন।</div>
+          <div><b>ভূমিকা বুঝে নিন:</b> <b>মালিক</b> সবকিছু করতে পারেন। <b>ম্যানেজার</b> অর্ডার, ইনবক্স ও প্রোডাক্টের উৎস সামলাতে পারেন, বিলিং দেখতে পারেন না। <b>সহকারী</b> শুধু ইনবক্সে উত্তর ও অর্ডার তৈরি করতে পারেন।</div>
         </div>
         <div class="card" style="padding:8px 14px"><div id="team-body"></div></div>
       </section>
@@ -1371,30 +1420,30 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
             <div class="card" style="margin-bottom:16px">
               <h2>বর্তমান প্যাকেজ</h2>
               <p class="card-sub">ট্রায়াল শেষ হওয়ার আগেই পেমেন্ট করলে সেবা একটানা চলবে।</p>
-              <div class="kbd-row"><span>প্যাকেজ</span><b id="bill-plan">Starter</b></div>
-              <div class="kbd-row"><span>CRM মাসিক ফি</span><b id="bill-fee">৳৫০০</b></div>
+              <div class="kbd-row"><span>প্যাকেজ</span><b id="bill-plan">৭ দিনের ফ্রি ট্রায়াল</b></div>
+              <div class="kbd-row"><span>CRM মাসিক ফি</span><b id="bill-fee">৳০ (ট্রায়ালে)</b></div>
               <div class="kbd-row"><span>অবস্থা</span><span class="badge warn" id="bill-status">ফ্রি ট্রায়াল চলছে</span></div>
-              <div class="kbd-row"><span>AI ক্রেডিট ব্যালেন্স</span><b id="bill-ai">১,০০০ ক্রেডিট</b></div>
+              <div class="kbd-row"><span>AI ক্রেডিট ব্যালেন্স</span><b id="bill-ai">০ ক্রেডিট</b></div>
               <div class="kbd-row"><span>এই মাসে AI ক্রেডিট ব্যবহার</span><b id="bill-ai-used">০টি</b></div>
               <div class="kbd-row"><span>AI ক্রেডিট রিচার্জ</span><button class="btn sm" data-screen="ai">রিচার্জ করুন</button></div>
               <div class="kbd-row"><span>এই মাসের কনফার্মেশন কল চার্জ</span><b id="bill-calls">৳০</b></div>
-              <div class="kbd-row"><span>সর্বমোট দেয়</span><b id="bill-total">৳৫০০</b></div>
+              <div class="kbd-row"><span>সর্বমোট দেয়</span><b id="bill-total">৳০</b></div>
             </div>
             <div class="card">
               <h2>প্যাকেজ বদলান</h2>
-              <p class="card-sub">CRM প্যাকেজ — Starter ৳৫০০/মাস, Growth ৳৯৯৯/মাস, Pro ৳১,৯৯৯/মাস। AI এজেন্ট মাসিক ফির ভেতরে নয়, ক্রেডিটে চলে (প্রথম প্যাক ৳১,০০০-এ ১,০০০ ক্রেডিট)। বড় প্যাকেজ নিলে সাথে সাথে চালু হবে, ছোট প্যাকেজ পরের মাস থেকে কার্যকর হবে।</p>
+              <p class="card-sub">CRM প্যাকেজ — Starter ৳৫০০/মাস, Growth ৳৯৯৯/মাস, Pro ৳১,৯৯৯/মাস। প্যাকেজ বেছে পেমেন্ট জমা দিন — <b>পেমেন্ট অনুমোদন হলেই প্যাকেজ চালু হবে</b>, তার আগে ট্রায়ালই চলবে। প্যাকেজ চালু হলেই WhatsApp ফিচার খুলবে। AI এজেন্ট মাসিক ফির ভেতরে নয়, ক্রেডিটে চলে (ট্রাই প্যাক ৳৫০০, প্রথম প্যাক ৳১,০০০-এ ১,০০০ ক্রেডিট)।</p>
               <div class="plan-pick" id="bill-plans">
                 <button type="button" class="plan-opt" data-plan="Starter">Starter<b>৳৫০০/মাস</b></button>
                 <button type="button" class="plan-opt" data-plan="Growth">Growth<b>৳৯৯৯/মাস</b></button>
                 <button type="button" class="plan-opt" data-plan="Pro">Pro<b>৳১,৯৯৯/মাস</b></button>
               </div>
-              <button class="btn block" id="bill-change" style="margin-top:14px">নির্বাচিত প্যাকেজ চালু করুন</button>
+              <button class="btn block" id="bill-change" style="margin-top:14px">এই প্যাকেজের পেমেন্টে যান</button>
             </div>
           </div>
           <div>
             <div class="card" style="margin-bottom:16px">
               <h2>bKash-এ পেমেন্ট করুন</h2>
-              <p class="card-sub">নিচের ধাপগুলো অনুসরণ করুন। পেমেন্ট যাচাই হলেই প্যাকেজের মেয়াদ বাড়িয়ে দেওয়া হবে।</p>
+              <p class="card-sub">নিচের ধাপগুলো অনুসরণ করুন। পেমেন্ট জমা দিলে আমাদের কাছে নোটিফিকেশন যাবে; যাচাই করে অনুমোদন দিলেই প্যাকেজ চালু হবে।</p>
               <ol class="steps-list">
                 <li>bKash অ্যাপ খুলে <b>পেমেন্ট</b> অপশনে যান।</li>
                 <li>BikriDesk-এর মার্চেন্ট নম্বরে আপনার প্যাকেজের টাকা পাঠান। নম্বরটি পেমেন্টের আগে আমাদের টিম থেকে নিশ্চিত করে নিন।</li>
@@ -1402,6 +1451,8 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
                 <li>পেমেন্ট শেষে পাওয়া <b>ট্রান্সাকশন আইডি</b> নিচের ঘরে বসিয়ে জমা দিন।</li>
               </ol>
               <form id="pay-form" style="margin-top:16px" novalidate>
+                <div class="field"><label for="pay-plan">কোন প্যাকেজের পেমেন্ট? *</label>
+                  <select class="input" id="pay-plan"><option value="Starter">Starter — ৳৫০০/মাস</option><option value="Growth">Growth — ৳৯৯৯/মাস</option><option value="Pro">Pro — ৳১,৯৯৯/মাস</option></select></div>
                 <div class="field"><label for="pay-amount">পাঠানো টাকার পরিমাণ (টাকা) *</label>
                   <input class="input" id="pay-amount" type="number" min="1" placeholder="যেমন: 500"></div>
                 <div class="field"><label for="pay-trx">ট্রান্সাকশন আইডি *</label>
@@ -1470,7 +1521,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <p class="card-sub">AI শুধু যেখানে দরকার, বাকি সব সিস্টেম মেসেজে — তাই লম্বা চ্যাট হলেও খরচ বাড়ে না।</p>
           <ol class="steps-list">
             <li><b>কাস্টমার “হাই” বললে</b> সিস্টেম সাথে সাথে তৈরি স্বাগত মেসেজ ও বাটন পাঠায় — দাম জানতে চাই, অর্ডার করতে চাই, ডেলিভারি তথ্য। <span class="badge sys">সিস্টেম মেসেজ · AI খরচ নেই</span></li>
-            <li><b>প্রোডাক্টের স্ক্রিনশট দিলে বা প্রোডাক্টের কথা জিজ্ঞেস করলে</b> আপনার প্রোডাক্ট স্টক তালিকা দেখে জানানো হয় — আছে কিনা, সঠিক দাম কত, কোন সাইজ আছে। দাম সবসময় আপনার তালিকা থেকেই আসে, AI নিজে থেকে বানায় না।</li>
+            <li><b>প্রোডাক্টের স্ক্রিনশট দিলে বা প্রোডাক্টের কথা জিজ্ঞেস করলে</b> আপনার ওয়েবসাইট বা Google Sheet দেখে জানানো হয় — আছে কিনা, সঠিক দাম কত, কোন সাইজ আছে। দাম সবসময় আপনার উৎস থেকেই আসে, AI নিজে থেকে বানায় না।</li>
             <li><b>কাস্টমার “অর্ডার করব” বললে</b> AI চ্যাট থেমে যায়, সিস্টেম গোছানো অর্ডার ফর্ম পাঠায় — নাম, মোবাইল নম্বর, পুরো ঠিকানা, প্রোডাক্ট, সাইজ, পরিমাণ।</li>
             <li><b>ফর্ম পূরণ হলেই</b> অর্ডার সরাসরি আপনার অর্ডার পেজে সংরক্ষিত হয়, আর সিস্টেম নির্দিষ্ট নিশ্চিতকরণ মেসেজ পাঠায় — কাস্টমারের নাম, প্রোডাক্ট, ডেলিভারি চার্জসহ মোট টাকা ও ধন্যবাদসহ। এই মেসেজ AI লেখে না। <span class="badge sys">সিস্টেম মেসেজ · AI খরচ নেই</span></li>
             <li><b>আসল প্রশ্নে</b> (কাপড়, ফিটিং, বদলির নিয়ম) AI আপনার ব্যবসার তথ্য দিয়ে ছোট করে উত্তর দেয়। উত্তর জানা না থাকলে আপনার হাতে তুলে দেয়। <span class="badge aicost">ক্রেডিট শুধু এখানেই</span></li>
@@ -1497,6 +1548,34 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
           <div id="support-sent"></div>
         </div>
       </section>
+      <!-- ADMIN -->
+      <section class="screen" id="screen-admin">
+        <div class="app-top"><div><h1>অ্যাডমিন প্যানেল</h1><p class="sub">শুধু BikriDesk মালিকের জন্য। ক্লায়েন্টদের সেটআপ অনুরোধ, COD অর্ডার আর পেমেন্ট/রিচার্জ অনুমোদন এখানে আসবে।</p></div>
+          <div class="spacer"></div><button class="btn ghost sm" id="admin-refresh">আবার লোড করুন</button></div>
+        <div id="admin-error"></div>
+        <div class="stat-grid">
+          <div class="card stat"><span>নতুন নোটিফিকেশন</span><b id="adm-stat-new">০</b><span class="delta muted">দেখা বাকি</span></div>
+          <div class="card stat"><span>মোট ক্লায়েন্ট</span><b id="adm-stat-clients">০</b><span class="delta muted">clientSummaries থেকে</span></div>
+          <div class="card stat"><span>অনুমোদনের অপেক্ষায় পেমেন্ট</span><b id="adm-stat-pay">০</b><span class="delta muted">রিচার্জ ও প্যাকেজ</span></div>
+          <div class="card stat"><span>COD কল বাকি</span><b id="adm-stat-cod">০</b><span class="delta muted">AI অটোমেটিক কল করবে</span></div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>নোটিফিকেশন</h2>
+          <p class="card-sub">সেটআপ অনুরোধ, COD অর্ডার (AI কনফার্মেশন কল অটোমেটিক যাবে) আর রিচার্জ/প্যাকেজ পেমেন্ট। অনুমোদন দিলে ক্লায়েন্টের অ্যাকাউন্টে ক্রেডিট/প্যাকেজ যোগ হয়ে যাবে।</p>
+          <div class="tabs" id="admin-tabs">
+            <button class="tab active" data-adm-tab="all">সব</button>
+            <button class="tab" data-adm-tab="setup">সেটআপ অনুরোধ</button>
+            <button class="tab" data-adm-tab="cod_order">COD অর্ডার</button>
+            <button class="tab" data-adm-tab="recharge">পেমেন্ট/রিচার্জ</button>
+          </div>
+          <div id="admin-notifs"></div>
+        </div>
+        <div class="card">
+          <h2>সব ক্লায়েন্ট</h2>
+          <p class="card-sub">প্রতিটি ক্লায়েন্টের দোকান, প্যাকেজ/ট্রায়াল আর AI ক্রেডিট।</p>
+          <div id="admin-clients"></div>
+        </div>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="মোবাইল মেনু">
@@ -1515,7 +1594,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
     <div class="more-grid">
       <button data-screen="ai">AI এজেন্ট</button>
       <button data-screen="customers">কাস্টমার</button>
-      <button data-screen="products">প্রোডাক্ট</button>
+      <button data-screen="product-source">প্রোডাক্টের উৎস</button>
       <button data-screen="courier">কুরিয়ার</button>
       <button data-screen="calls">কনফার্মেশন কল</button>
       <button data-screen="team">টিম</button>
@@ -1523,6 +1602,7 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
       <button data-screen="settings">সেটিংস</button>
       <button data-screen="help">সাহায্য</button>
       <button data-screen="onboarding">সেটআপের ধাপ</button>
+      <button data-screen="admin" id="admin-more" style="display:none">অ্যাডমিন প্যানেল</button>
     </div>
     <button class="btn ghost block" id="more-close" style="margin-top:14px">বন্ধ করুন</button>
   </div>
@@ -1537,6 +1617,9 @@ select.status-sel{border:1px solid var(--line);border-radius:9px;padding:6px 9px
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1554,23 +1637,451 @@ var PLANS={Starter:500,Growth:999,Pro:1999};
 var AI_FIRST_PACK={price:1000,credits:1000};
 var RECHARGE_PACKS={500:500,1000:1100,2000:2400};
 function callRate(){return 10}
+/* Shihab (business owner) admin accounts — Admin Panel shows only for these. */
+var ADMIN_EMAILS=["mdsahadathossenshihab78@gmail.com","mdsahadathossenshihab7@gmail.com"];
+function isAdminUser(){return !!(currentUser&&currentUser.email&&ADMIN_EMAILS.indexOf(currentUser.email.toLowerCase())>=0)}
+/* Trial rules: 7 days, Facebook+Instagram only, NO AI, NO WhatsApp.
+   plan==="trial" until a paid pack payment is approved by admin.
+   AI unlocks when a credit pack (from ৳500) payment is approved. */
+function isTrial(){return state.plan==="trial"}
+function hasPaidPack(){return !!PLANS[state.plan]}
+function trialDaysLeft(){
+  if(!isTrial())return 0;
+  var end=Number(state.trialEndsAt)||0;
+  if(!end)return 7;
+  return Math.max(0,Math.ceil((end-Date.now())/86400000));
+}
+function planLabel(){
+  if(isTrial()){
+    var d=trialDaysLeft();
+    return d>0?"৭ দিনের ফ্রি ট্রায়াল · বাকি "+bn(d)+" দিন":"ফ্রি ট্রায়াল শেষ হয়েছে";
+  }
+  return state.plan+" প্যাকেজ";
+}
+function aiUnlocked(){return !!(state.aiUnlocked||state.aiPack||(state.ai&&state.ai.credits>0))}
+function whatsappUnlocked(){return hasPaidPack()}
+function startTrialNow(){
+  state.plan="trial";state.trial=true;
+  state.trialStartedAt=Date.now();
+  state.trialEndsAt=state.trialStartedAt+7*86400000;
+}
 var STATUSES=["নতুন","কল বাকি","নিশ্চিত","কুরিয়ারে দেওয়া","ডেলিভারি হয়েছে","ফেরত এসেছে","বাতিল"];
 var state={
-  shop:"আমার দোকান",owner:"",phone:"",email:"",plan:"Starter",trial:true,aiPack:true,
-  orders:[],products:[],customers:[],team:[],payments:[],
+  shop:"আমার দোকান",owner:"",phone:"",email:"",address:"",
+  plan:"trial",interestedPlan:"Starter",trial:true,trialStartedAt:0,trialEndsAt:0,
+  aiPack:false,aiUnlocked:false,appliedApprovals:[],
+  productSource:{type:"",websiteUrl:"",sheetUrl:"",updatedAt:0},
+  orders:[],customers:[],team:[],payments:[],
   channels:{facebook:{connected:false,setupRequested:false},instagram:{connected:false,setupRequested:false},
             whatsapp:{connected:false,setupRequested:false},website:{connected:false,setupRequested:false},tiktok:{notify:false}},
   couriers:{steadfast:{connected:false},pathao:{connected:false},redx:{connected:false}},
-  chargeIn:60,chargeOut:120,callOn:true,autoBook:true,
-  ai:{on:true,channels:{facebook:true,instagram:true,whatsapp:true},schedule:"always",
-      from:"রাত ১০টা",to:"সকাল ৯টা",used:0,credits:1000,creditCap:1000,rechargePack:1000,
-      recharges:[{amount:1000,credits:1000,trx:"",from:"",at:Date.now(),status:"যোগ হয়েছে",label:"AI প্রথম প্যাক"}],
+  chargeIn:60,chargeOut:120,callOn:true,autoBook:true,retryOn:true,notifications:[true,true,true],callFrom:"সকাল ৯টা",callTo:"রাত ১০টা",callScript:"",
+  ai:{on:false,channels:{facebook:true,instagram:true,whatsapp:true},schedule:"always",
+      from:"রাত ১০টা",to:"সকাল ৯টা",used:0,credits:0,creditCap:1,rechargePack:500,
+      recharges:[],
       knowledge:{products:"",sizes:"",delivery:"",returns:"",faq:"",greeting:""},
       handover:{unknown:true,angry:true,discount:true,notify:true},
-      smart:{welcome:true,lookup:true,form:true,freetext:true,fields:{product:true,size:true,qty:true,note:false}}},
+      smart:{welcome:true,lookup:true,form:true,freetext:true,fields:{product:true,size:true,qty:true,note:false}},
+      smartText:{welcome:"",buttons:[],confirm:""}},
   ob:{account:true,page:false,channels:false,ai:false,courier:false,call:false},
   orderFilter:"সব",inboxFilter:"all",seq:1000
 };
+
+/* ---------- Firebase (Auth + Firestore, one account per device) ---------- */
+var INITIAL_STATE_JSON=JSON.stringify(state);
+var FIREBASE_CONFIG={
+  apiKey:"AIzaSyD8m2pmJonr1V3_r9K3PbcsH83jodMJJII",
+  authDomain:"bikridesk-bd.firebaseapp.com",
+  projectId:"bikridesk-bd",
+  storageBucket:"bikridesk-bd.firebasestorage.app",
+  messagingSenderId:"191336648836",
+  appId:"1:191336648836:web:3f61d551c768273bc7b2d1"
+};
+var fbAuth=null,fbDb=null,currentUser=null,loadedUid=null;
+var authOperation=false,hydrated=false,lastSavedJSON="",persistTimer=null,deviceIdPromise=null;
+var DEVICE_BLOCKED_MSG="এই ডিভাইসে আগেই একটি BikriDesk অ্যাকাউন্ট আছে। এক ডিভাইসে শুধু একটি অ্যাকাউন্ট খোলা যাবে। আগের অ্যাকাউন্ট দিয়ে লগইন করুন।";
+
+function resetState(){
+  var fresh=JSON.parse(INITIAL_STATE_JSON);
+  Object.keys(state).forEach(function(k){delete state[k]});
+  Object.keys(fresh).forEach(function(k){state[k]=fresh[k]});
+  hydrated=false;lastSavedJSON="";
+}
+function deepMerge(target,src){
+  if(!src||typeof src!=="object")return target;
+  Object.keys(src).forEach(function(k){
+    var v=src[k];
+    if(v&&typeof v==="object"&&!Array.isArray(v)&&target[k]&&typeof target[k]==="object"&&!Array.isArray(target[k]))deepMerge(target[k],v);
+    else target[k]=v;
+  });
+  return target;
+}
+function setSwitch(el,on){
+  if(!el)return;
+  el.classList.toggle("on",!!on);el.setAttribute("aria-checked",on?"true":"false");
+}
+function syncUIFromState(){
+  selectPlan(PLANS[state.interestedPlan]?state.interestedPlan:"Starter");
+  var k=state.ai.knowledge||{};
+  $("#ai-delivery").value=k.delivery||"";$("#ai-returns").value=k.returns||"";
+  var ps=state.productSource||{};
+  if($("#source-website-url"))$("#source-website-url").value=ps.websiteUrl||"";
+  if($("#source-sheet-url"))$("#source-sheet-url").value=ps.sheetUrl||"";
+  $("#ai-faq").value=k.faq||"";$("#ai-greeting").value=k.greeting||"";
+  var st=state.ai.smartText||{};
+  $("#smart-welcome").value=st.welcome||"আসসালামু আলাইকুম! আমাদের দোকানে স্বাগতম। কীভাবে সাহায্য করতে পারি?";
+  var defBtns=["দাম জানতে চাই","অর্ডার করতে চাই","ডেলিভারি তথ্য"];
+  $$(".smart-btn").forEach(function(b,i){b.value=(st.buttons&&st.buttons[i]!=null)?st.buttons[i]:defBtns[i]});
+  $("#smart-confirm").value=st.confirm||"ধন্যবাদ, {নাম}! আপনার অর্ডারটি সংরক্ষণ করা হয়েছে।\nপ্রোডাক্ট: {প্রোডাক্ট}\nডেলিভারি চার্জসহ মোট: {মোট}\nআমাদের টিম কল করে অর্ডারটি নিশ্চিত করবে।";
+  $("#ai-schedule").value=state.ai.schedule||"always";
+  $("#ai-from").value=state.ai.from||"রাত ১০টা";
+  $("#ai-to").value=state.ai.to||"সকাল ৯টা";
+  $("#charge-in").value=state.chargeIn;$("#charge-out").value=state.chargeOut;
+  $("#call-from").value=state.callFrom||"সকাল ৯টা";
+  $("#call-to").value=state.callTo||"রাত ১০টা";
+  $("#call-script").value=state.callScript||"আসসালামু আলাইকুম, আমি [দোকানের নাম] থেকে বলছি। আপনি [প্রোডাক্ট] অর্ডার করেছেন, মোট [মোট টাকা] টাকা। আপনার ঠিকানা [ঠিকানা] — এটা কি ঠিক আছে? ডেলিভারির সময় টাকা পরিশোধ করলেই হবে।";
+  $("#set-address").value=state.address||"";
+  setSwitch($("#ai-master"),state.ai.on);
+  $$(".ai-chan").forEach(function(el){setSwitch(el,state.ai.channels[el.getAttribute("data-ai-chan")])});
+  $$(".ai-handover").forEach(function(el){setSwitch(el,state.ai.handover[el.getAttribute("data-ai-handover")])});
+  $$(".smart-toggle").forEach(function(el){setSwitch(el,state.ai.smart[el.getAttribute("data-smart")])});
+  $$("#smart-fields .field-chip:not([disabled])").forEach(function(el){
+    var on=!!state.ai.smart.fields[el.getAttribute("data-field")];
+    el.classList.toggle("on",on);el.setAttribute("aria-pressed",on?"true":"false");
+  });
+  setSwitch($("#call-toggle"),state.callOn);
+  setSwitch($("#autobook-toggle"),state.autoBook);
+  setSwitch($("#retry-toggle"),state.retryOn!==false);
+  $$(".notif-switch").forEach(function(el,i){setSwitch(el,!state.notifications||state.notifications[i]!==false)});
+  if(typeof renderSmartPreview==="function")renderSmartPreview();
+}
+function syncDomSettings(){
+  if(!hydrated)return;
+  state.ai.smartText={
+    welcome:$("#smart-welcome").value,
+    buttons:$$(".smart-btn").map(function(b){return b.value}),
+    confirm:$("#smart-confirm").value
+  };
+  state.callFrom=$("#call-from").value;
+  state.callTo=$("#call-to").value;
+  state.callScript=$("#call-script").value;
+  state.address=$("#set-address").value.trim();
+}
+function sanitizedState(){
+  syncDomSettings();
+  var clone=JSON.parse(JSON.stringify(state));
+  delete clone.orderFilter;delete clone.inboxFilter;
+  return clone;
+}
+function profileData(isNew){
+  var data={
+    businessName:state.shop,ownerName:state.owner,phone:state.phone,
+    email:(currentUser&&currentUser.email)||state.email,
+    plan:state.plan,interestedPlan:state.interestedPlan||"Starter",
+    trial:isTrial(),trialStartedAt:state.trialStartedAt||0,trialEndsAt:state.trialEndsAt||0,
+    aiPack:!!state.aiPack,aiUnlocked:aiUnlocked(),
+    productSource:state.productSource||{type:"",websiteUrl:"",sheetUrl:""},
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+    app:sanitizedState()
+  };
+  if(isNew)data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+  return data;
+}
+/* Admin data model (Firestore):
+   - adminNotifications/{autoId}: {type:"setup"|"cod_order"|"recharge",
+     clientUid, shopName, details:{...}, status:"new"|"seen"|"approved"|"done",
+     appliedClient:bool, createdAt} — written by the client, read/approved by admin.
+   - clientSummaries/{uid}: small profile snapshot written by each client on
+     signup/save so the owner can list all clients without reading clients/*.
+   Rules needed (see report): signed-in client may create adminNotifications
+   with clientUid==auth.uid and read/update only own docs; admin emails may
+   read/update all adminNotifications and read all clientSummaries; each
+   client may write only clientSummaries/{own uid}. If current rules only
+   allow clients/{uid} + devices/*, these two collections will be denied
+   until those rules are added — writes below fail soft and are logged. */
+function writeClientSummary(){
+  if(!fbDb||!currentUser)return Promise.resolve(false);
+  return fbDb.collection("clientSummaries").doc(currentUser.uid).set({
+    uid:currentUser.uid,shopName:state.shop,ownerName:state.owner,phone:state.phone,
+    email:(currentUser&&currentUser.email)||state.email,
+    plan:state.plan,trial:isTrial(),trialEndsAt:state.trialEndsAt||0,
+    aiUnlocked:aiUnlocked(),aiCredits:state.ai.credits||0,
+    productSourceType:(state.productSource&&state.productSource.type)||"",
+    ordersCount:(state.orders||[]).length,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).then(function(){return true}).catch(function(err){
+    console.warn("clientSummaries write denied (rules?)",err&&err.code);return false;
+  });
+}
+function notifyAdmin(type,details){
+  if(!fbDb||!currentUser)return Promise.resolve(false);
+  return fbDb.collection("adminNotifications").add({
+    type:type,clientUid:currentUser.uid,shopName:state.shop,
+    details:details||{},status:"new",appliedClient:false,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){return true}).catch(function(err){
+    console.warn("adminNotifications write denied (rules?)",err&&err.code);return false;
+  });
+}
+function persistState(force){
+  if(!fbDb||!currentUser||loadedUid!==currentUser.uid||!hydrated)return Promise.resolve(false);
+  var app=sanitizedState(),json=JSON.stringify(app);
+  if(!force&&json===lastSavedJSON)return Promise.resolve(false);
+  var uid=currentUser.uid;
+  return fbDb.collection("clients").doc(uid).set(profileData(false),{merge:true}).then(function(){
+    lastSavedJSON=json;writeClientSummary();return true;
+  }).catch(function(err){
+    console.warn("BikriDesk save failed",err&&err.code);
+    return false;
+  });
+}
+function schedulePersist(){
+  if(!currentUser||!hydrated)return;
+  clearTimeout(persistTimer);
+  persistTimer=setTimeout(function(){persistState(false)},900);
+}
+function hashText(text){
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+    }).catch(function(){return hashTextFallback(text)});
+  }
+  return Promise.resolve(hashTextFallback(text));
+}
+function hashTextFallback(text){
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0;i<text.length;i++){
+    var c=text.charCodeAt(i);
+    h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);
+  }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0")+
+         hashTextFallback2(text);
+}
+function hashTextFallback2(text){
+  var h=5381;for(var i=0;i<text.length;i++)h=(Math.imul(h,33)^text.charCodeAt(i))>>>0;
+  return h.toString(16).padStart(8,"0");
+}
+function deviceFingerprint(){
+  var parts=[
+    navigator.userAgent||"",navigator.language||"",(navigator.languages||[]).join(","),
+    navigator.platform||"",navigator.hardwareConcurrency||"",navigator.deviceMemory||"",
+    navigator.maxTouchPoints||"",screen.width+"x"+screen.height,
+    screen.availWidth+"x"+screen.availHeight,screen.colorDepth||"",
+    window.devicePixelRatio||""
+  ];
+  try{parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone||"")}catch(e){}
+  try{
+    var cv=document.createElement("canvas");cv.width=240;cv.height=60;
+    var ctx=cv.getContext("2d");
+    ctx.textBaseline="top";ctx.font="16px Arial";ctx.fillStyle="#06382b";
+    ctx.fillText("BikriDesk ডিভাইস",8,8);
+    ctx.fillStyle="rgba(255,122,26,.75)";ctx.fillRect(120,24,90,24);
+    ctx.fillStyle="#0c7a5c";ctx.beginPath();ctx.arc(52,40,16,0,Math.PI*2);ctx.fill();
+    parts.push(cv.toDataURL());
+  }catch(e){}
+  try{
+    var gl=document.createElement("canvas").getContext("webgl");
+    if(gl){
+      var ext=gl.getExtension("WEBGL_debug_renderer_info");
+      parts.push(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
+    }
+  }catch(e){}
+  return parts.join("|");
+}
+function storedDeviceId(){
+  try{
+    var id=localStorage.getItem("bikridesk_device_id");
+    if(!id){
+      id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+        "dev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+      localStorage.setItem("bikridesk_device_id",id);
+    }
+    return id;
+  }catch(e){return "storage-unavailable"}
+}
+function getDeviceId(){
+  if(!deviceIdPromise){
+    deviceIdPromise=hashText(deviceFingerprint()).then(function(fp){
+      return hashText(fp+":"+storedDeviceId());
+    });
+  }
+  return deviceIdPromise;
+}
+function deviceBlockedError(){
+  var e=new Error(DEVICE_BLOCKED_MSG);e.code="bikridesk/device-blocked";return e;
+}
+function claimDevice(user){
+  return getDeviceId().then(function(deviceId){
+    var ref=fbDb.collection("devices").doc(deviceId);
+    function tryCreate(){
+      return ref.set({uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+        .then(function(){return deviceId})
+        .catch(function(err){
+          if(err&&(err.code==="unavailable"||err.code==="auth/network-request-failed"))throw err;
+          return ref.get().then(function(snap){
+            if(snap.exists&&snap.data()&&snap.data().uid===user.uid)return deviceId;
+            throw deviceBlockedError();
+          }).catch(function(e2){
+            if(e2&&e2.code==="bikridesk/device-blocked")throw e2;
+            throw deviceBlockedError();
+          });
+        });
+    }
+    return ref.get().then(function(snap){
+      if(!snap.exists)return tryCreate();
+      if(snap.data()&&snap.data().uid===user.uid)return deviceId;
+      throw deviceBlockedError();
+    }).catch(function(err){
+      if(err&&err.code==="bikridesk/device-blocked")throw err;
+      /* Rules hide another owner's device doc (permission-denied on get):
+         a create still succeeds on a truly free device, and is denied
+         (update not allowed) when someone else already claimed it. */
+      if(err&&err.code==="permission-denied")return tryCreate();
+      throw err;
+    });
+  });
+}
+function claimDeviceIfAbsent(user){
+  return claimDevice(user).catch(function(){return null});
+}
+function authErrorMessage(err){
+  var code=err&&err.code||"";
+  if(code==="bikridesk/device-blocked")return DEVICE_BLOCKED_MSG;
+  if(code==="auth/email-already-in-use")return "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। লগইন করুন, অথবা পাসওয়ার্ড ভুলে গেলে তা ফিরে পান।";
+  if(code==="auth/invalid-email")return "সঠিক ইমেইল ঠিকানা দিন।";
+  if(code==="auth/weak-password")return "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।";
+  if(code==="auth/user-not-found"||code==="auth/wrong-password"||code==="auth/invalid-credential"||code==="auth/invalid-login-credentials")
+    return "ইমেইল বা পাসওয়ার্ড মেলেনি। আবার দেখে চেষ্টা করুন।";
+  if(code==="auth/too-many-requests")return "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(code==="auth/network-request-failed"||code==="unavailable")return "ইন্টারনেট সংযোগে সমস্যা হচ্ছে। সংযোগ দেখে আবার চেষ্টা করুন।";
+  if(code==="auth/popup-closed-by-user"||code==="auth/cancelled-popup-request")return "Google লগইন বাতিল করা হয়েছে। আবার চেষ্টা করুন।";
+  if(code==="auth/popup-blocked")return "ব্রাউজার Google লগইনের উইন্ডো আটকে দিয়েছে। পপআপের অনুমতি দিয়ে আবার চেষ্টা করুন।";
+  if(code==="auth/account-exists-with-different-credential")return "এই ইমেইল দিয়ে আগেই অন্য পদ্ধতিতে অ্যাকাউন্ট আছে। ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।";
+  if(code==="auth/operation-not-allowed")return "এই লগইন পদ্ধতি এখন চালু নেই। ইমেইল দিয়ে চেষ্টা করুন।";
+  if(code==="auth/requires-recent-login")return "নিরাপত্তার জন্য আবার লগইন করে তারপর চেষ্টা করুন।";
+  if(code==="permission-denied")return "অনুমতি মেলেনি। আবার লগইন করে চেষ্টা করুন।";
+  return "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+}
+function firebaseReady(errId){
+  if(fbAuth&&fbDb)return true;
+  if(errId)showErr(errId,"লগইন সার্ভিস এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে পেজটি আবার লোড করুন।");
+  return false;
+}
+function setBusy(btn,busy,busyText){
+  if(!btn)return;
+  if(busy){btn.dataset.label=btn.textContent;btn.textContent=busyText;btn.disabled=true}
+  else{btn.textContent=btn.dataset.label||btn.textContent;btn.disabled=false}
+}
+function applyProfile(user,data){
+  resetState();
+  if(data&&data.app)deepMerge(state,data.app);
+  if(data){
+    if(data.businessName)state.shop=data.businessName;
+    if(data.ownerName)state.owner=data.ownerName;
+    if(data.phone)state.phone=data.phone;
+    if(data.interestedPlan&&PLANS[data.interestedPlan])state.interestedPlan=data.interestedPlan;
+    if(typeof data.aiPack==="boolean")state.aiPack=data.aiPack;
+    if(typeof data.aiUnlocked==="boolean")state.aiUnlocked=data.aiUnlocked;
+    if(data.productSource)state.productSource=data.productSource;
+    if(data.trialStartedAt)state.trialStartedAt=data.trialStartedAt;
+    if(data.trialEndsAt)state.trialEndsAt=data.trialEndsAt;
+    /* Paid pack only when payment was approved (trial===false). Older
+       accounts saved plan:"Starter" with trial:true at signup — that was
+       the trial-start bug; migrate them to plan:"trial", no pack active. */
+    if(data.plan==="trial"||data.trial===true){
+      if(data.plan&&PLANS[data.plan])state.interestedPlan=data.plan;
+      state.plan="trial";state.trial=true;
+    }else if(data.plan&&PLANS[data.plan]){
+      state.plan=data.plan;state.trial=false;
+    }
+  }
+  if(isTrial()&&!state.trialEndsAt){
+    state.trialStartedAt=state.trialStartedAt||Date.now();
+    state.trialEndsAt=state.trialStartedAt+7*86400000;
+  }
+  if(state.ai&&state.ai.credits>0)state.aiUnlocked=true;
+  if(!state.productSource)state.productSource={type:"",websiteUrl:"",sheetUrl:"",updatedAt:0};
+  if(!state.appliedApprovals)state.appliedApprovals=[];
+  state.email=user.email||state.email||"";
+  if(!state.team||!state.team.length)
+    state.team=[{name:state.owner||"দোকানের মালিক",role:"মালিক",contact:state.phone||state.email,status:"সক্রিয়"}];
+  currentUser=user;loadedUid=user.uid;
+  syncUIFromState();
+  hydrated=true;
+  lastSavedJSON=JSON.stringify(sanitizedState());
+}
+function loadClientAndEnter(user,screen){
+  return fbDb.collection("clients").doc(user.uid).get().then(function(snap){
+    if(snap.exists){
+      applyProfile(user,snap.data());
+      claimDeviceIfAbsent(user);
+      enterApp(screen||"overview");
+      return true;
+    }
+    /* Auth account exists but profile was never saved (interrupted signup):
+       finish setup now, still enforcing one account per device. */
+    return claimDevice(user).then(function(){
+      resetState();
+      startTrialNow();
+      state.owner=user.displayName||"";
+      state.email=user.email||"";
+      state.ai.credits=0;state.ai.creditCap=1;state.aiUnlocked=false;state.aiPack=false;
+      state.team=[{name:state.owner||"দোকানের মালিক",role:"মালিক",contact:state.email,status:"সক্রিয়"}];
+      currentUser=user;loadedUid=user.uid;
+      syncUIFromState();hydrated=true;
+      return fbDb.collection("clients").doc(user.uid).set(profileData(true),{merge:true}).then(function(){
+        lastSavedJSON=JSON.stringify(sanitizedState());
+        enterApp("onboarding");
+        return true;
+      });
+    });
+  });
+}
+function rollbackNewUser(user){
+  currentUser=null;loadedUid=null;hydrated=false;
+  return user.delete().catch(function(){
+    return fbAuth.signOut().catch(function(){});
+  });
+}
+function handleAuthState(user){
+  if(authOperation)return;
+  if(user){
+    if(currentUser&&loadedUid===user.uid)return;
+    currentUser=user;
+    loadClientAndEnter(user,"overview").catch(function(err){
+      if(err&&err.code==="bikridesk/device-blocked"){
+        fbAuth.signOut().catch(function(){});
+        currentUser=null;loadedUid=null;
+        go("login");showErr("#login-err",DEVICE_BLOCKED_MSG);
+      }else{
+        console.warn("BikriDesk load failed",err&&err.code);
+        go("login");showErr("#login-err",authErrorMessage(err));
+      }
+    });
+  }else{
+    currentUser=null;loadedUid=null;hydrated=false;
+    if($("#view-app").classList.contains("on"))go("landing");
+  }
+}
+function initFirebase(){
+  if(typeof firebase==="undefined"||!firebase.auth||!firebase.firestore){
+    console.warn("Firebase CDN unavailable; landing page only.");
+    return;
+  }
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth=firebase.auth();fbDb=firebase.firestore();
+    if(fbAuth.setPersistence&&firebase.auth.Auth)
+      fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+    fbAuth.onAuthStateChanged(handleAuthState);
+  }catch(err){
+    console.warn("Firebase init failed",err&&err.code);
+    fbAuth=null;fbDb=null;
+  }
+}
+
 
 /* ---------- routing ---------- */
 var VIEWS=["landing","signup","login","privacy","terms","data-deletion"];
@@ -1580,6 +2091,8 @@ function go(view){
   window.scrollTo(0,0);
 }
 function showScreen(name){
+  if(!currentUser){go("login");toast("ড্যাশবোর্ড দেখতে আগে লগইন করুন।");return}
+  if(name==="admin"&&!isAdminUser()){name="overview";toast("এই পেজটি শুধু BikriDesk মালিকের জন্য।")}
   VIEWS.forEach(function(v){$("#view-"+v).style.display="none"});
   $("#view-app").classList.add("on");
   $$(".screen").forEach(function(s){s.classList.toggle("on",s.id==="screen-"+name)});
@@ -1594,22 +2107,36 @@ document.addEventListener("click",function(e){
     e.preventDefault();
     var v=g.getAttribute("data-go");
     if(g.getAttribute("data-plan")) selectPlan(g.getAttribute("data-plan"));
-    if(v==="help-public"){ enterApp("help"); return; }
+    if(v==="help-public"){ if(currentUser)enterApp("help"); else {go("login");toast("সাহায্য পেজ দেখতে আগে লগইন করুন।")} return; }
     go(v); return;
   }
   var s=e.target.closest("[data-screen]");
   if(s){ e.preventDefault(); showScreen(s.getAttribute("data-screen")); }
 });
 function enterApp(screen){
+  if(!currentUser){go("login");return}
   $("#side-shop").textContent=state.shop; $("#mob-shop").textContent=state.shop;
   $("#ob-shop").textContent=state.shop;
-  var planText=state.plan+" প্যাকেজ"+(state.trial?" · ট্রায়াল চলছে":"");
-  $("#side-plan").textContent=planText; $("#mob-plan").textContent=state.trial?"ট্রায়াল চলছে":state.plan+" প্যাকেজ";
+  $("#side-plan").textContent=planLabel(); $("#mob-plan").textContent=planLabel();
+  var adm=isAdminUser();
+  $("#admin-nav").style.display=adm?"":"none";
+  var am=$("#admin-more");if(am)am.style.display=adm?"":"none";
+  if(typeof listenOwnApprovals==="function")listenOwnApprovals();
+  if(adm&&typeof listenAdminData==="function")listenAdminData();
   $("#set-shop").value=state.shop; $("#set-owner").value=state.owner;
-  $("#set-phone").value=state.phone; $("#set-email").value=state.email;
+  $("#set-phone").value=state.phone; $("#set-email").value=state.email; $("#set-address").value=state.address||"";
   showScreen(screen||"overview");
 }
-$("#logout-btn").addEventListener("click",function(){go("landing");toast("লগআউট হয়েছে। আবার দেখা হবে!")});
+$("#logout-btn").addEventListener("click",function(){
+  clearTimeout(persistTimer);
+  var done=function(){
+    currentUser=null;loadedUid=null;hydrated=false;resetState();syncUIFromState();
+    go("landing");toast("লগআউট হয়েছে। আবার দেখা হবে!");
+  };
+  persistState(false).then(function(){
+    if(fbAuth)return fbAuth.signOut().catch(function(){});
+  }).then(done,done);
+});
 $("#more-btn").addEventListener("click",function(){$("#more-sheet").classList.add("open")});
 $("#more-close").addEventListener("click",function(){$("#more-sheet").classList.remove("open")});
 $("#more-sheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
@@ -1626,29 +2153,32 @@ $("#modal-bg").addEventListener("click",function(e){if(e.target===this)closeModa
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 
 /* ---------- auth ---------- */
-function updateSignupSummary(){
-  var crm=PLANS[state.plan]||500, ai=state.aiPack?AI_FIRST_PACK.price:0;
-  var a=$("#su-sum-crm"),b=$("#su-sum-ai"),c=$("#su-sum-total");
-  if(a)a.textContent=money(crm);
-  if(b)b.textContent=state.aiPack?money(ai):"নেওয়া হয়নি";
-  if(c)c.textContent=money(crm+ai);
-}
 function selectPlan(plan){
-  state.plan=plan;
-  $$("#su-plans .plan-opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-plan")===plan)});
-  $$("#bill-plans .plan-opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-plan")===plan)});
-  updateSignupSummary();
+  /* Pricing-card choice only records interest — trial start never
+     activates a paid pack. Pack activates after payment approval. */
+  if(PLANS[plan])state.interestedPlan=plan;
+  $$("#bill-plans .plan-opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-plan")===state.interestedPlan)});
 }
-$("#su-ai-toggle").addEventListener("click",function(){
-  state.aiPack=!state.aiPack;
-  this.classList.toggle("on",state.aiPack);
-  this.setAttribute("aria-checked",state.aiPack?"true":"false");
-  $("#su-ai-row").classList.toggle("on",state.aiPack);
-  updateSignupSummary();
-  toast(state.aiPack?"AI এজেন্টের প্রথম প্যাক যোগ হয়েছে — ৳১,০০০-এ AI তৈরি + ১,০০০ ক্রেডিট।":"AI প্যাক বাদ দেওয়া হয়েছে। পরে ড্যাশবোর্ড থেকে ৳১,০০০-এ নিতে পারবেন।");
-});
-$$("#su-plans .plan-opt").forEach(function(b){b.addEventListener("click",function(){selectPlan(b.getAttribute("data-plan"))})});
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.classList.add("show")}
+function finishNewAccount(user,profile,screen){
+  return claimDevice(user).then(function(){
+    resetState();
+    startTrialNow(); /* ONLY the 7-day trial starts — no paid pack, no AI, no WhatsApp */
+    state.shop=profile.shop;state.owner=profile.owner;state.phone=profile.phone;
+    state.email=user.email||profile.email;
+    state.interestedPlan=PLANS[profile.plan]?profile.plan:"Starter";
+    state.aiPack=false;state.aiUnlocked=false;state.ai.on=false;
+    state.ai.used=0;state.ai.credits=0;state.ai.creditCap=1;state.ai.recharges=[];
+    state.team=[{name:profile.owner||"দোকানের মালিক",role:"মালিক",contact:profile.phone||state.email,status:"সক্রিয়"}];
+    currentUser=user;loadedUid=user.uid;
+    syncUIFromState();hydrated=true;
+    return fbDb.collection("clients").doc(user.uid).set(profileData(true),{merge:true}).then(function(){
+      lastSavedJSON=JSON.stringify(sanitizedState());
+      writeClientSummary();
+      enterApp(screen||"onboarding");
+    });
+  });
+}
 $("#signup-form").addEventListener("submit",function(e){
   e.preventDefault();
   var shop=$("#su-shop").value.trim(),name=$("#su-name").value.trim(),phone=$("#su-phone").value.trim(),
@@ -1658,49 +2188,133 @@ $("#signup-form").addEventListener("submit",function(e){
   if(!/^01[3-9]\d{8}$/.test(phone)) return showErr("#signup-err","সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (যেমন: 01712345678)।");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("#signup-err","সঠিক ইমেইল ঠিকানা দিন।");
   if(pass.length<8) return showErr("#signup-err","পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");
+  if(!firebaseReady("#signup-err"))return;
   $("#signup-err").classList.remove("show");
-  state.shop=shop;state.owner=name;state.phone=phone;state.email=email;state.trial=true;
-  state.ai.used=0;
-  state.ai.credits=state.aiPack?AI_FIRST_PACK.credits:0;
-  state.ai.creditCap=Math.max(state.ai.credits,1);
-  state.ai.recharges=state.aiPack?[{amount:1000,credits:1000,trx:"",from:phone,at:Date.now(),status:"যোগ হয়েছে",label:"AI প্রথম প্যাক"}]:[];
-  state.team=[{name:name,role:"মালিক",contact:phone,status:"সক্রিয়"}];
-  enterApp("onboarding");
-  toast("অ্যাকাউন্ট তৈরি হয়েছে! এখন সেটআপের ধাপগুলো দেখুন।");
+  var btn=$("#signup-submit"),profile={shop:shop,owner:name,phone:phone,email:email,plan:state.interestedPlan};
+  authOperation=true;setBusy(btn,true,"অ্যাকাউন্ট তৈরি হচ্ছে…");
+  fbAuth.createUserWithEmailAndPassword(email,pass).then(function(cred){
+    return finishNewAccount(cred.user,profile,"onboarding").then(function(){
+      toast("৭ দিনের ফ্রি ট্রায়াল শুরু হয়েছে — Facebook ও Instagram দিয়ে শুরু করুন। AI ও WhatsApp ট্রায়ালে নেই।");
+    }).catch(function(err){
+      if(err&&err.code==="bikridesk/device-blocked"){
+        return rollbackNewUser(cred.user).then(function(){showErr("#signup-err",DEVICE_BLOCKED_MSG)});
+      }
+      loadedUid=null;hydrated=false;
+      return fbAuth.signOut().catch(function(){}).then(function(){
+        currentUser=null;
+        showErr("#signup-err","অ্যাকাউন্ট তৈরি হয়েছে, কিন্তু তথ্য সংরক্ষণ হয়নি। একই ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করে আবার চেষ্টা করুন।");
+      });
+    });
+  }).catch(function(err){
+    showErr("#signup-err",authErrorMessage(err));
+  }).then(function(){
+    authOperation=false;setBusy(btn,false);
+  });
 });
 $("#login-form").addEventListener("submit",function(e){
   e.preventDefault();
-  var id=$("#li-id").value.trim(),pass=$("#li-pass").value;
-  if(!id) return showErr("#login-err","ইমেইল বা মোবাইল নম্বর দিন।");
+  var email=$("#li-id").value.trim(),pass=$("#li-pass").value;
+  if(!email) return showErr("#login-err","ইমেইল দিন।");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return showErr("#login-err","মোবাইল নম্বর দিয়ে লগইন হবে না — অ্যাকাউন্ট খোলার ইমেইলটি দিন, অথবা Google দিয়ে ঢুকুন।");
   if(pass.length<4) return showErr("#login-err","আপনার পাসওয়ার্ড দিন।");
+  if(!firebaseReady("#login-err"))return;
   $("#login-err").classList.remove("show");
-  if(!state.team.length) state.team=[{name:state.owner||"দোকানের মালিক",role:"মালিক",contact:id,status:"সক্রিয়"}];
-  enterApp("overview");
-  toast("স্বাগতম! আপনার ড্যাশবোর্ড তৈরি।");
+  var btn=$("#login-submit");
+  authOperation=true;setBusy(btn,true,"লগইন হচ্ছে…");
+  fbAuth.signInWithEmailAndPassword(email,pass).then(function(cred){
+    currentUser=cred.user;
+    return loadClientAndEnter(cred.user,"overview").then(function(){
+      toast("স্বাগতম! আপনার ড্যাশবোর্ড তৈরি।");
+    });
+  }).catch(function(err){
+    if(err&&err.code==="bikridesk/device-blocked"){
+      return fbAuth.signOut().catch(function(){}).then(function(){
+        currentUser=null;loadedUid=null;showErr("#login-err",DEVICE_BLOCKED_MSG);
+      });
+    }
+    showErr("#login-err",authErrorMessage(err));
+  }).then(function(){
+    authOperation=false;setBusy(btn,false);
+  });
 });
+function googleSignIn(fromSignup){
+  var errId=fromSignup?"#signup-err":"#login-err";
+  if(!firebaseReady(errId))return;
+  var pending=null;
+  if(fromSignup){
+    var phone=$("#su-phone").value.trim();
+    if(phone&&!/^01[3-9]\d{8}$/.test(phone))
+      return showErr(errId,"সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন, অথবা নম্বরের ঘর খালি রেখে Google দিয়ে এগিয়ে যান।");
+    pending={shop:$("#su-shop").value.trim(),owner:$("#su-name").value.trim(),phone:phone,
+             plan:state.interestedPlan};
+  }
+  $(errId).classList.remove("show");
+  var btn=$(fromSignup?"#google-signup":"#google-login");
+  authOperation=true;setBusy(btn,true,"Google লগইন হচ্ছে…");
+  var provider=new firebase.auth.GoogleAuthProvider();
+  fbAuth.signInWithPopup(provider).then(function(cred){
+    var user=cred.user;currentUser=user;
+    return fbDb.collection("clients").doc(user.uid).get().then(function(snap){
+      if(snap.exists){
+        applyProfile(user,snap.data());
+        claimDeviceIfAbsent(user);
+        enterApp("overview");
+        toast("স্বাগতম! আপনার ড্যাশবোর্ড তৈরি।");
+        return null;
+      }
+      var profile=pending||{plan:"Starter",shop:"",owner:"",phone:""};
+      profile.shop=profile.shop||"আমার দোকান";
+      profile.owner=profile.owner||user.displayName||"";
+      profile.email=user.email||"";
+      return finishNewAccount(user,profile,"onboarding").then(function(){
+        toast("অ্যাকাউন্ট তৈরি হয়েছে! দোকানের তথ্য সেটিংস থেকে ঠিক করে নিন, তারপর সেটআপের ধাপগুলো দেখুন।");
+      }).catch(function(err){
+        if(err&&err.code==="bikridesk/device-blocked"){
+          return rollbackNewUser(user).then(function(){showErr(errId,DEVICE_BLOCKED_MSG)});
+        }
+        throw err;
+      });
+    });
+  }).catch(function(err){
+    if(!(err&&err.code==="bikridesk/device-blocked"))
+      showErr(errId,authErrorMessage(err));
+  }).then(function(){
+    authOperation=false;setBusy(btn,false);
+  });
+}
+$("#google-signup").addEventListener("click",function(){googleSignIn(true)});
+$("#google-login").addEventListener("click",function(){googleSignIn(false)});
 $("#forgot-link").addEventListener("click",function(e){
   e.preventDefault();
-  openModal("পাসওয়ার্ড ফিরে পান","আপনার ইমেইল বা মোবাইল নম্বর দিন। পাসওয়ার্ড বদলানোর নির্দেশনা পাঠানো হবে।",
-    '<form id="forgot-form"><div class="field"><label for="fg-id">ইমেইল বা মোবাইল নম্বর *</label>'+
-    '<input class="input" id="fg-id" placeholder="you@example.com অথবা 01XXXXXXXXX"></div>'+
+  openModal("পাসওয়ার্ড ফিরে পান","অ্যাকাউন্ট খোলার ইমেইলটি দিন। পাসওয়ার্ড বদলানোর লিংক ওই ইমেইলে পাঠানো হবে।",
+    '<form id="forgot-form"><div class="field"><label for="fg-id">ইমেইল *</label>'+
+    '<input class="input" id="fg-id" type="email" placeholder="you@example.com"></div>'+
     '<div class="modal-actions"><button type="button" class="btn ghost" data-close>বাতিল</button>'+
-    '<button type="submit" class="btn">নির্দেশনা পাঠান</button></div></form>');
+    '<button type="submit" class="btn" id="forgot-submit">লিংক পাঠান</button></div></form>');
   $("#forgot-form").addEventListener("submit",function(ev){
     ev.preventDefault();
-    if(!$("#fg-id").value.trim()){toast("ইমেইল বা মোবাইল নম্বর দিন।");return}
-    closeModal();toast("পাসওয়ার্ড বদলানোর নির্দেশনা পাঠানো হয়েছে। ইনবক্স দেখুন।");
+    var email=$("#fg-id").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("সঠিক ইমেইল ঠিকানা দিন।");return}
+    if(!fbAuth){toast("লগইন সার্ভিস এখন পাওয়া যাচ্ছে না। পেজটি আবার লোড করুন।");return}
+    var btn=$("#forgot-submit");setBusy(btn,true,"পাঠানো হচ্ছে…");
+    fbAuth.sendPasswordResetEmail(email).then(function(){
+      closeModal();toast("পাসওয়ার্ড বদলানোর লিংক পাঠানো হয়েছে। ইমেইলের ইনবক্স (ও স্প্যাম ফোল্ডার) দেখুন।");
+    }).catch(function(err){
+      setBusy(btn,false);toast(authErrorMessage(err));
+    });
   });
 });
 document.addEventListener("click",function(e){if(e.target.closest("[data-close]"))closeModal()});
 
 /* ---------- onboarding ---------- */
 var OB_STEPS=[
- {key:"account",title:"অ্যাকাউন্ট তৈরি হয়েছে",desc:"আপনার দোকানের অ্যাকাউন্ট তৈরি। CRM-এর ৭ দিনের ফ্রি ট্রায়াল শুরু হয়ে গেছে।",action:null},
- {key:"page",title:"Facebook Page-এর অ্যাক্সেস দিন",desc:"আপনার পেজে আমাদের অ্যাডমিন অ্যাক্সেস দিন — পাসওয়ার্ড লাগবে না। অ্যাক্সেস পেলেই আমাদের টিম সংযোগ সাজিয়ে দেবে।",action:"চ্যানেল সংযোগে যান",screen:"channels"},
- {key:"channels",title:"চ্যানেল সংযুক্ত করুন",desc:"Facebook, Instagram, WhatsApp ও ওয়েবসাইট — যেগুলো ব্যবহার করেন সেগুলো সংযুক্ত করুন, যাতে সব মেসেজ এক ইনবক্সে আসে।",action:"চ্যানেল সংযুক্ত করুন",screen:"channels"},
- {key:"ai",title:"AI এজেন্টের জন্য ব্যবসার তথ্য দিন",desc:"আপনার প্রোডাক্ট, দাম, সাইজ, ডেলিভারি চার্জ আর রিটার্নের নিয়ম বসান। সেই তথ্য দিয়ে আমাদের টিম আপনার দোকানের AI এজেন্ট তৈরি করে চালু করে দেবে। প্রথম প্যাক ৳১,০০০-এ ১,০০০ ক্রেডিটও থাকবে।",action:"AI এজেন্ট সেটআপ করুন",screen:"ai"},
+ {key:"account",title:"৭ দিনের ফ্রি ট্রায়াল শুরু হয়েছে",desc:"শুধু ট্রায়ালই চালু হয়েছে, কোনো পেইড প্যাকেজ নয়। ট্রায়ালে Facebook ও Instagram-এর মেসেজ আর হাতে অর্ডার নেওয়া যাবে — AI এজেন্ট ও WhatsApp ট্রায়ালে থাকবে না।",action:null},
+ {key:"page",title:"Facebook Page-এর অ্যাক্সেস দিন",desc:"আপনার পেজে আমাদের অ্যাডমিন অ্যাক্সেস দিন — পাসওয়ার্ড লাগবে না। অ্যাক্সেস পেলেই আমাদের টিম সংযোগ সাজিয়ে দেবে, সেটআপের নোটিফিকেশনও আমাদের কাছে যাবে।",action:"চ্যানেল সংযোগে যান",screen:"channels"},
+ {key:"channels",title:"Facebook ও Instagram সংযুক্ত করুন",desc:"ট্রায়ালে এই দুই চ্যানেলের মেসেজই ইনবক্সে আসবে। উত্তর নিজে দিয়ে অর্ডার অপশনে হাতে অর্ডার যোগ করুন। WhatsApp পেইড প্যাকেজে চালু হবে।",action:"চ্যানেল সংযুক্ত করুন",screen:"channels"},
+ {key:"ai",title:"প্রোডাক্টের উৎস ঠিক করুন",desc:"আপনার ওয়েবসাইটের ঠিকানা দিন, অথবা ওয়েবসাইট না থাকলে Google Sheet-এর লিংক দিন (প্রোডাক্টের নাম, বিবরণ, দাম, স্টক, সাইজ)। AI চালু হলে সেখান থেকেই প্রোডাক্ট ও দাম দেখবে — BikriDesk-এ আলাদা প্রোডাক্ট তালিকা লাগবে না।",action:"প্রোডাক্টের উৎসে যান",screen:"product-source"},
  {key:"courier",title:"কুরিয়ার অ্যাকাউন্ট জুড়ে দিন",desc:"Steadfast, Pathao বা RedX — আপনার কুরিয়ার অ্যাকাউন্টের API Key বসালেই অর্ডার নিশ্চিত হলে পার্সেল অটোমেটিক বুক হবে।",action:"কুরিয়ার সেটিংসে যান",screen:"courier"},
- {key:"call",title:"কনফার্মেশন কলের সেটিংস দেখে নিন",desc:"কলের সময় আর স্ক্রিপ্ট ঠিক আছে কিনা দেখুন। চালু থাকলে প্রতিটি নতুন অর্ডারে আমরাই কল করে নিশ্চিত করব।",action:"কলের সেটিংস দেখুন",screen:"calls"}
+ {key:"call",title:"কনফার্মেশন কলের সেটিংস দেখে নিন",desc:"COD অর্ডার যোগ হলেই আমাদের কাছে নোটিফিকেশন যাবে এবং AI অটোমেটিক কাস্টমারকে কল করে অর্ডার নিশ্চিত করবে। কলের সময় আর স্ক্রিপ্ট ঠিক আছে কিনা দেখুন।",action:"কলের সেটিংস দেখুন",screen:"calls"}
 ];
 function renderOnboarding(){
   var done=OB_STEPS.filter(function(s){return state.ob[s.key]}).length;
@@ -1725,14 +2339,19 @@ function channelBadge(ch){
 }
 function isToday(ts){var d=new Date(ts),n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}
 function creditAlertHTML(context){
+  if(!aiUnlocked()){
+    if(context==="ai")return "";
+    return '<div class="help-note warn" style="margin-bottom:16px"><div style="flex:1"><b>AI এজেন্ট ফ্রি ট্রায়ালে নেই।</b> ট্রায়ালে Facebook ও Instagram-এর উত্তর নিজে দিন। AI ট্রাই করতে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন — অনুমোদন হলেই AI চালু হবে।</div>'+
+    '<button class="btn sm accent" data-screen="ai">AI ট্রাই করতে ৳৫০০ ক্রেডিট কিনুন</button></div>';
+  }
   if(state.ai.credits<=0){
     return '<div class="help-note warn" style="margin-bottom:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54708" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>'+
-    '<div style="flex:1"><b>AI ক্রেডিট শেষ — AI-এর অটো-উত্তর থেমে আছে।</b> আপনি ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জ করলেই AI আবার চালু হবে — পেমেন্টের ৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হয়।</div>'+
+    '<div style="flex:1"><b>AI ক্রেডিট শেষ — AI-এর অটো-উত্তর থেমে আছে।</b> আপনি ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জের পেমেন্ট অনুমোদন হলেই ব্যালেন্স যোগ হয়ে AI আবার চালু হবে।</div>'+
     (context==="ai"?"":'<button class="btn sm accent" data-screen="ai">এখনই রিচার্জ করুন</button>')+"</div>";
   }
   if(state.ai.credits<=100){
     return '<div class="help-note warn" style="margin-bottom:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54708" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>'+
-    '<div style="flex:1"><b>AI ক্রেডিট কমে গেছে — মাত্র '+bn(state.ai.credits)+'টি বাকি।</b> শেষ হওয়ার আগেই রিচার্জ করে রাখুন, যাতে AI-এর উত্তর এক মুহূর্তও না থামে। রিচার্জে ৫ মিনিটের মধ্যে ব্যালেন্স যোগ হয়।</div>'+
+    '<div style="flex:1"><b>AI ক্রেডিট কমে গেছে — মাত্র '+bn(state.ai.credits)+'টি বাকি।</b> শেষ হওয়ার আগেই রিচার্জ করে রাখুন, যাতে AI-এর উত্তর এক মুহূর্তও না থামে। পেমেন্ট অনুমোদন হলেই ব্যালেন্স যোগ হয়।</div>'+
     (context==="ai"?"":'<button class="btn sm accent" data-screen="ai">রিচার্জ করুন</button>')+"</div>";
   }
   return "";
@@ -1747,6 +2366,11 @@ function renderOverview(){
   $("#st-sales").textContent=money(sales);
   $("#st-pending").textContent=bn(state.orders.filter(function(o){return o.status==="কল বাকি"}).length);
   $("#st-courier").textContent=bn(state.orders.filter(function(o){return o.status==="কুরিয়ারে দেওয়া"}).length);
+  $("#ov-trial-banner").innerHTML=isTrial()?
+    '<div class="help-note warn"><div style="flex:1"><b>'+esc(planLabel())+'।</b> ট্রায়ালে শুধু Facebook ও Instagram-এর মেসেজ আর হাতে অর্ডার নেওয়া যাবে — <b>AI এজেন্ট ও WhatsApp ট্রায়ালে নেই।</b> কোনো পেইড প্যাকেজ চালু হয়নি।</div>'+
+    '<button class="btn sm accent" data-screen="ai">AI ট্রাই করতে ৳৫০০ ক্রেডিট কিনুন</button>'+
+    '<button class="btn sm ghost" data-screen="billing">প্যাকেজ দেখুন</button></div>':"";
+  $("#side-plan").textContent=planLabel();$("#mob-plan").textContent=planLabel();
   var obDone=OB_STEPS.filter(function(s){return state.ob[s.key]}).length;
   $("#ov-setup-banner").innerHTML=obDone<OB_STEPS.length?
     '<div class="help-note warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b54708" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>'+
@@ -1764,7 +2388,8 @@ function renderOverview(){
   var chans=[["facebook","Facebook Page","fb","f"],["instagram","Instagram","ig","◎"],["whatsapp","WhatsApp Business","wa","✆"],["website","আপনার ওয়েবসাইট","web","⌂"]];
   $("#ov-channels").innerHTML=chans.map(function(c){
     var st=state.channels[c[0]];
-    var badge=st.connected?'<span class="badge ok">সংযুক্ত</span>':st.setupRequested?'<span class="badge warn">সেটআপ চলছে</span>':'<span class="badge">সংযুক্ত নয়</span>';
+    var badge=(c[0]==="whatsapp"&&!whatsappUnlocked())?'<span class="badge warn">ট্রায়ালে লক · পেইড প্যাকে</span>':
+      st.connected?'<span class="badge ok">সংযুক্ত</span>':st.setupRequested?'<span class="badge warn">সেটআপ চলছে</span>':'<span class="badge">সংযুক্ত নয়</span>';
     return '<div class="kbd-row"><span style="display:flex;gap:10px;align-items:center"><span class="pv-ico" style="width:32px;height:32px;border-radius:9px;background:'+
       (c[0]==="facebook"?"var(--fb)":c[0]==="instagram"?"var(--ig)":c[0]==="whatsapp"?"#1faa55":"var(--deep)")+'">'+c[3]+"</span><b>"+c[1]+"</b></span>"+badge+"</div>";
   }).join("");
@@ -1773,8 +2398,13 @@ function renderOverview(){
 /* ---------- inbox ---------- */
 function renderInbox(){
   $("#inbox-credit-notice").innerHTML=creditAlertHTML("inbox");
-  var anyConnected=["facebook","instagram","whatsapp","website"].some(function(k){return state.channels[k].connected});
-  var anyRequested=["facebook","instagram","whatsapp","website"].some(function(k){return state.channels[k].setupRequested});
+  if(state.inboxFilter==="whatsapp"&&!whatsappUnlocked()){
+    $("#inbox-body").innerHTML='<div class="empty"><h3>WhatsApp ফ্রি ট্রায়ালে নেই</h3><p>৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram-এর মেসেজ আসবে। WhatsApp ফিচার পেতে পেইড CRM প্যাকেজ নিন — পেমেন্ট অনুমোদন হলেই WhatsApp চালু হবে।</p><button class="btn accent" data-screen="billing">প্যাকেজ নিন</button></div>';
+    return;
+  }
+  var trialChans=isTrial()?["facebook","instagram"]:["facebook","instagram","whatsapp","website"];
+  var anyConnected=trialChans.some(function(k){return state.channels[k].connected});
+  var anyRequested=trialChans.some(function(k){return state.channels[k].setupRequested});
   var html;
   if(anyConnected){
     html='<div class="empty"><div class="e-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0c7a5c" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>'+
@@ -1786,7 +2416,7 @@ function renderInbox(){
     '<button class="btn ghost" data-screen="channels">সংযোগের অবস্থা দেখুন</button></div>';
   }else{
     html='<div class="empty"><div class="e-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5b6f68" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>'+
-    "<h3>এখনো কোনো চ্যানেল সংযুক্ত হয়নি</h3><p>Facebook Page, Instagram বা WhatsApp সংযুক্ত করলেই কাস্টমারের সব মেসেজ এই এক ইনবক্সে আসবে। সেটআপ আমরাই করে দেব — শুধু পেজের অ্যাক্সেস দিন।</p>"+
+    "<h3>এখনো কোনো চ্যানেল সংযুক্ত হয়নি</h3><p>"+(isTrial()?"ট্রায়ালে Facebook ও Instagram সংযুক্ত করলেই মেসেজ এই ইনবক্সে আসবে। উত্তর নিজে দিয়ে অর্ডার অপশনে হাতে অর্ডার যোগ করুন। WhatsApp ও AI ট্রায়ালে নেই।":"Facebook Page, Instagram বা WhatsApp সংযুক্ত করলেই কাস্টমারের সব মেসেজ এই এক ইনবক্সে আসবে।")+" সেটআপ আমরাই করে দেব — শুধু পেজের অ্যাক্সেস দিন।</p>"+
     '<button class="btn" data-screen="channels">চ্যানেল সংযুক্ত করুন</button></div>';
   }
   $("#inbox-body").innerHTML=html;
@@ -1841,7 +2471,10 @@ function renderOrders(){
       '<td data-l="চ্যানেল">'+channelBadge(o.channel)+"</td>"+
       '<td data-l="অবস্থা"><select class="status-sel" data-order-status="'+esc(o.id)+'" aria-label="অর্ডারের অবস্থা">'+
         STATUSES.map(function(s){return '<option'+(s===o.status?" selected":"")+">"+esc(s)+"</option>"}).join("")+
-      "</select><div style=\"margin-top:5px\">"+statusBadge(o.status)+"</div></td></tr>";
+      "</select><div style=\"margin-top:5px\">"+statusBadge(o.status)+
+      (o.callQueue==="pending"?'<div style="margin-top:5px"><span class="badge warn">AI কনফার্মেশন কল বাকি</span></div>':
+       o.callQueue==="done"?'<div style="margin-top:5px"><span class="badge ok">AI কল হয়েছে</span></div>':"")+
+      "</div></td></tr>";
     }).join("")+"</tbody></table></div>";
   $$("[data-order-status]").forEach(function(sel){sel.addEventListener("change",function(){
     var o=state.orders.filter(function(x){return x.id===sel.getAttribute("data-order-status")})[0];
@@ -1866,15 +2499,15 @@ function syncCustomer(order){
 }
 function openOrderForm(prefill){
   prefill=prefill||{};
-  var prodOptions=state.products.map(function(p){return '<option value="'+esc(p.name)+'" data-price="'+p.price+'">'+esc(p.name)+" — "+money(p.price)+"</option>"}).join("");
-  openModal("নতুন অর্ডার তৈরি করুন","কাস্টমারের তথ্য আর প্রোডাক্ট বসান। অর্ডার তৈরি হলেই তা কনফার্মেশন কলের তালিকায় যাবে (কল চালু থাকলে)।",
+  var chanOpts=isTrial()?'<option>Facebook</option><option>Instagram</option>':
+    '<option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>ওয়েবসাইট</option><option>সরাসরি</option>';
+  openModal("নতুন অর্ডার যোগ করুন","মেসেজ দেখে প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকার পরিমাণ বসিয়ে অর্ডার যোগ করুন। COD অর্ডার যোগ হলেই আমাদের কাছে নোটিফিকেশন যাবে এবং AI অটোমেটিক কনফার্মেশন কল করবে।",
   '<form id="order-form" novalidate>'+
   '<div class="grid2"><div class="field"><label for="of-name">কাস্টমারের নাম *</label><input class="input" id="of-name" value="'+esc(prefill.customer||"")+'" placeholder="কাস্টমারের পুরো নাম"></div>'+
   '<div class="field"><label for="of-phone">মোবাইল নম্বর *</label><input class="input" id="of-phone" inputmode="tel" placeholder="01XXXXXXXXX"><p class="hint">কনফার্মেশন কল এই নম্বরেই যাবে।</p></div></div>'+
   '<div class="field"><label for="of-address">ডেলিভারির ঠিকানা *</label><textarea class="input" id="of-address" style="min-height:70px" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></div>'+
   '<div class="grid2"><div class="field"><label for="of-area">এলাকা</label><select class="input" id="of-area"><option value="in">ঢাকার ভিতরে</option><option value="out">ঢাকার বাইরে</option></select></div>'+
-  '<div class="field"><label for="of-channel">অর্ডার কোথা থেকে এসেছে</label><select class="input" id="of-channel"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>ওয়েবসাইট</option><option>সরাসরি</option></select></div></div>'+
-  (prodOptions?'<div class="field"><label for="of-prod-pick">প্রোডাক্ট বেছে নিন</label><select class="input" id="of-prod-pick"><option value="">— তালিকা থেকে বেছে নিন —</option>'+prodOptions+'</select></div>':"")+
+  '<div class="field"><label for="of-channel">অর্ডার কোথা থেকে এসেছে</label><select class="input" id="of-channel">'+chanOpts+'</select></div></div>'+
   '<div class="field"><label for="of-product">প্রোডাক্টের নাম *</label><input class="input" id="of-product" placeholder="যেমন: জামদানি শাড়ি"></div>'+
   '<div class="grid2"><div class="field"><label for="of-size">সাইজ/রঙ</label><input class="input" id="of-size" placeholder="যেমন: L, লাল"></div>'+
   '<div class="field"><label for="of-qty">পরিমাণ *</label><input class="input" id="of-qty" type="number" min="1" value="1"></div>'+
@@ -1891,11 +2524,6 @@ function openOrderForm(prefill){
   $("#of-area").addEventListener("change",function(){
     $("#of-charge").value=this.value==="in"?state.chargeIn:state.chargeOut;recalc();
   });
-  var pick=$("#of-prod-pick");
-  if(pick)pick.addEventListener("change",function(){
-    var opt=this.options[this.selectedIndex];
-    if(opt.value){$("#of-product").value=opt.value;$("#of-price").value=opt.getAttribute("data-price");recalc()}
-  });
   $("#order-form").addEventListener("submit",function(e){
     e.preventDefault();
     var name=$("#of-name").value.trim(),phone=$("#of-phone").value.trim(),address=$("#of-address").value.trim(),
@@ -1908,11 +2536,17 @@ function openOrderForm(prefill){
     var o={id:"DD-"+bn(++state.seq),customer:name,phone:phone,address:address,product:product,
       size:$("#of-size").value.trim(),qty:parseInt($("#of-qty").value)||1,price:price,
       charge:parseFloat($("#of-charge").value)||0,channel:$("#of-channel").value,
-      note:$("#of-note").value.trim(),status:state.callOn?"কল বাকি":"নতুন",createdAt:Date.now(),history:[]};
+      note:$("#of-note").value.trim(),status:state.callOn?"কল বাকি":"নতুন",
+      callQueue:state.callOn?"pending":"",createdAt:Date.now(),history:[]};
     o.total=orderTotal(o);o.history.push({status:o.status,at:Date.now()});
     state.orders.unshift(o);syncCustomer(o);
     closeModal();showScreen("orders");
-    toast(state.callOn?"অর্ডার তৈরি হয়েছে। কনফার্মেশন কলের তালিকায় পাঠানো হয়েছে।":"অর্ডার তৈরি হয়েছে।");
+    /* COD order -> owner notification; AI confirmation call is automatic. */
+    notifyAdmin("cod_order",{orderId:o.id,customer:o.customer,phone:o.phone,address:o.address,
+      product:o.product,size:o.size,qty:o.qty,total:o.total,channel:o.channel,
+      callQueue:state.callOn?"pending":"off",
+      callNote:state.callOn?"AI অটোমেটিক কনফার্মেশন কল করবে":"কনফার্মেশন কল বন্ধ আছে"});
+    toast(state.callOn?"অর্ডার যোগ হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — AI অটোমেটিক কনফার্মেশন কল করবে।":"অর্ডার যোগ হয়েছে।");
   });
 }
 ["ov-new-order","orders-new","inbox-new-order"].forEach(function(id){
@@ -1987,64 +2621,47 @@ function openCustomerHistory(phone){
   $("#cust-new-order").addEventListener("click",function(){openOrderForm({customer:c.name})});
 }
 
-/* ---------- products ---------- */
-function renderProducts(){
-  var q=($("#product-search").value||"").trim().toLowerCase();
-  var list=state.products.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>=0});
-  if(!state.products.length){
-    $("#products-body").innerHTML='<div class="empty"><div class="e-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5b6f68" stroke-width="1.8" stroke-linecap="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 1.74l.5 13.5A2 2 0 0 0 4.78 20.6h14.44a2 2 0 0 0 2-1.9l.5-13.5a2 2 0 0 0-1.34-1.74z"/></svg></div>'+
-    "<h3>এখনো কোনো প্রোডাক্ট যোগ করা হয়নি</h3><p>প্রোডাক্ট যোগ করলে অর্ডার তৈরির সময় নাম ও দাম এক ক্লিকে বসে যাবে, ভুলও কমবে।</p>"+
-    '<button class="btn" id="products-empty-new">প্রথম প্রোডাক্ট যোগ করুন</button></div>';
-    $("#products-empty-new").addEventListener("click",function(){openProductForm()});return;
+/* ---------- product source (website / Google Sheet) ---------- */
+function renderProductSource(){
+  var ps=state.productSource||{type:"",websiteUrl:"",sheetUrl:""};
+  var w=$("#source-opt-website"),g=$("#source-opt-sheet");
+  if(w)w.classList.toggle("sel",ps.type==="website");
+  if(g)g.classList.toggle("sel",ps.type==="sheet");
+  var st=$("#source-status");
+  if(st){
+    st.innerHTML=ps.type==="website"&&ps.websiteUrl?
+      '<div class="help-note ok"><div><b>প্রোডাক্টের উৎস: আপনার ওয়েবসাইট</b> — '+esc(ps.websiteUrl)+'। AI এখান থেকেই প্রোডাক্ট ও দাম দেখবে।</div></div>':
+      ps.type==="sheet"&&ps.sheetUrl?
+      '<div class="help-note ok"><div><b>প্রোডাক্টের উৎস: Google Sheet</b> — AI Sheet দেখেই প্রোডাক্ট, দাম ও স্টক জানাবে।</div></div>':
+      '<div class="help-note warn"><div><b>এখনো প্রোডাক্টের উৎস ঠিক করা হয়নি।</b> ওয়েবসাইটের ঠিকানা অথবা Google Sheet-এর লিংক বসিয়ে সংরক্ষণ করুন। AI চালু হলে সেখান থেকেই প্রোডাক্ট ও দাম দেখবে।</div></div>';
   }
-  if(!list.length){$("#products-body").innerHTML='<div class="empty"><h3>কোনো প্রোডাক্ট পাওয়া যায়নি</h3><p>নাম বদলে আবার খুঁজুন।</p></div>';return}
-  $("#products-body").innerHTML='<div class="table-wrap"><table><thead><tr><th>প্রোডাক্ট</th><th>দাম</th><th>সাইজ/ভ্যারিয়েশন</th><th>মজুত</th><th></th></tr></thead><tbody>'+
-    list.map(function(p){
-      var stock=p.stock==null||p.stock===""?'<span class="muted">হিসাব রাখা হয় না</span>':
-        (Number(p.stock)<=5?'<span class="badge warn">'+bn(p.stock)+"টি বাকি</span>":bn(p.stock)+"টি");
-      return "<tr>"+'<td data-l="প্রোডাক্ট"><b>'+esc(p.name)+"</b>"+(p.sku?'<div class="small muted">কোড: '+esc(p.sku)+"</div>":"")+"</td>"+
-      '<td data-l="দাম"><b>'+money(p.price)+"</b></td>"+
-      '<td data-l="সাইজ/ভ্যারিয়েশন">'+esc(p.sizes||"—")+"</td>"+
-      '<td data-l="মজুত">'+stock+"</td>"+
-      '<td class="no-l"><button class="btn ghost sm" data-edit-product="'+esc(p.id)+'">বদলান</button> <button class="btn ghost sm" data-del-product="'+esc(p.id)+'">মুছুন</button></td></tr>';
-    }).join("")+"</tbody></table></div>";
-  $$("[data-edit-product]").forEach(function(b){b.addEventListener("click",function(){
-    openProductForm(state.products.filter(function(p){return p.id===b.getAttribute("data-edit-product")})[0]);
-  })});
-  $$("[data-del-product]").forEach(function(b){b.addEventListener("click",function(){
-    var p=state.products.filter(function(x){return x.id===b.getAttribute("data-del-product")})[0];
-    openModal("প্রোডাক্ট মুছবেন?","“"+p.name+"” তালিকা থেকে মুছে যাবে। আগের অর্ডারে কোনো প্রভাব পড়বে না।",
-      '<div class="modal-actions"><button type="button" class="btn ghost" data-close>না, থাকুক</button><button type="button" class="btn danger" id="del-confirm">হ্যাঁ, মুছুন</button></div>');
-    $("#del-confirm").addEventListener("click",function(){
-      state.products=state.products.filter(function(x){return x.id!==p.id});
-      closeModal();renderAll();toast("প্রোডাক্ট মুছে ফেলা হয়েছে।");
-    });
-  })});
+  var sum=$("#ai-source-summary");
+  if(sum){
+    sum.innerHTML=ps.type?
+      '<div style="flex:1"><b>প্রোডাক্টের উৎস:</b> '+(ps.type==="website"?"আপনার ওয়েবসাইট — "+esc(ps.websiteUrl):"Google Sheet")+'। AI প্রোডাক্ট ও দাম সেখান থেকেই দেখবে।</div><button class="btn sm ghost" data-screen="product-source">বদলান</button>':
+      '<div style="flex:1"><b>প্রোডাক্টের উৎস ঠিক করা হয়নি।</b> ওয়েবসাইট বা Google Sheet-এর লিংক বসান — AI সেখান থেকে প্রোডাক্ট ও দাম দেখবে।</div><button class="btn sm" data-screen="product-source">উৎস ঠিক করুন</button>';
+  }
 }
-$("#product-search").addEventListener("input",renderProducts);
-function openProductForm(p){
-  p=p||{};
-  openModal(p.id?"প্রোডাক্ট বদলান":"নতুন প্রোডাক্ট যোগ করুন","নাম আর দাম দিলেই হবে। সাইজ ও মজুত চাইলে পরে যোগ করা যাবে।",
-  '<form id="product-form" novalidate>'+
-  '<div class="field"><label for="pf-name">প্রোডাক্টের নাম *</label><input class="input" id="pf-name" value="'+esc(p.name||"")+'" placeholder="যেমন: জামদানি শাড়ি"></div>'+
-  '<div class="grid2"><div class="field"><label for="pf-price">বিক্রির দাম (টাকা) *</label><input class="input" id="pf-price" type="number" min="0" value="'+(p.price||"")+'" placeholder="যেমন: 1250"></div>'+
-  '<div class="field"><label for="pf-sku">প্রোডাক্ট কোড (ঐচ্ছিক)</label><input class="input" id="pf-sku" value="'+esc(p.sku||"")+'" placeholder="যেমন: JS-101"></div></div>'+
-  '<div class="grid2"><div class="field"><label for="pf-sizes">সাইজ/রঙ</label><input class="input" id="pf-sizes" value="'+esc(p.sizes||"")+'" placeholder="যেমন: M, L, XL"></div>'+
-  '<div class="field"><label for="pf-stock">মজুত (টি)</label><input class="input" id="pf-stock" type="number" min="0" value="'+(p.stock==null?"":p.stock)+'" placeholder="খালি রাখলে হিসাব রাখা হবে না"></div></div>'+
-  '<div class="modal-actions"><button type="button" class="btn ghost" data-close>বাতিল</button><button type="submit" class="btn">'+(p.id?"পরিবর্তন সংরক্ষণ করুন":"প্রোডাক্ট যোগ করুন")+"</button></div></form>");
-  $("#product-form").addEventListener("submit",function(e){
-    e.preventDefault();
-    var name=$("#pf-name").value.trim(),price=parseFloat($("#pf-price").value);
-    if(!name)return toast("প্রোডাক্টের নাম দিন।");
-    if(!(price>0))return toast("প্রোডাক্টের দাম দিন।");
-    var data={name:name,price:price,sku:$("#pf-sku").value.trim(),sizes:$("#pf-sizes").value.trim(),
-      stock:$("#pf-stock").value===""?null:parseInt($("#pf-stock").value)};
-    if(p.id){Object.assign(p,data);toast("প্রোডাক্ট হালনাগাদ হয়েছে।")}
-    else{data.id=uid("P");state.products.unshift(data);toast("প্রোডাক্ট যোগ হয়েছে।")}
-    closeModal();renderAll();
-  });
+function saveProductSource(type){
+  var url=$(type==="website"?"#source-website-url":"#source-sheet-url").value.trim();
+  if(type==="website"&&!/^https?:\/\/.+\..+/.test(url))return toast("ওয়েবসাইটের সঠিক ঠিকানা দিন (https:// সহ)।");
+  if(type==="sheet"&&!/docs\.google\.com\/spreadsheets/.test(url))return toast("সঠিক Google Sheet-এর লিংক দিন (docs.google.com/spreadsheets/...)।");
+  if(!state.productSource)state.productSource={type:"",websiteUrl:"",sheetUrl:"",updatedAt:0};
+  state.productSource.type=type;
+  if(type==="website")state.productSource.websiteUrl=url;else state.productSource.sheetUrl=url;
+  state.productSource.updatedAt=Date.now();
+  state.ob.ai=true;
+  renderAll();schedulePersist();
+  toast(type==="website"?"ওয়েবসাইট প্রোডাক্টের উৎস হিসেবে সংরক্ষণ হয়েছে। AI এখান থেকেই প্রোডাক্ট ও দাম দেখবে।":
+    "Google Sheet প্রোডাক্টের উৎস হিসেবে সংরক্ষণ হয়েছে। AI Sheet দেখেই প্রোডাক্ট, দাম ও স্টক জানাবে।");
 }
-$("#products-new").addEventListener("click",function(){openProductForm()});
+$("#source-save-website").addEventListener("click",function(){saveProductSource("website")});
+$("#source-save-sheet").addEventListener("click",function(){saveProductSource("sheet")});
+$("#source-setup-help").addEventListener("click",function(){
+  notifyAdmin("setup",{kind:"product_source",message:"প্রোডাক্টের উৎস (ওয়েবসাইট/Google Sheet) সেটআপে সাহায্য চাই",
+    phone:state.phone,productSource:state.productSource||{}});
+  toast("সেটআপের অনুরোধ পাঠানো হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — টিম যোগাযোগ করে সাজিয়ে দেবে।");
+});
 
 /* ---------- channels ---------- */
 function copyBtn(text,label){
@@ -2097,6 +2714,14 @@ CHANNELS.forEach(function(c){verifyTokens[c.key]="dd_"+Math.random().toString(36
 function renderChannels(){
   var html=CHANNELS.map(function(c){
     var st=state.channels[c.key];
+    if(c.key==="whatsapp"&&!whatsappUnlocked()){
+      return '<div class="card chan-card"><div class="chan-head">'+
+      '<span class="pv-ico" style="background:'+c.color+';width:46px;height:46px;border-radius:13px;font-size:1.15rem">'+c.icon+"</span>"+
+      '<div class="grow"><h3>'+esc(c.name)+'</h3><p class="muted small">WhatsApp ফিচার ফ্রি ট্রায়ালে থাকবে না। ট্রায়ালে শুধু Facebook ও Instagram চলবে।</p></div>'+
+      '<span class="badge warn">ট্রায়ালে লক করা</span>'+
+      '<button class="btn accent sm" data-screen="billing">পেইড প্যাকেজ নিন</button></div>'+
+      '<div class="help-note warn" style="margin:16px 0 0"><div><b>WhatsApp পেতে পেইড CRM প্যাকেজ লাগবে</b> (Starter মাসে ৳৫০০ থেকে)। বিলিং পেজে পেমেন্ট জমা দিন — অনুমোদন হলেই প্যাকেজ ও WhatsApp দুটোই চালু হবে।</div></div></div>';
+    }
     var badge=st.connected?'<span class="badge ok">সংযুক্ত ও চালু</span>':st.setupRequested?'<span class="badge warn">সেটআপের অনুরোধ পাঠানো হয়েছে</span>':'<span class="badge">সংযুক্ত নয়</span>';
     var fields=c.fields.map(function(f){
       return '<div class="field"><label for="ch-'+c.key+"-"+f[0]+'">'+esc(f[1])+'</label>'+
@@ -2141,7 +2766,9 @@ function renderChannels(){
     state.channels[key].setupRequested=true;
     if(key==="facebook")state.ob.page=true;
     renderAll();
-    toast("সেটআপের অনুরোধ পাঠানো হয়েছে। আমাদের টিম যোগাযোগ করে সংযোগ সাজিয়ে দেবে।");
+    notifyAdmin("setup",{kind:"channel",channel:key,phone:state.phone,
+      message:CHANNELS.filter(function(c){return c.key===key})[0].name+" সেটআপ করে দিন"});
+    toast("সেটআপের অনুরোধ পাঠানো হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — টিম যোগাযোগ করে সংযোগ সাজিয়ে দেবে।");
   })});
   $$("[data-chan-save]").forEach(function(b){b.addEventListener("click",function(){
     var key=b.getAttribute("data-chan-save");
@@ -2184,6 +2811,12 @@ function renderChannels(){
     toast(state.channels.tiktok.notify?"TikTok সংযোগ চালু হলেই আপনাকে জানানো হবে।":"জানানোর অনুরোধ বাতিল করা হয়েছে।");
   });
 }
+
+$("#channels-setup-help").addEventListener("click",function(){
+  notifyAdmin("setup",{kind:"channels",phone:state.phone,plan:state.plan,
+    message:"চ্যানেল সেটআপে সাহায্য চাই (Facebook/Instagram"+(whatsappUnlocked()?"/WhatsApp":"")+")"});
+  toast("সেটআপের অনুরোধ পাঠানো হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — টিম যোগাযোগ করবে।");
+});
 
 /* ---------- courier ---------- */
 var COURIERS=[
@@ -2265,7 +2898,7 @@ function renderCalls(){
   var n=confirmedCount();
   $("#call-count").textContent=bn(n)+"টি";
   $("#call-rate").textContent=money(callRate());
-  $("#call-rate-sub").textContent="আপনার "+state.plan+" প্যাকেজে প্রতি নিশ্চিত অর্ডারে চার্জ "+money(callRate());
+  $("#call-rate-sub").textContent=(isTrial()?"ফ্রি ট্রায়ালেও":"আপনার "+state.plan+" প্যাকেজে")+" প্রতি নিশ্চিত অর্ডারে চার্জ "+money(callRate())+" — COD অর্ডার এলেই AI অটোমেটিক কল করবে";
   $("#call-total").textContent=money(n*callRate());
 }
 function bindSwitch(id,onChange){
@@ -2285,17 +2918,22 @@ bindSwitch("#autobook-toggle",function(on){
   toast(on?"নিশ্চিত হলেই অটোমেটিক কুরিয়ার বুকিং চালু হয়েছে।":"অটোমেটিক কুরিয়ার বুকিং বন্ধ করা হয়েছে।");
 });
 bindSwitch("#retry-toggle",function(on){
+  state.retryOn=on;
   toast(on?"ফোন না ধরলে আবার কল করার চেষ্টা চালু হয়েছে।":"আবার কল করার চেষ্টা বন্ধ করা হয়েছে।");
 });
-$$(".notif-switch").forEach(function(el){
+$$(".notif-switch").forEach(function(el,i){
   el.addEventListener("click",function(){
     var on=!el.classList.contains("on");
     el.classList.toggle("on",on);el.setAttribute("aria-checked",on?"true":"false");
+    if(!state.notifications)state.notifications=[true,true,true];
+    state.notifications[i]=on;
     toast(on?"নোটিফিকেশন চালু হয়েছে।":"নোটিফিকেশন বন্ধ করা হয়েছে।");
   });
 });
 $("#call-save").addEventListener("click",function(){
-  state.ob.call=true;renderOnboarding();
+  state.callFrom=$("#call-from").value;state.callTo=$("#call-to").value;
+  state.callScript=$("#call-script").value;
+  state.ob.call=true;renderOnboarding();schedulePersist();
   toast("কলের সেটিংস সংরক্ষণ হয়েছে। "+$("#call-from").value+" থেকে "+$("#call-to").value+" পর্যন্ত কল যাবে।");
 });
 
@@ -2303,7 +2941,21 @@ $("#call-save").addEventListener("click",function(){
 function renderAI(){
   var credits=state.ai.credits;
   var badge=$("#ai-status-badge");
-  if(credits<=0){badge.textContent="ক্রেডিট শেষ — AI থেমে আছে";badge.className="badge danger";}
+  var locked=!aiUnlocked();
+  $("#ai-lock-banner").innerHTML=locked?
+    '<div class="lock-banner"><div class="grow"><b style="font-size:1.12rem">AI এজেন্ট ফ্রি ট্রায়ালে নেই — লক করা আছে</b>'+
+    '<p class="muted" style="margin-top:4px">৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram-এর মেসেজের উত্তর নিজে দিয়ে হাতে অর্ডার যোগ করতে পারবেন। AI এজেন্ট ট্রাই করতে চাইলে <b>৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট)</b> কিনুন — নিচে পেমেন্ট জমা দিলে আমাদের কাছে নোটিফিকেশন যাবে, অনুমোদন হলেই AI চালু হবে।</p></div>'+
+    '<button class="btn accent" id="ai-try-500">AI ট্রাই করতে ৳৫০০ ক্রেডিট কিনুন</button></div>':"";
+  var tryBtn=$("#ai-try-500");
+  if(tryBtn)tryBtn.addEventListener("click",function(){
+    state.ai.rechargePack=500;renderAI();
+    var card=$("#ai-credit-card");if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+    toast("AI ট্রাই প্যাক বেছে নেওয়া হয়েছে — ৳৫০০-এ ৫০০ ক্রেডিট। bKash-এ পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন।");
+  });
+  var wrap=$("#ai-locked-wrap");
+  if(wrap)wrap.classList.toggle("locked-wrap",locked);
+  if(locked){badge.textContent="AI লক করা · ট্রায়ালে নেই";badge.className="badge warn";}
+  else if(credits<=0){badge.textContent="ক্রেডিট শেষ — AI থেমে আছে";badge.className="badge danger";}
   else if(!state.ai.on){badge.textContent="AI বন্ধ আছে";badge.className="badge danger";}
   else if(credits<=100){badge.textContent="AI চালু আছে · ক্রেডিট কম";badge.className="badge warn";}
   else{badge.textContent="AI চালু আছে";badge.className="badge ok";}
@@ -2320,13 +2972,13 @@ function renderAI(){
   });
   var amt=state.ai.rechargePack,cr=RECHARGE_PACKS[amt];
   $("#recharge-amount-note").textContent=money(amt);
-  $("#ai-recharge-submit").textContent=money(amt)+" রিচার্জ নিশ্চিত করুন — "+bn(cr)+" ক্রেডিট";
+  $("#ai-recharge-submit").textContent=money(amt)+" রিচার্জ জমা দিন — "+bn(cr)+" ক্রেডিট";
   var hist=$("#ai-recharge-history");
   if(!state.ai.recharges.length){
-    hist.innerHTML='<p class="muted small">এখনো কোনো রিচার্জ হয়নি। AI চালু করতে প্রথম প্যাক ৳১,০০০ (১,০০০ ক্রেডিটসহ) নিন, অথবা উপরের যেকোনো প্যাক রিচার্জ করুন।</p>';
+    hist.innerHTML='<p class="muted small">এখনো কোনো রিচার্জ হয়নি। AI ট্রাই করতে ৳৫০০-এর ট্রাই প্যাক (৫০০ ক্রেডিট) কিনুন, অথবা প্রথম প্যাক ৳১,০০০-এ ১,১০০ ক্রেডিট নিন।</p>';
   }else{
     hist.innerHTML=state.ai.recharges.map(function(r){
-      var badge2=r.status==="যোগ হয়েছে"?'<span class="badge ok">ব্যালেন্সে যোগ হয়েছে</span>':'<span class="badge warn">যাচাই চলছে — ৫ মিনিটের মধ্যে যোগ হবে</span>';
+      var badge2=r.status==="যোগ হয়েছে"?'<span class="badge ok">ব্যালেন্সে যোগ হয়েছে</span>':'<span class="badge warn">অনুমোদনের অপেক্ষায়</span>';
       return '<div class="kbd-row"><div><b>'+esc(r.label||"ক্রেডিট রিচার্জ")+" · "+money(r.amount)+" → "+bn(r.credits)+' ক্রেডিট</b>'+
         '<div class="small muted">'+new Date(r.at).toLocaleDateString("bn-BD")+(r.trx?" · ট্রান্সাকশন: "+esc(r.trx):"")+(r.from?" · "+esc(r.from):"")+"</div></div>"+badge2+"</div>";
     }).join("");
@@ -2339,6 +2991,8 @@ $$("#recharge-packs .credit-pack").forEach(function(b){
   });
 });
 bindSwitch("#ai-master",function(on){
+  if(!aiUnlocked()){setSwitch($("#ai-master"),false);state.ai.on=false;
+    toast("AI এজেন্ট ফ্রি ট্রায়ালে নেই। ট্রাই করতে ৳৫০০ ক্রেডিট প্যাক কিনুন।");renderAI();return}
   state.ai.on=on;renderAI();
   toast(on?(state.ai.credits>0?"AI এজেন্ট চালু হয়েছে। এখন থেকে কাস্টমারকে AI উত্তর দেবে।":"AI চালু করা হয়েছে, কিন্তু ক্রেডিট শেষ — রিচার্জ করলেই উত্তর দেওয়া শুরু হবে।"):"AI এজেন্ট বন্ধ করা হয়েছে। মেসেজের উত্তর এখন আপনাকেই দিতে হবে।");
 });
@@ -2347,6 +3001,10 @@ $$(".ai-chan").forEach(function(el){
     var on=!el.classList.contains("on");
     el.classList.toggle("on",on);el.setAttribute("aria-checked",on?"true":"false");
     var ch=el.getAttribute("data-ai-chan");
+    if(ch==="whatsapp"&&!whatsappUnlocked()){
+      el.classList.remove("on");el.setAttribute("aria-checked","false");
+      toast("WhatsApp ফ্রি ট্রায়ালে নেই — পেইড প্যাকেজ নিলে চালু হবে।");return;
+    }
     state.ai.channels[ch]=on;
     var names={facebook:"Facebook",instagram:"Instagram",whatsapp:"WhatsApp"};
     toast(names[ch]+"-এ AI "+(on?"চালু হয়েছে।":"বন্ধ করা হয়েছে। এই চ্যানেলের উত্তর নিজে দিতে হবে।"));
@@ -2370,11 +3028,13 @@ $("#ai-schedule-save").addEventListener("click",function(){
 $("#ai-knowledge-form").addEventListener("submit",function(e){
   e.preventDefault();
   var k={
-    products:$("#ai-products").value.trim(),sizes:$("#ai-sizes").value.trim(),
+    products:(state.ai.knowledge&&state.ai.knowledge.products)||"",
+    sizes:(state.ai.knowledge&&state.ai.knowledge.sizes)||"",
     delivery:$("#ai-delivery").value.trim(),returns:$("#ai-returns").value.trim(),
     faq:$("#ai-faq").value.trim(),greeting:$("#ai-greeting").value.trim()
   };
-  if(!k.products) return toast("প্রোডাক্ট ও দাম লিখুন — এটা ছাড়া AI দাম বলতে পারবে না।");
+  if(!(state.productSource&&state.productSource.type))
+    return toast("আগে “প্রোডাক্টের উৎস” পেজে ওয়েবসাইট বা Google Sheet-এর লিংক বসান — AI সেখান থেকে প্রোডাক্ট ও দাম দেখবে।");
   if(!k.delivery) return toast("ডেলিভারি চার্জ ও এলাকা লিখুন।");
   state.ai.knowledge=k;state.ob.ai=true;
   renderOnboarding();
@@ -2388,27 +3048,19 @@ $("#ai-recharge-form").addEventListener("submit",function(e){
   if(state.ai.recharges.some(function(r){return r.trx&&r.trx.toLowerCase()===trx.toLowerCase()}))
     return toast("এই ট্রান্সাকশন আইডি আগেই জমা দেওয়া হয়েছে। নতুন পেমেন্টের আইডি দিন।");
   var amount=state.ai.rechargePack,credits=RECHARGE_PACKS[amount];
-  var entry={amount:amount,credits:credits,trx:trx,from:from,at:Date.now(),status:"যাচাই চলছে",label:"ক্রেডিট রিচার্জ"};
-  state.ai.recharges.unshift(entry);
-  state.payments.unshift({amount:amount,trx:trx,from:from,at:Date.now(),status:"যাচাই চলছে",label:"AI ক্রেডিট রিচার্জ"});
+  var label=amount===500?"AI ট্রাই প্যাক (ক্রেডিট)":"ক্রেডিট রিচার্জ";
+  state.ai.recharges.unshift({amount:amount,credits:credits,trx:trx,from:from,at:Date.now(),status:"অনুমোদনের অপেক্ষায়",label:label});
+  state.payments.unshift({amount:amount,trx:trx,from:from,at:Date.now(),status:"যাচাই চলছে",label:label});
   $("#ai-recharge-trx").value="";
-  $("#ai-recharge-note").innerHTML='<div class="help-note warn" style="margin:14px 0 0"><div><b>'+money(amount)+' রিচার্জের পেমেন্ট জমা হয়েছে — যাচাই চলছে।</b> ৫ মিনিটের মধ্যে '+bn(credits)+' ক্রেডিট ব্যালেন্সে অটোমেটিক যোগ হয়ে যাবে। দেরি হলে আমাদের টিম যাচাই করে নিজে যোগ করে দেবে।</div></div>';
-  renderAI();renderBilling();
-  toast("রিচার্জের পেমেন্ট জমা হয়েছে। ৫ মিনিটের মধ্যে ব্যালেন্স যোগ হবে।");
-  setTimeout(function(){
-    entry.status="যোগ হয়েছে";
-    state.payments.forEach(function(p){if(p.trx===trx)p.status="নিশ্চিত হয়েছে"});
-    state.ai.credits+=credits;
-    state.ai.creditCap=Math.max(state.ai.creditCap||0,state.ai.credits);
-    $("#ai-recharge-note").innerHTML='<div class="help-note ok" style="margin:14px 0 0"><div><b>রিচার্জ সফল — '+bn(credits)+' ক্রেডিট যোগ হয়েছে।</b> এখন আপনার ব্যালেন্স '+bn(state.ai.credits)+' ক্রেডিট। AI এজেন্ট আবার কাস্টমারকে উত্তর দিচ্ছে।</div></div>';
-    renderAll();
-    toast(bn(credits)+" ক্রেডিট যোগ হয়েছে। ব্যালেন্স এখন "+bn(state.ai.credits)+" ক্রেডিট।");
-  },4000);
+  $("#ai-recharge-note").innerHTML='<div class="help-note warn" style="margin:14px 0 0"><div><b>'+money(amount)+' পেমেন্ট জমা হয়েছে — অনুমোদনের অপেক্ষায়।</b> আমাদের কাছে নোটিফিকেশন গেছে। পেমেন্ট যাচাই করে অনুমোদন দিলেই '+bn(credits)+' ক্রেডিট যোগ হবে এবং AI এজেন্ট চালু হবে।</div></div>';
+  notifyAdmin("recharge",{kind:"credit",amount:amount,credits:credits,trx:trx,from:from,phone:state.phone,label:label});
+  renderAI();renderBilling();schedulePersist();
+  toast("পেমেন্ট জমা হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — অনুমোদন হলেই ক্রেডিট যোগ হবে।");
 });
 function aiKnowledgeLive(){
   return {
-    products:$("#ai-products").value.trim()||state.ai.knowledge.products,
-    sizes:$("#ai-sizes").value.trim()||state.ai.knowledge.sizes,
+    products:state.ai.knowledge.products,
+    sizes:state.ai.knowledge.sizes,
     delivery:$("#ai-delivery").value.trim()||state.ai.knowledge.delivery,
     returns:$("#ai-returns").value.trim()||state.ai.knowledge.returns,
     faq:$("#ai-faq").value.trim()||state.ai.knowledge.faq,
@@ -2417,7 +3069,8 @@ function aiKnowledgeLive(){
 }
 function aiReply(q){
   var k=aiKnowledgeLive();
-  if(state.ai.credits<=0) return "AI ক্রেডিট শেষ হয়ে গেছে, তাই অটো-উত্তর থেমে আছে। উপরের রিচার্জ অংশ থেকে ক্রেডিট কিনলেই (৫ মিনিটের মধ্যে ব্যালেন্স যোগ হয়) আমি আবার উত্তর দিতে পারব। ততক্ষণ ইনবক্স থেকে নিজে উত্তর দেওয়া যাবে।";
+  if(!aiUnlocked()) return "AI এজেন্ট ফ্রি ট্রায়ালে নেই। ট্রাই করতে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন — পেমেন্ট অনুমোদন হলেই আমি চালু হব। ততক্ষণ Facebook/Instagram-এর উত্তর নিজে দিয়ে হাতে অর্ডার যোগ করুন।";
+  if(state.ai.credits<=0) return "AI ক্রেডিট শেষ হয়ে গেছে, তাই অটো-উত্তর থেমে আছে। রিচার্জের পেমেন্ট অনুমোদন হলেই ব্যালেন্স যোগ হয়ে আমি আবার উত্তর দিতে পারব। ততক্ষণ ইনবক্স থেকে নিজে উত্তর দেওয়া যাবে।";
   if(!state.ai.on) return "AI এজেন্ট এখন বন্ধ আছে। উপরের বাটন থেকে চালু করলে আমি উত্তর দিতে পারব।";
   var handover="এই প্রশ্নের উত্তর আমার কাছে নেই, তাই আমি নিজে থেকে কিছু বলব না। কথোপকথনটি দোকানের মালিকের হাতে তুলে দিচ্ছি — তিনি শীঘ্রই উত্তর দেবেন।";
   if(/ছাড়|ডিসকাউন্ট|কম রাখ|কম হবে/.test(q))
@@ -2439,7 +3092,12 @@ function aiReply(q){
     return k.returns?("রিটার্নের নিয়ম: "+k.returns):handover;
   if(/দাম|কত টাকা|প্রাইস|মূল্য/.test(q)){
     if(!state.ai.smart.lookup) return handover;
-    if(!k.products) return handover;
+    if(!k.products){
+      var ps=state.productSource||{};
+      if(ps.type==="website") return "প্রোডাক্ট ও দাম আমি আপনার ওয়েবসাইট ("+ps.websiteUrl+") থেকে দেখে জানাব। কোন প্রোডাক্টটির দাম জানতে চান বলুন।";
+      if(ps.type==="sheet") return "প্রোডাক্ট, দাম ও স্টক আমি আপনার Google Sheet থেকে দেখে জানাব। কোন প্রোডাক্টটির দাম জানতে চান বলুন।";
+      return "প্রোডাক্টের উৎস ঠিক করা হয়নি। “প্রোডাক্টের উৎস” পেজে ওয়েবসাইট বা Google Sheet-এর লিংক বসালে আমি সেখান থেকে দাম দেখে বলতে পারব।";
+    }
     var lines=k.products.split(/\n+/).filter(function(x){return x.trim()});
     var words=q.replace(/দাম|কত|টাকা|প্রাইস|মূল্য|আপু|ভাই|\?/g," ").split(/\s+/).filter(function(w){return w.length>2});
     var hit=lines.filter(function(l){return words.some(function(w){return l.indexOf(w)>=0})});
@@ -2498,6 +3156,7 @@ $$("#smart-fields .field-chip:not([disabled])").forEach(function(el){
   });
 });
 $("#smart-save").addEventListener("click",function(){
+  syncDomSettings();schedulePersist();
   renderSmartPreview();
   toast("স্মার্ট সিস্টেমের সেটিংস সংরক্ষণ হয়েছে। স্বাগত মেসেজ, বাটন, অর্ডার ফর্ম ও নিশ্চিতকরণ মেসেজ এখন থেকে এভাবেই যাবে।");
 });
@@ -2544,50 +3203,58 @@ $("#team-invite").addEventListener("click",function(){
 
 /* ---------- billing ---------- */
 function renderBilling(){
-  $("#bill-plan").textContent=state.plan;
-  $("#bill-fee").textContent=money(PLANS[state.plan]);
+  $("#bill-plan").textContent=isTrial()?planLabel():state.plan;
+  $("#bill-fee").textContent=isTrial()?"৳০ (ট্রায়ালে)":money(PLANS[state.plan]);
   var st=$("#bill-status");
-  st.textContent=state.trial?"ফ্রি ট্রায়াল চলছে":"সক্রিয়";
-  st.className="badge "+(state.trial?"warn":"ok");
-  $("#bill-ai").textContent=bn(state.ai.credits)+" ক্রেডিট"+(state.ai.credits<=0?" (শেষ)":state.ai.credits<=100?" (কম)":"");
+  st.textContent=isTrial()?(trialDaysLeft()>0?"ফ্রি ট্রায়াল চলছে · বাকি "+bn(trialDaysLeft())+" দিন":"ট্রায়াল শেষ — প্যাকেজ নিন"):"সক্রিয়";
+  st.className="badge "+(isTrial()?"warn":"ok");
+  $("#bill-ai").textContent=aiUnlocked()?bn(state.ai.credits)+" ক্রেডিট"+(state.ai.credits<=0?" (শেষ)":state.ai.credits<=100?" (কম)":""):"AI লক করা · ৳৫০০ ক্রেডিটে ট্রাই করুন";
   $("#bill-ai-used").textContent=bn(state.ai.used)+"টি";
   $("#bill-calls").textContent=money(confirmedCount()*callRate());
-  $("#bill-total").textContent=money(PLANS[state.plan]+confirmedCount()*callRate());
-  $$("#bill-plans .plan-opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-plan")===state.plan)});
+  $("#bill-total").textContent=money((isTrial()?0:PLANS[state.plan])+confirmedCount()*callRate());
+  $$("#bill-plans .plan-opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-plan")===state.interestedPlan)});
   if(!state.payments.length){
-    $("#payments-body").innerHTML='<p class="muted">এখনো কোনো পেমেন্ট জমা দেওয়া হয়নি। ট্রায়াল শেষে bKash-এ পেমেন্ট করে ট্রান্সাকশন আইডি জমা দিলে হিসাব এখানে থাকবে।</p>';
+    $("#payments-body").innerHTML='<p class="muted">এখনো কোনো পেমেন্ট জমা দেওয়া হয়নি। প্যাকেজ বা AI ক্রেডিটের পেমেন্ট জমা দিলে হিসাব এখানে থাকবে, অনুমোদন হলেই চালু হবে।</p>';
     return;
   }
   $("#payments-body").innerHTML=state.payments.map(function(p){
     return '<div class="kbd-row"><div><b>'+money(p.amount)+(p.label?' <span class="muted small">'+esc(p.label)+'</span>':"")+'</b><div class="small muted">ট্রান্সাকশন: '+esc(p.trx)+" · "+new Date(p.at).toLocaleDateString("bn-BD")+"</div></div>"+
-      (p.status==="যাচাই চলছে"?'<span class="badge warn">যাচাই চলছে</span>':'<span class="badge ok">নিশ্চিত হয়েছে</span>')+"</div>";
+      (p.status==="যাচাই চলছে"?'<span class="badge warn">অনুমোদনের অপেক্ষায়</span>':'<span class="badge ok">নিশ্চিত হয়েছে</span>')+"</div>";
   }).join("");
 }
 $$("#bill-plans .plan-opt").forEach(function(b){b.addEventListener("click",function(){
-  $$("#bill-plans .plan-opt").forEach(function(x){x.classList.toggle("sel",x===b)});
+  selectPlan(b.getAttribute("data-plan"));
+  $("#pay-plan").value=state.interestedPlan;
+  $("#pay-amount").value=PLANS[state.interestedPlan];
 })});
 $("#bill-change").addEventListener("click",function(){
   var sel=$("#bill-plans .plan-opt.sel");
   if(!sel)return toast("আগে একটি প্যাকেজ বেছে নিন।");
   var plan=sel.getAttribute("data-plan");
   if(plan===state.plan)return toast("আপনি এখন এই প্যাকেজেই আছেন।");
-  state.plan=plan;selectPlan(plan);
-  enterAppKeep("billing");
-  toast(plan+" CRM প্যাকেজ চালু হয়েছে। মাসিক ফি "+money(PLANS[plan])+"। AI ক্রেডিট আগের মতোই থাকবে।");
+  selectPlan(plan);
+  $("#pay-plan").value=plan;$("#pay-amount").value=PLANS[plan];
+  var f=$("#pay-form");if(f)f.scrollIntoView({behavior:"smooth",block:"center"});
+  toast(plan+" প্যাকেজ বেছে নেওয়া হয়েছে। bKash-এ "+money(PLANS[plan])+" পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন — অনুমোদন হলেই প্যাকেজ ও WhatsApp চালু হবে।");
 });
 function enterAppKeep(screen){
-  $("#side-plan").textContent=state.plan+" প্যাকেজ"+(state.trial?" · ট্রায়াল চলছে":"");
-  $("#mob-plan").textContent=state.trial?"ট্রায়াল চলছে":state.plan+" প্যাকেজ";
+  $("#side-plan").textContent=planLabel();
+  $("#mob-plan").textContent=planLabel();
   showScreen(screen);
 }
 $("#pay-form").addEventListener("submit",function(e){
   e.preventDefault();
   var amount=parseFloat($("#pay-amount").value),trx=$("#pay-trx").value.trim();
+  var plan=$("#pay-plan").value;
   if(!(amount>0))return toast("পাঠানো টাকার পরিমাণ দিন।");
   if(trx.length<6)return toast("সঠিক ট্রান্সাকশন আইডি দিন। bKash-এর মেসেজে এটি পাওয়া যাবে।");
-  state.payments.unshift({amount:amount,trx:trx,from:$("#pay-from").value.trim(),at:Date.now(),status:"যাচাই চলছে"});
-  this.reset();renderBilling();
-  toast("পেমেন্ট জমা হয়েছে। যাচাই শেষ হলেই প্যাকেজের মেয়াদ বাড়িয়ে দেওয়া হবে।");
+  if(state.payments.some(function(p){return p.trx&&p.trx.toLowerCase()===trx.toLowerCase()}))
+    return toast("এই ট্রান্সাকশন আইডি আগেই জমা দেওয়া হয়েছে।");
+  state.interestedPlan=plan;
+  state.payments.unshift({amount:amount,trx:trx,from:$("#pay-from").value.trim(),at:Date.now(),status:"যাচাই চলছে",label:plan+" প্যাকেজ"});
+  notifyAdmin("recharge",{kind:"pack",plan:plan,amount:amount,trx:trx,from:$("#pay-from").value.trim(),phone:state.phone,label:plan+" প্যাকেজ"});
+  this.reset();$("#pay-plan").value=plan;renderBilling();schedulePersist();
+  toast("পেমেন্ট জমা হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে — অনুমোদন হলেই "+plan+" প্যাকেজ ও WhatsApp চালু হবে।");
 });
 
 /* ---------- settings ---------- */
@@ -2596,12 +3263,12 @@ $("#shop-form").addEventListener("submit",function(e){
   var shop=$("#set-shop").value.trim();
   if(!shop)return toast("দোকানের নাম দিন।");
   state.shop=shop;state.owner=$("#set-owner").value.trim();
-  state.phone=$("#set-phone").value.trim();state.email=$("#set-email").value.trim();
+  state.phone=$("#set-phone").value.trim();state.email=$("#set-email").value.trim();state.address=$("#set-address").value.trim();schedulePersist();
   $("#side-shop").textContent=shop;$("#mob-shop").textContent=shop;$("#ob-shop").textContent=shop;
   toast("দোকানের তথ্য সংরক্ষণ হয়েছে।");
 });
 $("#export-btn").addEventListener("click",function(){
-  var data={দোকান:state.shop,প্যাকেজ:state.plan,অর্ডার:state.orders,কাস্টমার:state.customers,প্রোডাক্ট:state.products,পেমেন্ট:state.payments,AI_ক্রেডিট_ব্যালেন্স:state.ai.credits,AI_রিচার্জ:state.ai.recharges};
+  var data={দোকান:state.shop,প্যাকেজ:state.plan,ট্রায়াল_শেষ:state.trialEndsAt?new Date(state.trialEndsAt).toISOString():"",অর্ডার:state.orders,কাস্টমার:state.customers,প্রোডাক্টের_উৎস:state.productSource,পেমেন্ট:state.payments,AI_ক্রেডিট_ব্যালেন্স:state.ai.credits,AI_রিচার্জ:state.ai.recharges};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="bikridesk-data.json";
@@ -2612,40 +3279,50 @@ $("#export-btn").addEventListener("click",function(){
 $("#delete-account-btn").addEventListener("click",function(){
   openModal("অ্যাকাউন্ট ও সব তথ্য মুছবেন?","এটা স্থায়ী — মেসেজ, অর্ডার, কাস্টমারসহ সব তথ্য মুছে যাবে এবং ফেরত আনা যাবে না। নিশ্চিত করতে দোকানের নাম হুবহু লিখুন: "+state.shop,
   '<form id="delete-form"><div class="field"><label for="del-name">দোকানের নাম লিখুন *</label><input class="input" id="del-name" placeholder="'+esc(state.shop)+'"></div>'+
-  '<div class="modal-actions"><button type="button" class="btn ghost" data-close>না, থাকুক</button><button type="submit" class="btn danger">স্থায়ীভাবে মুছুন</button></div></form>');
+  '<div class="modal-actions"><button type="button" class="btn ghost" data-close>না, থাকুক</button><button type="submit" class="btn danger" id="delete-submit">স্থায়ীভাবে মুছুন</button></div></form>');
   $("#delete-form").addEventListener("submit",function(e){
     e.preventDefault();
     if($("#del-name").value.trim()!==state.shop)return toast("দোকানের নাম হুবহু লিখুন।");
-    state.orders=[];state.products=[];state.customers=[];state.team=[];state.payments=[];
-    Object.keys(state.channels).forEach(function(k){state.channels[k]={connected:false,setupRequested:false,notify:false}});
-    Object.keys(state.couriers).forEach(function(k){state.couriers[k]={connected:false}});
-    state.ob={account:true,page:false,channels:false,ai:false,courier:false,call:false};
-    state.ai.used=0;state.ai.credits=0;state.ai.creditCap=1;state.ai.recharges=[];state.ai.knowledge={products:"",sizes:"",delivery:"",returns:"",faq:"",greeting:""};
-    closeModal();go("landing");
-    toast("অ্যাকাউন্ট ও সব তথ্য মুছে ফেলা হয়েছে।");
+    var btn=$("#delete-submit");setBusy(btn,true,"মুছে ফেলা হচ্ছে…");
+    clearTimeout(persistTimer);
+    var user=currentUser;
+    var finish=function(){
+      currentUser=null;loadedUid=null;hydrated=false;resetState();syncUIFromState();
+      closeModal();go("landing");
+      toast("অ্যাকাউন্ট ও সব তথ্য মুছে ফেলা হয়েছে।");
+    };
+    if(!user||!fbDb){finish();return}
+    loadedUid=null;hydrated=false;
+    fbDb.collection("clients").doc(user.uid).delete().then(function(){
+      return user.delete();
+    }).then(finish).catch(function(err){
+      if(fbAuth)fbAuth.signOut().catch(function(){});
+      finish();
+      toast(authErrorMessage(err)+" তথ্য মুছে ফেলা হয়েছে; লগইন অ্যাকাউন্টটি বন্ধ করতে আবার লগইন করে চেষ্টা করুন।");
+    });
   });
 });
 
 /* ---------- help ---------- */
 var HELP=[
- ["AI এজেন্ট কীভাবে চালু করব?","ড্যাশবোর্ডের “AI এজেন্ট” পেজে আপনার ব্যবসার তথ্য বসান: প্রোডাক্ট ও দাম, সাইজ-রঙ, ডেলিভারি চার্জ ও এলাকা, রিটার্নের নিয়ম আর সাধারণ প্রশ্নের উত্তর। সংরক্ষণ করলেই আমাদের টিম সেই তথ্য দিয়ে আপনার দোকানের AI তৈরি করে, নিজেরা প্রশ্ন করে যাচাই করে চালু করে দেবে। AI-এর প্রথম প্যাক একবারের জন্য ৳১,০০০ — AI তৈরি করে দেওয়াসহ ১,০০০ ক্রেডিট থাকবে। CRM মাসে Starter ৳৫০০, Growth ৳৯৯৯, Pro ৳১,৯৯৯; Starter দিয়ে প্রথম প্যাকেজ মোট ৳১,৫০০।"],
- ["স্মার্ট সিস্টেম কী? লম্বা চ্যাটে খরচ বাড়বে না কেন?","BikriDesk-এ সব কথায় AI লাগে না। কাস্টমার “হাই” বললে সিস্টেম তৈরি স্বাগত মেসেজ ও বাটন (দাম জানতে চাই, অর্ডার করতে চাই, ডেলিভারি তথ্য) পাঠায়। প্রোডাক্টের স্ক্রিনশট দিলে আপনার স্টক তালিকা দেখে দাম ও সাইজ জানানো হয়। “অর্ডার করব” বললেই AI চ্যাট থেমে সিস্টেম অর্ডার ফর্ম পাঠায়; ফর্ম পূরণ হলে অর্ডার অর্ডার পেজে সংরক্ষিত হয় আর নাম ও মোট টাকাসহ নির্দিষ্ট নিশ্চিতকরণ মেসেজ যায়। এই সবই সিস্টেম মেসেজ — AI টোকেনের খরচ নেই। AI ক্রেডিট লাগে শুধু আসল প্রশ্নের উত্তরে, তাই লম্বা চ্যাটেও খরচ বাড়ে না। স্বাগত মেসেজ, বাটন, ফর্মের তথ্য ও নিশ্চিতকরণ মেসেজ “AI এজেন্ট” পেজের স্মার্ট রিপ্লাই সিস্টেম অংশ থেকে বদলানো যায়, প্রতিটি ধাপ আলাদাভাবে চালু-বন্ধও করা যায়।"],
+ ["ফ্রি ট্রায়ালে কী থাকবে? AI কীভাবে চালু করব?","৭ দিনের ফ্রি ট্রায়ালে শুধু Facebook ও Instagram ইনবক্স আর হাতে অর্ডার নেওয়া যাবে — AI এজেন্ট ও WhatsApp ট্রায়ালে থাকবে না, আর ট্রায়াল শুরু করলে কোনো পেইড প্যাকেজ চালু হবে না। AI ট্রাই করতে “AI এজেন্ট” পেজ থেকে ৳৫০০-এর ক্রেডিট প্যাক (৫০০ ক্রেডিট) কিনুন; পেমেন্ট অনুমোদন হলেই AI চালু হবে। প্রোডাক্ট ও দাম AI দেখবে আপনার ওয়েবসাইট বা Google Sheet থেকে — “প্রোডাক্টের উৎস” পেজে লিংক বসান। ডেলিভারি, রিটার্নের তথ্য AI পেজে দিন। AI-এর প্রথম প্যাক ৳১,০০০-এ তৈরি করে দেওয়াসহ ১,০০০ ক্রেডিট। CRM মাসে Starter ৳৫০০, Growth ৳৯৯৯, Pro ৳১,৯৯৯।"],
+ ["স্মার্ট সিস্টেম কী? লম্বা চ্যাটে খরচ বাড়বে না কেন?","BikriDesk-এ সব কথায় AI লাগে না। কাস্টমার “হাই” বললে সিস্টেম তৈরি স্বাগত মেসেজ ও বাটন (দাম জানতে চাই, অর্ডার করতে চাই, ডেলিভারি তথ্য) পাঠায়। প্রোডাক্টের স্ক্রিনশট দিলে আপনার ওয়েবসাইট/Google Sheet দেখে দাম ও সাইজ জানানো হয়। “অর্ডার করব” বললেই AI চ্যাট থেমে সিস্টেম অর্ডার ফর্ম পাঠায়; ফর্ম পূরণ হলে অর্ডার অর্ডার পেজে সংরক্ষিত হয় আর নাম ও মোট টাকাসহ নির্দিষ্ট নিশ্চিতকরণ মেসেজ যায়। এই সবই সিস্টেম মেসেজ — AI টোকেনের খরচ নেই। AI ক্রেডিট লাগে শুধু আসল প্রশ্নের উত্তরে, তাই লম্বা চ্যাটেও খরচ বাড়ে না। স্বাগত মেসেজ, বাটন, ফর্মের তথ্য ও নিশ্চিতকরণ মেসেজ “AI এজেন্ট” পেজের স্মার্ট রিপ্লাই সিস্টেম অংশ থেকে বদলানো যায়, প্রতিটি ধাপ আলাদাভাবে চালু-বন্ধও করা যায়।"],
  ["অর্ডার ফর্ম কীভাবে কাজ করে?","কাস্টমার অর্ডার করতে চাইলেই সিস্টেম একটি গোছানো ফর্ম পাঠায় — নাম, মোবাইল নম্বর, পুরো ঠিকানা, প্রোডাক্ট, সাইজ ও পরিমাণ। কাস্টমার পূরণ করলেই অর্ডার সরাসরি আপনার অর্ডার পেজে সংরক্ষিত হয় এবং সিস্টেম কাস্টমারের নাম, প্রোডাক্ট ও ডেলিভারি চার্জসহ মোট টাকা জানিয়ে ধন্যবাদ মেসেজ পাঠায়। তারপর কনফার্মেশন কল যায়। ফর্মে কোন তথ্য চাওয়া হবে তা “AI এজেন্ট” পেজ থেকে ঠিক করা যায়।"],
  ["AI চালু-বন্ধ ও সময় ঠিক করব কীভাবে?","“AI এজেন্ট” পেজের উপরের বাটনে পুরো AI চালু-বন্ধ করা যায়। Facebook, Instagram, WhatsApp — প্রতিটি চ্যানেলের জন্য আলাদা বাটনও আছে। সময় ঠিক করতে “AI কখন চলবে?” থেকে বেছে নিন: সবসময়, শুধু রাতে (দিনে আপনি নিজে উত্তর দেবেন), বা নির্দিষ্ট সময়। কোনো একটি নির্দিষ্ট কাস্টমারের চ্যাটে AI বন্ধ করতে ইনবক্সে সেই কথোপকথন খুলে “এই চ্যাটে AI বন্ধ করুন” চাপুন।"],
  ["AI উত্তর না জানলে কী হবে? ভুল দাম বলবে?","AI নিজে থেকে দাম বা তথ্য বানায় না — শুধু আপনার দেওয়া তথ্য থেকেই উত্তর দেয়। উত্তর জানা না থাকলে, কাস্টমার রাগ করলে বা ছাড় চাইলে AI থেমে কথোপকথন আপনার হাতে তুলে দেবে এবং আপনাকে জানিয়ে দেবে। কোন ক্ষেত্রে হাতে তুলে দেবে তা “AI এজেন্ট” পেজের নিচের অংশ থেকে ঠিক করা যায়। দাম বদলালে ব্যবসার তথ্য আপডেট করলেই AI নতুন দাম বলবে।"],
  ["AI ক্রেডিট কী? কেন সীমা আছে?","AI মডেল আর WhatsApp দুটোই ব্যবহার অনুযায়ী খরচ নেয়, তাই AI উত্তরের নির্দিষ্ট সীমা থাকতেই হয় — সেটাই ক্রেডিট। ১ ক্রেডিটে AI একজন কাস্টমারের কথোপকথন সামলায়। প্রথম প্যাক ৳১,০০০-এ ১,০০০ ক্রেডিট, মানে প্রায় ১,০০০ জন কাস্টমারের উত্তর ও অর্ডার। WhatsApp রিপ্লাই খরচ ক্রেডিটের ভেতরেই — Meta-কে আলাদা কিছু দিতে হবে না। অব্যবহৃত ক্রেডিটের মেয়াদ শেষ হয় না, CRM সক্রিয় থাকলেই থেকে যাবে। স্বাগত মেসেজ, বাটন, অর্ডার ফর্ম ও নিশ্চিতকরণ সিস্টেম পাঠায় বলে সেগুলোতে ক্রেডিট কাটে না — ক্রেডিট লাগে শুধু আসল প্রশ্নের AI উত্তরে। ব্যালেন্স ও ব্যবহার “AI এজেন্ট” পেজেই দেখা যায়।"],
- ["ক্রেডিট শেষ হলে কী হবে? রিচার্জ কীভাবে করব?","ক্রেডিট ১০০-তে নামলেই ড্যাশবোর্ড ও ইনবক্সে সতর্ক করা হবে। একদম শেষ হলে AI-এর অটো-উত্তর থেমে যাবে, কিন্তু ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জ: “AI এজেন্ট” পেজে প্যাক বেছে নিন (৳৫০০-এ ৫০০, ৳১,০০০-এ ১,১০০, ৳২,০০০-এ ২,৪০০ ক্রেডিট), bKash-এ টাকা পাঠিয়ে পাঠানো নম্বর ও ট্রান্সাকশন আইডি জমা দিন। ৫ মিনিটের মধ্যে ব্যালেন্স অটোমেটিক যোগ হয়ে AI আবার চালু হবে; দেরি হলে আমাদের টিম যাচাই করে নিজে যোগ করে দেবে। রিচার্জের হিসাব ওই পেজেই থাকবে।"],
+ ["ক্রেডিট শেষ হলে কী হবে? রিচার্জ কীভাবে করব?","ক্রেডিট ১০০-তে নামলেই ড্যাশবোর্ড ও ইনবক্সে সতর্ক করা হবে। একদম শেষ হলে AI-এর অটো-উত্তর থেমে যাবে, কিন্তু ইনবক্স থেকে নিজে উত্তর দিতে পারবেন। রিচার্জ: “AI এজেন্ট” পেজে প্যাক বেছে নিন (৳৫০০-এ ৫০০, ৳১,০০০-এ ১,১০০, ৳২,০০০-এ ২,৪০০ ক্রেডিট), bKash-এ টাকা পাঠিয়ে পাঠানো নম্বর ও ট্রান্সাকশন আইডি জমা দিন। আমাদের কাছে নোটিফিকেশন যাবে; পেমেন্ট যাচাই করে অনুমোদন দিলেই ব্যালেন্স যোগ হয়ে AI চালু হবে। রিচার্জের হিসাব ওই পেজেই থাকবে।"],
  ["সেটআপ কীভাবে হবে? আমাকে কী করতে হবে?","শুধু দুটি কাজ: অ্যাকাউন্ট খুলুন, আর আপনার Facebook Page-এ আমাদের অ্যাডমিন অ্যাক্সেস দিন। বাকি সব — Facebook, Instagram, WhatsApp ও কুরিয়ারের সংযোগ — আমাদের টিম সাজিয়ে দেবে। সাধারণত এক কর্মদিবসের মধ্যে সব চালু হয়ে যায়। ড্যাশবোর্ডের “সেটআপের ধাপ” পেজে অগ্রগতি দেখতে পারবেন।"],
  ["পেজের অ্যাক্সেস কীভাবে দেব? পাসওয়ার্ড লাগবে?","পাসওয়ার্ড কখনোই লাগবে না, কাউকে দেবেনও না। Facebook Page-এ যান → সেটিংস → পেজ অ্যাক্সেস → “নতুন যোগ করুন” → আমাদের টিমের দেওয়া আইডি বা ইমেইল বসিয়ে অ্যাডমিন অ্যাক্সেস দিন। অ্যাক্সেস যেকোনো সময় একই জায়গা থেকে সরিয়ে নিতে পারবেন।"],
- ["WhatsApp নম্বর বদলাতে হবে? ফোনে মেসেজ দেখা যাবে?","নম্বর বদলাতে হবে না। আপনার বর্তমান WhatsApp Business নম্বরটাই BikriDesk-এর সাথে সংযুক্ত হবে। ফোনের অ্যাপেও মেসেজ দেখতে ও উত্তর দিতে পারবেন, আবার ড্যাশবোর্ডের ইনবক্সেও সব আসবে। সংযোগের সময় ফোনে অনুমতির মেসেজ এলে “Connect” চাপলেই হবে।"],
- ["একটা অর্ডার কীভাবে এগিয়ে যায়?","কাস্টমার মেসেজ দিলে তা ইনবক্সে আসে। চ্যাট থেকে অর্ডার তৈরি হলে অবস্থা হয় “কল বাকি” — আমাদের সার্ভিস কাস্টমারকে কল করে অর্ডার ও ঠিকানা নিশ্চিত করে। নিশ্চিত হলেই পার্সেল আপনার কুরিয়ার অ্যাকাউন্টে অটোমেটিক বুক হয়। ডেলিভারি বা ফেরতের অবস্থা অর্ডার পেজে আপডেট হয় এবং কাস্টমারের ইতিহাসে জমা হয়।"],
+ ["WhatsApp কি ট্রায়ালে পাওয়া যাবে? নম্বর বদলাতে হবে?","WhatsApp ফ্রি ট্রায়ালে থাকবে না — পেইড CRM প্যাকেজে চালু হবে। নম্বর বদলাতে হবে না: আপনার বর্তমান WhatsApp Business নম্বরটাই সংযুক্ত হবে, ফোনের অ্যাপেও মেসেজ দেখা যাবে, ড্যাশবোর্ডের ইনবক্সেও সব আসবে।"],
+ ["একটা অর্ডার কীভাবে এগিয়ে যায়?","ট্রায়ালে Facebook/Instagram-এর মেসেজ দেখে নিজে অর্ডার অপশনে প্রোডাক্ট, কাস্টমার, ঠিকানা ও টাকা বসিয়ে অর্ডার যোগ করুন। COD অর্ডার যোগ হলেই আমাদের কাছে নোটিফিকেশন যাবে এবং AI অটোমেটিক কাস্টমারকে কল করে অর্ডার ও ঠিকানা নিশ্চিত করবে। নিশ্চিত হলেই পার্সেল আপনার কুরিয়ার অ্যাকাউন্টে অটোমেটিক বুক হয়।"],
  ["কনফার্মেশন কলে কী বলা হয়? চার্জ কত?","আপনার দোকানের নামে কল করে প্রোডাক্ট, মোট টাকা ও ঠিকানা নিশ্চিত করা হয়। স্ক্রিপ্ট ও কলের সময় “কনফার্মেশন কল” পেজ থেকে বদলাতে পারবেন। সব প্যাকেজেই প্রতি নিশ্চিত অর্ডারে ৳১০ — কাস্টমার ফোন না ধরলে বা অর্ডার বাতিল হলে কোনো চার্জ নেই।"],
  ["কুরিয়ার বুকিং কীভাবে হয়? COD-এর টাকা কে পাবে?","আপনার নিজের Steadfast, Pathao বা RedX অ্যাকাউন্ট সংযুক্ত থাকলে নিশ্চিত অর্ডার সেই অ্যাকাউন্টেই অটোমেটিক বুক হবে। তাই COD-এর টাকা কুরিয়ার সরাসরি আপনার অ্যাকাউন্টে পাঠাবে — BikriDesk আপনার বিক্রির টাকা হাতে নেয় না।"],
  ["কুরিয়ারের API Key কোথায় পাব?","আপনার কুরিয়ার মার্চেন্ট অ্যাকাউন্টে লগইন করে সেটিংস বা ডেভেলপার/API অংশে গেলেই API Key পাওয়া যায়। “কুরিয়ার সেটিংস” পেজে প্রতিটি কুরিয়ারের ধাপে ধাপে নির্দেশনা দেওয়া আছে। খুঁজে না পেলে আমাদের টিমকে জানান — আমরা বের করে বসিয়ে দেব।"],
- ["পেমেন্ট কীভাবে করব?","bKash-এ পেমেন্ট — CRM মাসে Starter ৳৫০০, Growth ৳৯৯৯, Pro ৳১,৯৯৯ (৭ দিন ফ্রি ট্রায়াল)। AI প্রথম প্যাক একবার ৳১,০০০ (১,০০০ ক্রেডিটসহ), তারপর দরকারমতো ক্রেডিট রিচার্জ। “বিলিং ও প্যাকেজ” পেজে ধাপে ধাপে নির্দেশনা আছে: টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিলেই যাচাই করে প্যাকেজের মেয়াদ বাড়িয়ে দেওয়া হবে। প্রথম ৭ দিন ফ্রি ট্রায়াল, কোনো টাকা লাগবে না।"],
+ ["পেমেন্ট কীভাবে করব?","bKash-এ পেমেন্ট — CRM মাসে Starter ৳৫০০, Growth ৳৯৯৯, Pro ৳১,৯৯৯। প্রথম ৭ দিন ফ্রি ট্রায়াল (শুধু Facebook/Instagram, AI ও WhatsApp নেই), ট্রায়ালে কোনো টাকা লাগবে না এবং কোনো প্যাকেজ চালু হবে না। AI ট্রাই প্যাক ৳৫০০, প্রথম প্যাক ৳১,০০০। “বিলিং ও প্যাকেজ” পেজে টাকা পাঠিয়ে ট্রান্সাকশন আইডি জমা দিন — আমাদের কাছে নোটিফিকেশন যাবে, অনুমোদন হলেই প্যাকেজ/ক্রেডিট চালু হবে।"],
  ["মেসেজ আসছে না কেন?","প্রথমে “চ্যানেল সংযোগ” পেজে দেখুন সংযোগ “সংযুক্ত ও চালু” আছে কিনা। চালু থাকার পরও মেসেজ না এলে সাধারণত পেজের অ্যাক্সেস মেয়াদোত্তীর্ণ হয়ে থাকে — পেজ সেটিংস থেকে অ্যাক্সেস আবার দিলেই ঠিক হয়। তবু না হলে নিচের ফর্মে আমাদের জানান।"],
  ["কাস্টমার বারবার পার্সেল ফেরত দিলে কী করব?","“কাস্টমার” পেজে প্রতিটি কাস্টমারের ফেরতের ইতিহাস দেখা যায়। যারা বারবার ফেরত দেয় তাদের ক্ষেত্রে ডেলিভারি চার্জ আগাম bKash-এ নিলে ক্ষতি কমে। কনফার্মেশন কলে ঠিকানা যাচাই হওয়ায় ভুয়া অর্ডারও অনেক কমে যায়।"],
- ["টিমের সদস্য যোগ করব কীভাবে?","“টিম” পেজ থেকে সদস্যের নাম, মোবাইল নম্বর ও ভূমিকা দিয়ে আমন্ত্রণ পাঠান। ম্যানেজার অর্ডার, ইনবক্স ও প্রোডাক্ট সামলাতে পারেন; সহকারী শুধু ইনবক্সে উত্তর ও অর্ডার তৈরি করতে পারেন। বিলিং শুধু মালিক দেখতে পান।"],
+ ["টিমের সদস্য যোগ করব কীভাবে?","“টিম” পেজ থেকে সদস্যের নাম, মোবাইল নম্বর ও ভূমিকা দিয়ে আমন্ত্রণ পাঠান। ম্যানেজার অর্ডার, ইনবক্স ও প্রোডাক্টের উৎস সামলাতে পারেন; সহকারী শুধু ইনবক্সে উত্তর ও অর্ডার তৈরি করতে পারেন। বিলিং শুধু মালিক দেখতে পান।"],
  ["আমার তথ্য মুছে ফেলতে চাইলে?","সেটিংস পেজের নিচে “বিপজ্জনক এলাকা” থেকে অ্যাকাউন্ট ও সব তথ্য স্থায়ীভাবে মুছে ফেলতে পারবেন। মোছার আগে চাইলে একই পেজ থেকে সব তথ্য ডাউনলোড করে রাখুন। বিস্তারিত জানতে তথ্য মুছে ফেলার নির্দেশনা পেজটি দেখুন।"]
 ];
 function renderHelp(){
@@ -2661,19 +3338,203 @@ $("#support-form").addEventListener("submit",function(e){
   var msg=$("#sup-msg").value.trim();
   if(!msg)return toast("আপনার প্রশ্নটি লিখুন।");
   var topic=$("#sup-topic").value;
+  notifyAdmin("setup",{kind:"support",topic:topic,message:msg,phone:state.phone});
   $("#support-sent").innerHTML='<div class="help-note ok" style="margin-top:16px"><div><b>প্রশ্ন পাঠানো হয়েছে।</b> বিষয়: '+esc(topic)+'। আমাদের টিম সাধারণত এক কর্মদিবসের মধ্যে উত্তর দেবে।</div></div>';
   this.reset();
-  toast("আপনার প্রশ্ন আমাদের টিমের কাছে পাঠানো হয়েছে।");
+  toast("আপনার প্রশ্ন পাঠানো হয়েছে। আমাদের কাছে নোটিফিকেশন গেছে।");
+});
+
+
+/* ---------- admin panel + approvals ---------- */
+var adminNotifs=[],adminClients=[],adminTab="all",adminListening=false,adminError="";
+var approvalsListeningFor=null;
+function tsToMs(t){
+  if(!t)return 0;
+  if(typeof t==="number")return t;
+  if(t.toMillis)return t.toMillis();
+  if(t.seconds)return t.seconds*1000;
+  return 0;
+}
+function listenOwnApprovals(){
+  if(!fbDb||!currentUser||approvalsListeningFor===currentUser.uid)return;
+  approvalsListeningFor=currentUser.uid;
+  fbDb.collection("adminNotifications").where("clientUid","==",currentUser.uid)
+    .onSnapshot(function(snap){
+      var changed=false;
+      snap.forEach(function(doc){
+        var n=doc.data();
+        if(n.status!=="approved"||!n.approval)return;
+        if((state.appliedApprovals||[]).indexOf(doc.id)>=0)return;
+        var a=n.approval,d=n.details||{};
+        if(a.kind==="credit"){
+          var credits=Number(a.credits||d.credits)||0;
+          state.ai.credits+=credits;
+          state.ai.creditCap=Math.max(state.ai.creditCap||0,state.ai.credits);
+          state.aiUnlocked=true;state.aiPack=true;state.ai.on=true;
+          state.ai.recharges.forEach(function(r){if(r.trx&&r.trx===d.trx)r.status="যোগ হয়েছে"});
+          state.payments.forEach(function(pay){if(pay.trx===d.trx)pay.status="নিশ্চিত হয়েছে"});
+          toast("পেমেন্ট অনুমোদন হয়েছে — "+bn(credits)+" ক্রেডিট যোগ হয়েছে, AI এজেন্ট চালু হয়েছে।");
+        }else if(a.kind==="pack"&&PLANS[a.plan]){
+          state.plan=a.plan;state.trial=false;state.interestedPlan=a.plan;
+          state.payments.forEach(function(pay){if(pay.trx===d.trx)pay.status="নিশ্চিত হয়েছে"});
+          toast("পেমেন্ট অনুমোদন হয়েছে — "+a.plan+" প্যাকেজ ও WhatsApp চালু হয়েছে।");
+        }else return;
+        state.appliedApprovals.push(doc.id);changed=true;
+        doc.ref.update({appliedClient:true}).catch(function(){});
+      });
+      if(changed){syncUIFromState();renderAll();persistState(true)}
+    },function(err){console.warn("approvals listen denied (rules?)",err&&err.code)});
+}
+function listenAdminData(){
+  if(!fbDb||!isAdminUser()||adminListening)return;
+  adminListening=true;
+  fbDb.collection("adminNotifications").onSnapshot(function(snap){
+    adminNotifs=[];
+    snap.forEach(function(doc){var d=doc.data();d._id=doc.id;adminNotifs.push(d)});
+    adminNotifs.sort(function(a,b){return tsToMs(b.createdAt)-tsToMs(a.createdAt)});
+    adminError="";renderAdmin();
+  },function(err){
+    adminError="নোটিফিকেশন পড়া যাচ্ছে না ("+(err&&err.code||"error")+"). Firestore rules-এ adminNotifications collection-এ অ্যাডমিন ইমেইলের read/update অনুমতি দিতে হবে।";
+    renderAdmin();
+  });
+  fbDb.collection("clientSummaries").onSnapshot(function(snap){
+    adminClients=[];
+    snap.forEach(function(doc){var d=doc.data();d._id=doc.id;adminClients.push(d)});
+    adminClients.sort(function(a,b){return tsToMs(b.updatedAt)-tsToMs(a.updatedAt)});
+    renderAdmin();
+  },function(err){
+    if(!adminError)adminError="ক্লায়েন্ট তালিকা পড়া যাচ্ছে না ("+(err&&err.code||"error")+"). Firestore rules-এ clientSummaries collection-এ অ্যাডমিন ইমেইলের read অনুমতি দিতে হবে।";
+    renderAdmin();
+  });
+}
+function adminBadgeCount(){
+  return adminNotifs.filter(function(n){return n.status==="new"}).length;
+}
+function notifTypeLabel(t){
+  return t==="setup"?"সেটআপ অনুরোধ":t==="cod_order"?"COD অর্ডার":"পেমেন্ট/রিচার্জ";
+}
+function notifDetailsHTML(n){
+  var d=n.details||{},rows=[];
+  function row(k,v){if(v!==undefined&&v!==null&&v!=="")rows.push('<div class="kbd-row"><span>'+esc(k)+'</span><b>'+esc(v)+"</b></div>")}
+  if(n.type==="setup"){
+    row("ধরন",d.kind);row("চ্যানেল",d.channel);row("বিষয়",d.topic);row("মোবাইল",d.phone);
+    if(d.message)rows.push('<p class="muted" style="margin-top:8px">'+esc(d.message)+"</p>");
+  }else if(n.type==="cod_order"){
+    row("অর্ডার",d.orderId);row("কাস্টমার",d.customer);row("মোবাইল",d.phone);row("ঠিকানা",d.address);
+    row("প্রোডাক্ট",(d.product||"")+(d.size?" · সাইজ: "+d.size:"")+(d.qty?" · "+bn(d.qty)+"টি":""));
+    row("মোট (COD)",d.total?money(d.total):"");row("চ্যানেল",d.channel);
+    rows.push('<p style="margin-top:8px"><span class="badge '+(d.callQueue==="pending"?"warn":"ok")+'">'+
+      esc(d.callQueue==="pending"?"AI কনফার্মেশন কল বাকি — AI অটোমেটিক কল করবে":
+          d.callQueue==="done"?"AI কনফার্মেশন কল হয়েছে":"কনফার্মেশন কল বন্ধ")+"</span></p>");
+  }else{
+    row("ধরন",d.kind==="pack"?"প্যাকেজ পেমেন্ট":"AI ক্রেডিট রিচার্জ");
+    row("প্যাকেজ",d.plan);row("পরিমাণ",d.amount?money(d.amount):"");
+    row("ক্রেডিট",d.credits?bn(d.credits)+" ক্রেডিট":"");
+    row("ট্রান্সাকশন আইডি",d.trx);row("পাঠানো নম্বর",d.from||d.phone);
+  }
+  return rows.join("");
+}
+function renderAdmin(){
+  if(!isAdminUser())return;
+  var badge=$("#admin-badge"),count=adminBadgeCount();
+  if(badge){badge.style.display=count?"inline-flex":"none";badge.textContent=bn(count)}
+  var err=$("#admin-error");
+  if(err)err.innerHTML=adminError?'<div class="help-note warn"><div><b>Firestore অনুমতি দরকার:</b> '+esc(adminError)+"</div></div>":"";
+  $("#adm-stat-new").textContent=bn(count);
+  $("#adm-stat-clients").textContent=bn(adminClients.length);
+  $("#adm-stat-pay").textContent=bn(adminNotifs.filter(function(n){return n.type==="recharge"&&(n.status==="new"||n.status==="seen")}).length);
+  $("#adm-stat-cod").textContent=bn(adminNotifs.filter(function(n){return n.type==="cod_order"&&n.details&&n.details.callQueue==="pending"}).length);
+  var list=adminNotifs.filter(function(n){return adminTab==="all"||n.type===adminTab});
+  $("#admin-notifs").innerHTML=list.length?list.map(function(n){
+    var statusBadge2=n.status==="new"?'<span class="badge warn">নতুন</span>':
+      n.status==="approved"?'<span class="badge ok">অনুমোদন হয়েছে'+(n.appliedClient?" · ক্লায়েন্ট পেয়েছে":"")+"</span>":
+      n.status==="done"?'<span class="badge ok">শেষ হয়েছে</span>':'<span class="badge info">দেখা হয়েছে</span>';
+    var actions="";
+    if(n.type==="recharge"&&(n.status==="new"||n.status==="seen")){
+      actions+='<button class="btn sm accent" data-adm-approve="'+esc(n._id)+'">'+
+        (n.details&&n.details.kind==="pack"?"পেমেন্ট অনুমোদন করে প্যাকেজ চালু করুন":"পেমেন্ট অনুমোদন করে ক্রেডিট যোগ করুন")+"</button>";
+    }
+    if(n.type==="cod_order"&&n.details&&n.details.callQueue==="pending"){
+      actions+='<button class="btn sm" data-adm-calldone="'+esc(n._id)+'">AI কল হয়েছে বলে চিহ্নিত করুন</button>';
+    }
+    if(n.status==="new")actions+='<button class="btn sm ghost" data-adm-seen="'+esc(n._id)+'">দেখা হয়েছে</button>';
+    if(n.status!=="done"&&n.status!=="approved")actions+='<button class="btn sm ghost" data-adm-done="'+esc(n._id)+'">শেষ হয়েছে</button>';
+    return '<div class="notif-item'+(n.status==="new"?" new":"")+'">'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'+
+      '<span class="badge '+(n.type==="cod_order"?"warn":n.type==="recharge"?"info":"ok")+'">'+esc(notifTypeLabel(n.type))+"</span>"+
+      "<b>"+esc(n.shopName||"অজানা দোকান")+"</b>"+statusBadge2+
+      '<span class="muted small" style="margin-left:auto">'+(tsToMs(n.createdAt)?new Date(tsToMs(n.createdAt)).toLocaleString("bn-BD"):"")+"</span></div>"+
+      notifDetailsHTML(n)+
+      (actions?'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">'+actions+"</div>":"")+"</div>";
+  }).join(""):'<div class="empty"><h3>এখনো কোনো নোটিফিকেশন নেই</h3><p>ক্লায়েন্ট সেটআপ চাইলে, COD অর্ডার যোগ করলে বা পেমেন্ট/রিচার্জ জমা দিলে এখানে নোটিফিকেশন আসবে।</p></div>';
+  $$("[data-adm-approve]").forEach(function(b){b.addEventListener("click",function(){adminApprove(b.getAttribute("data-adm-approve"))})});
+  $$("[data-adm-seen]").forEach(function(b){b.addEventListener("click",function(){adminUpdateNotif(b.getAttribute("data-adm-seen"),{status:"seen"})})});
+  $$("[data-adm-done]").forEach(function(b){b.addEventListener("click",function(){adminUpdateNotif(b.getAttribute("data-adm-done"),{status:"done"})})});
+  $$("[data-adm-calldone]").forEach(function(b){b.addEventListener("click",function(){
+    var n=adminNotifs.filter(function(x){return x._id===b.getAttribute("data-adm-calldone")})[0];
+    if(!n)return;
+    var d=Object.assign({},n.details,{callQueue:"done"});
+    adminUpdateNotif(n._id,{details:d,status:"done"});
+  })});
+  $("#admin-clients").innerHTML=adminClients.length?
+    '<div class="table-wrap"><table><thead><tr><th>দোকান</th><th>যোগাযোগ</th><th>প্যাকেজ/ট্রায়াল</th><th>AI</th><th>অর্ডার</th></tr></thead><tbody>'+
+    adminClients.map(function(c){
+      var planTxt=c.plan==="trial"?"ফ্রি ট্রায়াল"+(c.trialEndsAt?" · শেষ "+new Date(c.trialEndsAt).toLocaleDateString("bn-BD"):""):(c.plan||"—")+" প্যাকেজ";
+      return "<tr>"+'<td data-l="দোকান"><b>'+esc(c.shopName||"—")+'</b><div class="small muted">'+esc(c.ownerName||"")+"</div></td>"+
+      '<td data-l="যোগাযোগ">'+esc(c.phone||"")+'<div class="small muted">'+esc(c.email||"")+"</div></td>"+
+      '<td data-l="প্যাকেজ/ট্রায়াল"><span class="badge '+(c.plan==="trial"?"warn":"ok")+'">'+esc(planTxt)+"</span></td>"+
+      '<td data-l="AI">'+(c.aiUnlocked?'<span class="badge ok">চালু · '+bn(c.aiCredits||0)+" ক্রেডিট</span>":'<span class="badge">লক করা</span>')+"</td>"+
+      '<td data-l="অর্ডার">'+bn(c.ordersCount||0)+"টি</td></tr>";
+    }).join("")+"</tbody></table></div>":
+    '<div class="empty"><h3>এখনো কোনো ক্লায়েন্টের তথ্য আসেনি</h3><p>নতুন ক্লায়েন্ট সাইনআপ করলেই তার দোকানের তথ্য এখানে আসবে। তথ্য না এলে Firestore rules-এ clientSummaries-এর অনুমতি দেখুন।</p></div>';
+}
+function adminUpdateNotif(id,patch){
+  if(!fbDb)return;
+  fbDb.collection("adminNotifications").doc(id).update(patch).then(function(){
+    toast("নোটিফিকেশন হালনাগাদ হয়েছে।");
+  }).catch(function(err){toast("হালনাগাদ হয়নি ("+(err&&err.code||"error")+"). Firestore rules দেখুন।")});
+}
+function adminApprove(id){
+  var n=adminNotifs.filter(function(x){return x._id===id})[0];
+  if(!n||n.type!=="recharge")return;
+  var d=n.details||{};
+  var approval=d.kind==="pack"?{kind:"pack",plan:d.plan}:{kind:"credit",credits:Number(d.credits)||0};
+  fbDb.collection("adminNotifications").doc(id).update({
+    status:"approved",approval:approval,approvedBy:currentUser.email,
+    approvedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    toast(d.kind==="pack"?"অনুমোদন হয়েছে — ক্লায়েন্টের "+d.plan+" প্যাকেজ ও WhatsApp চালু হয়ে যাবে।":
+      "অনুমোদন হয়েছে — ক্লায়েন্টের অ্যাকাউন্টে "+bn(approval.credits)+" ক্রেডিট যোগ হয়ে AI চালু হবে।");
+  }).catch(function(err){toast("অনুমোদন হয়নি ("+(err&&err.code||"error")+"). Firestore rules দেখুন।")});
+}
+$$("#admin-tabs .tab").forEach(function(t){t.addEventListener("click",function(){
+  $$("#admin-tabs .tab").forEach(function(x){x.classList.remove("active")});t.classList.add("active");
+  adminTab=t.getAttribute("data-adm-tab");renderAdmin();
+})});
+$("#admin-refresh").addEventListener("click",function(){
+  adminListening=false;adminError="";listenAdminData();renderAdmin();
+  toast("অ্যাডমিন তথ্য আবার লোড করা হচ্ছে।");
 });
 
 /* ---------- render all / init ---------- */
 function renderAll(){
   renderOnboarding();renderOverview();renderInbox();renderOrders();
-  renderCustomers();renderProducts();renderChannels();renderCouriers();
+  renderCustomers();renderProductSource();renderChannels();renderCouriers();
   renderCalls();renderTeam();renderBilling();renderHelp();renderAI();
+  if(isAdminUser())renderAdmin();
+  schedulePersist();
 }
+/* Any dashboard change (orders, products, AI settings, credits, onboarding)
+   is saved to Firestore under clients/{uid}, debounced. */
+["click","submit","change","input"].forEach(function(evt){
+  document.addEventListener(evt,function(){schedulePersist()},true);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")persistState(false);
+});
 selectPlan("Starter");
 go("landing");
+initFirebase();
 })();
 </script>
 </body>
